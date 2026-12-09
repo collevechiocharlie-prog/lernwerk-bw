@@ -3,7 +3,7 @@ import { SUBJECTS } from '../data/registry.js';
 import { getRank } from '../state.js';
 
 export function renderHome(container, ctx) {
-  const { state, navigate, setExamFilter, startQuickMix } = ctx;
+  const { state, t, navigate, setExamFilter, startQuickMix, toggleSimpleMode } = ctx;
   const subject = SUBJECTS[0];
   const rank = getRank(state.xp);
 
@@ -33,20 +33,26 @@ export function renderHome(container, ctx) {
   const modes = [
     {
       id: 'quellen',
-      tag: 'Analysieren · 8–19 VP',
+      tag: 'Analysieren · 4 Quellen',
       tagClass: 'tag-crimson',
       title: 'Quellen-Detektiv',
-      desc: 'Finde Beweise, Ironie & Metaphern direkt in den Original-Klausurquellen („Die Verbrüderung“ & Rosa Luxemburg).',
+      desc: t(
+        'Finde Beweise, Ironie & Metaphern in den 2 Original-Klausurquellen + 2 häufigen Klausur-Prognosen (Kaiserkrone 1849 & 9.11.1918).',
+        'Tippe Beweise direkt im Text an. Mit einfacher Übersetzung unter jedem Satz!'
+      ),
       cta: 'Quelle knacken →',
       done: GESCHICHTE_DATA.sources.filter((s) => state.completedMissions.includes(`source:${s.id}`)).length,
       total: GESCHICHTE_DATA.sources.length
     },
     {
       id: 'eroerterung',
-      tag: 'Erörtern & Statistik · 7–13 VP',
+      tag: 'Erörtern & Statistik · 6 Modi',
       tagClass: 'tag-prussian',
-      title: 'Argument-Arena & Statistik-Labor',
-      desc: 'Sortiere Pro/Contra-Karten auf die Waage, entlarve 1849/1871-Fallen, vergleiche M1-Zahlen & ordne die Weimarer Parteien.',
+      title: 'Argument-Arena & Statistik',
+      desc: t(
+        '4 Erörterungen (inkl. Industrialisierung & Scheitern Weimars), Statistik-Labor M1 und alle 7 Weimarer Parteien.',
+        'Sortiere Pro/Contra-Karten auf die Waage, teste Statistik M1 & alle 7 Weimarer Parteien.'
+      ),
       cta: 'Arena starten →',
       done:
         GESCHICHTE_DATA.eroerterungen.filter((e) => state.completedMissions.includes(`ero:${e.id}`)).length +
@@ -56,22 +62,28 @@ export function renderHome(container, ctx) {
     },
     {
       id: 'radar',
-      tag: 'Echte Korrekturen · VP retten',
+      tag: 'Echte Korrekturen · 12 Fallen',
       tagClass: 'tag-ochre',
       title: 'Fehler-Radar (Punkte-Retter)',
-      desc: 'Erkenne echte Punktabzüge aus den Klausuren („1780“ statt „1780er Jahre“, „Fazit vor Vergleich“, „ug“ im Fazit).',
+      desc: t(
+        'Erkenne 8 echte Punktabzüge aus den Klausuren + 4 typische Oberstufen-Fallen („1780er Jahre“, „Fazit vor Vergleich“, Konjunktiv I).',
+        'Sieh sofort, wo Lehrer am häufigsten Punkte abziehen – in 12 kurzen Fällen.'
+      ),
       cta: 'Fallen aufdecken →',
       done: GESCHICHTE_DATA.mistakeRadar.filter((m) => state.completedMissions.includes(`radar:${m.id}`)).length,
       total: GESCHICHTE_DATA.mistakeRadar.length
     },
     {
       id: 'sprint',
-      tag: 'Benennen & Daten · 2–3 VP',
+      tag: '26 Fragen + Zeitstrahl',
       tagClass: 'tag-sage',
-      title: 'Daten-Sprint & Zeitstrahl',
-      desc: 'Kurze Runden (mit oder ohne Timer) für exakte Jahreszahlen, Fachbegriffe und chronologische Reihenfolge.',
+      title: 'Daten-Sprint & Prognose-Quiz',
+      desc: t(
+        '10 echte Klausurfragen + 16 wahrscheinliche BW-Prüfungsfragen (Zollverein, Art. 48, 1929, 1933 …) + Zeitstrahl.',
+        '26 kurze Fragen (auch ohne Timer) + Zeitstrahl – perfekt für die Busfahrt!'
+      ),
       cta: 'Sprint starten →',
-      done: (state.timelineSolved ? 1 : 0) + (state.sprintBestScore >= 7 ? 1 : 0),
+      done: (state.timelineSolved ? 1 : 0) + (state.sprintBestScore >= 10 ? 1 : 0),
       total: 2
     },
     {
@@ -79,7 +91,10 @@ export function renderHome(container, ctx) {
       tag: 'Schreib-Guide · Operatoren',
       tagClass: 'tag-neutral',
       title: 'Textsorten-Spickzettel',
-      desc: 'Was muss in eine Quellenanalyse, Erörterung oder Statistik? Mit Checklisten, kopierbaren Satzbausteinen & Punktekillern.',
+      desc: t(
+        'Was muss in Quellenanalyse, Erörterung oder Statistik? Mit Checklisten, kopierbaren Satzbausteinen & Punktekillern.',
+        'Kurze Checklisten & fertige Satzanfänge für jede Textsorte.'
+      ),
       cta: 'Spickzettel öffnen →',
       done: null,
       total: null
@@ -95,16 +110,19 @@ export function renderHome(container, ctx) {
       <section class="hero-banner">
         <div>
           <div class="eyebrow">Geschichte · G9 Gymnasium BW · J1 Basisfach</div>
-          <h1>Lernen ohne stupides Auswendiglernen.</h1>
+          <h1>${t('Lernen ohne stupides Auswendiglernen.', 'Kurz lernen – auch im Bus.')}</h1>
           <p class="lead">
-            Trainiere genau die Aufgaben, Operatoren und typischen Punktabzüge aus deinen echten Klausuren (J1.1 &amp; J1.2) — in kurzen, interaktiven 3-Minuten-Einheiten.
+            ${t(
+              'Trainiere echte Klausuraufgaben (J1.1 & J1.2) plus wahrscheinliche Prüfungsfragen zum BW-Bildungsplan — in kurzen, interaktiven Einheiten.',
+              'Echte Klausur-Themen + wahrscheinliche neue Prüfungsfragen. Alles in kurzen Sätzen und Häppchen.'
+            )}
           </p>
           <div class="hero-actions">
             <button type="button" id="btn-quick-mix" class="btn btn-primary">
-              5-Minuten-Mix starten
+              5-Minuten-Quiz starten
             </button>
-            <button type="button" id="btn-open-guide" class="btn btn-secondary">
-              Textsorten-Tipps ansehen
+            <button type="button" id="btn-hero-simple" class="btn btn-secondary">
+              ${state.simpleMode ? 'Einfache Sprache: Aktiv ✓' : 'Einfache Sprache einschalten'}
             </button>
           </div>
         </div>
@@ -144,7 +162,10 @@ export function renderHome(container, ctx) {
         <div>
           <h2>Trainingsmodule</h2>
           <p class="lead" style="margin-top: 4px; font-size: 0.9rem;">
-            Wähle einen Modus — alle Antworten geben direktes Feedback auf BW-Klausurniveau.
+            ${t(
+              'Wähle einen Modus — alle Antworten geben direktes Feedback auf BW-Klausurniveau.',
+              'Wähle einfach ein Modul. Jede Antwort erklärt dir sofort, warum sie stimmt.'
+            )}
           </p>
         </div>
       </div>
@@ -177,9 +198,12 @@ export function renderHome(container, ctx) {
       <section class="paper-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
         <div>
           <div class="eyebrow" style="color: var(--prussian);">Erweiterbar für alle Fächer</div>
-          <h3>Bereit für Mathe, Deutsch, Bio &amp; mehr</h3>
+          <h3>Bereit für weitere Klausuren &amp; Fächer</h3>
           <p class="lead" style="font-size: 0.88rem; margin-top: 4px;">
-            Aktuell geladen: <strong>Geschichte J1</strong> (2 Klausuren aus <em>KAs J1 Trilli.pdf</em>). Sobald weitere Klausuren aus deinem Google-Drive-Ordner <code>lernapp</code> angehängt sind, erscheinen hier automatisch neue Fächer &amp; Themen.
+            ${t(
+              'Aktuell geladen: Geschichte J1 (2 echte Klausuren + Klausur-Prognosen). Sobald weitere Dateien aus Google Drive angehängt werden, kommen sie direkt dazu.',
+              'Aktuell drin: Geschichte J1 + Prognose-Fragen. Neue Klausuren aus Drive können jederzeit ergänzt werden.'
+            )}
           </p>
         </div>
         <button type="button" id="btn-reset-progress" class="btn btn-secondary btn-sm">
@@ -198,6 +222,6 @@ export function renderHome(container, ctx) {
   });
 
   container.querySelector('#btn-quick-mix').addEventListener('click', () => startQuickMix());
-  container.querySelector('#btn-open-guide').addEventListener('click', () => navigate('tipps'));
+  container.querySelector('#btn-hero-simple').addEventListener('click', () => toggleSimpleMode());
   container.querySelector('#btn-reset-progress').addEventListener('click', () => ctx.onReset());
 }

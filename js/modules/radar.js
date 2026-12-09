@@ -4,7 +4,7 @@ let currentIdx = 0;
 let chosenOpt = null;
 
 export function renderRadar(container, ctx) {
-  const { state, awardXP, showToast } = ctx;
+  const { state, t, awardXP, showToast } = ctx;
   const items =
     state.examFilter === 'all'
       ? GESCHICHTE_DATA.mistakeRadar
@@ -22,11 +22,16 @@ export function renderRadar(container, ctx) {
     <div class="view-enter">
       <div class="page-header">
         <div>
-          <div class="eyebrow">Echte Rotstift-Korrekturen aus J1.1 &amp; J1.2</div>
+          <div class="eyebrow">Echte Rotstift-Korrekturen + Prognose-Fallen</div>
           <h1>Fehler-Radar (Punkte-Retter)</h1>
-          <p class="lead">Diese 8 typischen Klausur-Fallen kosten in BW-Geschichtsklausuren die meisten halben und ganzen VP. Erkenne sie, bevor sie dich Punkte kosten!</p>
+          <p class="lead">
+            ${t(
+              'Diese 12 typischen Klausur-Fallen kosten in BW-Geschichtsklausuren am häufigsten Punkte. Erkenne sie rechtzeitig!',
+              '12 typische Fehler, bei denen Lehrer Punkte abziehen – kurz erklärt!'
+            )}
+          </p>
         </div>
-        <span class="tag tag-ochre">${masteredCount} / ${items.length} Fallen entschärft</span>
+        <span class="tag tag-ochre">${masteredCount} / ${items.length} entschärft</span>
       </div>
 
       <div class="subtabs">
@@ -48,14 +53,14 @@ export function renderRadar(container, ctx) {
       <section class="paper-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <span class="tag tag-crimson">${item.badge}</span>
-          <span class="mono" style="font-size:0.78rem; color:var(--ink-muted);">Fall ${currentIdx + 1} von ${items.length}</span>
+          <span class="mono" style="font-size:0.78rem; color:var(--ink-muted);">Fall ${currentIdx + 1} / ${items.length}</span>
         </div>
 
         <h2 style="margin-top:10px;">${item.title}</h2>
 
         <div class="snippet-box" aria-label="Beispiel-Klausurausschnitt">${item.snippet}</div>
 
-        <p style="font-weight:600; margin:0 0 12px;">${item.question}</p>
+        <p style="font-weight:600; margin:0 0 12px;">${t(item.question, item.simpleQuestion)}</p>
 
         <div class="choice-list">
           ${item.options
@@ -74,11 +79,11 @@ export function renderRadar(container, ctx) {
           chosenOpt !== null
             ? `
               <div class="feedback-box ${item.options[chosenOpt].correct ? 'is-success' : 'is-error'}">
-                <strong>${item.options[chosenOpt].correct ? 'Falle erkannt!' : 'Knapp daneben — Merksatz:'}</strong>
-                ${item.takeaway}
+                <strong>${item.options[chosenOpt].correct ? 'Falle erkannt!' : 'Merksatz:'}</strong>
+                ${t(item.takeaway, item.simpleTakeaway)}
               </div>
-              <div style="margin-top:16px; display:flex; justify-content:space-between; gap:10px;">
-                <button type="button" id="btn-radar-next" class="btn btn-primary">
+              <div style="margin-top:16px;">
+                <button type="button" id="btn-radar-next" class="btn btn-primary" style="width:100%;">
                   ${currentIdx + 1 < items.length ? 'Nächste Falle →' : 'Zurück zu Fall #1'}
                 </button>
               </div>

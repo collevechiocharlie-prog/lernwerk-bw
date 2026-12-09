@@ -3,7 +3,7 @@ import { GESCHICHTE_DATA } from '../data/geschichte.js';
 let activeGuideId = 'quellenanalyse';
 
 export function renderTipps(container, ctx) {
-  const { state, save, showToast } = ctx;
+  const { state, t, save, showToast } = ctx;
   const guides = GESCHICHTE_DATA.writingGuides;
   const guide = guides.find((g) => g.id === activeGuideId) || guides[0];
 
@@ -17,7 +17,12 @@ export function renderTipps(container, ctx) {
         <div>
           <div class="eyebrow">BW Operatoren &amp; Textsorten-Spickzettel</div>
           <h1>Schreib-Guide: Was muss in deinen Text?</h1>
-          <p class="lead">Wähle die Textsorte aus deiner Klausur — du bekommst den exakten Bauplan zum Abhaken, fertige Satzbausteine und die häufigsten Punktekiller.</p>
+          <p class="lead">
+            ${t(
+              'Wähle die Textsorte aus deiner Klausur — du bekommst den exakten Bauplan zum Abhaken, fertige Satzbausteine und typische Punktekiller.',
+              'Wähle eine Textsorte – hier siehst du kurz und knapp, was rein muss!'
+            )}
+          </p>
         </div>
       </div>
 
@@ -45,37 +50,39 @@ export function renderTipps(container, ctx) {
           </div>
           <h2>${guide.title}</h2>
           <p class="lead" style="font-size:0.88rem; margin:6px 0 18px;">
-            <strong>Offizielle BW-Definition:</strong> ${guide.definition}
+            <strong>${state.simpleMode ? 'Kurz erklärt:' : 'Offizielle BW-Definition:'}</strong>
+            ${t(guide.definition, guide.simpleDefinition)}
           </p>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <span class="mono" style="font-size:0.75rem; text-transform:uppercase; color:var(--ink-muted);">Interaktive Klausur-Checkliste</span>
-            <button type="button" id="btn-clear-checks" class="btn btn-secondary btn-sm">Häkchen zurücksetzen</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="mono" style="font-size:0.75rem; text-transform:uppercase; color:var(--ink-muted);">Klausur-Checkliste</span>
+            <button type="button" id="btn-clear-checks" class="btn btn-secondary btn-sm">Zurücksetzen</button>
           </div>
 
           ${guide.steps
-            .map(
-              (st) => `
-              <div class="step-block">
-                <div class="step-title">
-                  <span class="step-num">${st.num}</span>
-                  <h3>${st.name}</h3>
-                </div>
-                <div class="checklist">
-                  ${st.mustHave
-                    .map((item, idx) => {
-                      const checkKey = `${guide.id}:${st.num}:${idx}`;
-                      const checked = state.checkedGuideItems.includes(checkKey);
-                      return `
-                        <label class="check-item ${checked ? 'is-checked' : ''}">
-                          <input type="checkbox" data-check-key="${checkKey}" ${checked ? 'checked' : ''} />
-                          <span>${item}</span>
-                        </label>`;
-                    })
-                    .join('')}
-                </div>
-              </div>`
-            )
+            .map((st) => {
+              const list = state.simpleMode && st.simpleMustHave ? st.simpleMustHave : st.mustHave;
+              return `
+                <div class="step-block">
+                  <div class="step-title">
+                    <span class="step-num">${st.num}</span>
+                    <h3>${st.name}</h3>
+                  </div>
+                  <div class="checklist">
+                    ${list
+                      .map((item, idx) => {
+                        const checkKey = `${guide.id}:${st.num}:${idx}`;
+                        const checked = state.checkedGuideItems.includes(checkKey);
+                        return `
+                          <label class="check-item ${checked ? 'is-checked' : ''}">
+                            <input type="checkbox" data-check-key="${checkKey}" ${checked ? 'checked' : ''} />
+                            <span>${item}</span>
+                          </label>`;
+                      })
+                      .join('')}
+                  </div>
+                </div>`;
+            })
             .join('')}
         </section>
 
@@ -91,7 +98,7 @@ export function renderTipps(container, ctx) {
                     <span class="tag tag-neutral">${ph.label}</span>
                     <button type="button" class="btn btn-secondary btn-sm" data-copy-idx="${idx}">Kopieren</button>
                   </div>
-                  <p class="phrase-text">„${ph.text}“</p>
+                  <p class="phrase-text">„${t(ph.text, ph.simpleText)}“</p>
                 </div>`
               )
               .join('')}
@@ -160,7 +167,8 @@ export function renderTipps(container, ctx) {
 
   container.querySelectorAll('[data-copy-idx]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const text = guide.phrases[Number(btn.dataset.copyIdx)].text;
+      const ph = guide.phrases[Number(btn.dataset.copyIdx)];
+      const text = t(ph.text, ph.simpleText);
       try {
         await navigator.clipboard.writeText(text);
         showToast('Satzbaustein kopiert!');

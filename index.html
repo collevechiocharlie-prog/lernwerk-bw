@@ -2,12 +2,13 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>LernWerk BW · Geschichte J1 Klausur-Trainer (G9 Gymnasium)</title>
   <meta
     name="description"
-    content="Interaktive Lern-App für das G9 Gymnasium Baden-Württemberg: Quellenanalyse, Erörterung, Statistik-Vergleich, Fehler-Radar und Schreib-Guide für Geschichte J1."
+    content="Interaktive Lern-App für das G9 Gymnasium Baden-Württemberg: Quellenanalyse, Erörterung, Statistik-Vergleich, Fehler-Radar, Klausur-Prognosen, Einfache Sprache und Schreib-Guide."
   />
+  <meta name="theme-color" content="#F5F1E8" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -23,16 +24,26 @@
         <span class="brand-mark" aria-hidden="true">LW</span>
         <span class="brand-text">
           <strong>LernWerk BW</strong>
-          <span>Geschichte · G9 J1 Basisfach</span>
+          <span>Geschichte · G9 J1</span>
         </span>
       </button>
 
-      <div class="topbar-stats" aria-label="Lernstatus">
+      <div class="topbar-stats" aria-label="Steuerung und Lernstatus">
+        <button
+          type="button"
+          id="btn-simple-toggle"
+          class="simple-toggle"
+          aria-pressed="false"
+          title="Auf einfache, kurze Sätze umschalten (ideal für unterwegs / Bus)"
+        >
+          <span class="simple-dot" aria-hidden="true"></span>
+          <span id="simple-toggle-label">Einfach: Aus</span>
+        </button>
         <span class="stat-chip stat-chip--rank" id="header-rank">Einsteiger J1</span>
         <span class="stat-chip stat-chip--xp">
           <span class="mono" id="header-xp">0 XP</span>
         </span>
-        <span class="stat-chip" title="Lern-Serie">
+        <span class="stat-chip stat-chip--streak" title="Lern-Serie">
           <span>Serie</span>
           <span class="mono" id="header-streak">1d</span>
         </span>
@@ -43,16 +54,16 @@
       <div class="nav-tabs">
         <button type="button" id="tab-home" class="nav-tab is-active" data-tab="home">Übersicht</button>
         <button type="button" id="tab-quellen" class="nav-tab" data-tab="quellen">
-          Quellen-Detektiv <span class="tab-badge">2</span>
+          Quellen-Detektiv <span class="tab-badge">4</span>
         </button>
         <button type="button" id="tab-eroerterung" class="nav-tab" data-tab="eroerterung">
-          Argument-Arena <span class="tab-badge">4</span>
+          Argument-Arena <span class="tab-badge">6</span>
         </button>
         <button type="button" id="tab-radar" class="nav-tab" data-tab="radar">
-          Fehler-Radar <span class="tab-badge">8</span>
+          Fehler-Radar <span class="tab-badge">12</span>
         </button>
         <button type="button" id="tab-sprint" class="nav-tab" data-tab="sprint">
-          Daten-Sprint
+          Daten-Sprint <span class="tab-badge">26</span>
         </button>
         <button type="button" id="tab-tipps" class="nav-tab" data-tab="tipps">
           Schreib-Tipps <span class="tab-badge">Guide</span>
@@ -62,6 +73,33 @@
   </header>
 
   <main id="app-root" class="app-main" aria-live="polite"></main>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" id="mob-home" class="mob-nav-btn is-active" data-tab="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      <span>Start</span>
+    </button>
+    <button type="button" id="mob-quellen" class="mob-nav-btn" data-tab="quellen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10"/><circle cx="17.5" cy="17.5" r="3"/><path d="m20 20 1.5 1.5"/></svg>
+      <span>Quellen</span>
+    </button>
+    <button type="button" id="mob-eroerterung" class="mob-nav-btn" data-tab="eroerterung">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 8h14M4 15l3-7 3 7H4Zm10 0 3-7 3 7h-6Z"/></svg>
+      <span>Arena</span>
+    </button>
+    <button type="button" id="mob-radar" class="mob-nav-btn" data-tab="radar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg>
+      <span>Fallen</span>
+    </button>
+    <button type="button" id="mob-sprint" class="mob-nav-btn" data-tab="sprint">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+      <span>Sprint</span>
+    </button>
+    <button type="button" id="mob-tipps" class="mob-nav-btn" data-tab="tipps">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+      <span>Tipps</span>
+    </button>
+  </nav>
 
   <div id="app-toast" class="toast" role="status" aria-live="polite"></div>
 

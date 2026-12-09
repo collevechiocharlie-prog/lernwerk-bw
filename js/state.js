@@ -4,11 +4,12 @@ const DEFAULT_STATE = {
   subject: 'geschichte',
   examFilter: 'all',
   activeTab: 'home',
+  simpleMode: false,
   xp: 0,
   streak: 1,
   lastStudyDate: null,
-  completedMissions: [], // e.g. 'source:verbruderung_1849', 'ero:rev_1848', 'stat:m1', 'weimar:parties', 'radar:m1'
-  checkedGuideItems: [], // e.g. 'quellenanalyse:1:0'
+  completedMissions: [],
+  checkedGuideItems: [],
   sprintBestScore: 0,
   timelineSolved: false
 };
@@ -59,11 +60,11 @@ export function addXP(state, amount, missionKey = null) {
 }
 
 export function getRank(xp) {
-  if (xp >= 700) return { title: '15-NP-Legende', next: null, pct: 100 };
-  if (xp >= 450) return { title: 'Klausur-Stratege', next: 700, pct: Math.round(((xp - 450) / 250) * 100) };
-  if (xp >= 220) return { title: 'Quellen-Detektiv', next: 450, pct: Math.round(((xp - 220) / 230) * 100) };
-  if (xp >= 80) return { title: 'Operatoren-Kenner', next: 220, pct: Math.round(((xp - 80) / 140) * 100) };
-  return { title: 'Einsteiger J1', next: 80, pct: Math.round((xp / 80) * 100) };
+  if (xp >= 900) return { title: '15-NP-Legende', next: null, pct: 100 };
+  if (xp >= 550) return { title: 'Klausur-Stratege', next: 900, pct: Math.round(((xp - 550) / 350) * 100) };
+  if (xp >= 260) return { title: 'Quellen-Detektiv', next: 550, pct: Math.round(((xp - 260) / 290) * 100) };
+  if (xp >= 90) return { title: 'Operatoren-Kenner', next: 260, pct: Math.round(((xp - 90) / 170) * 100) };
+  return { title: 'Einsteiger J1', next: 90, pct: Math.round((xp / 90) * 100) };
 }
 
 export function resetProgress() {

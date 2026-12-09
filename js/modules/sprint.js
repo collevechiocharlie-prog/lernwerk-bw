@@ -1,6 +1,7 @@
 import { GESCHICHTE_DATA } from '../data/geschichte.js';
 
 let activeMode = 'quiz'; // 'quiz' | 'timeline'
+let poolFilter = 'all'; // 'all' | 'real' | 'prognosis'
 let timedMode = false;
 let quizRunning = false;
 let quizDeck = [];
@@ -10,7 +11,6 @@ let answeredIdx = null;
 let timeLeft = 60;
 let timerHandle = null;
 
-// Timeline state
 let timelineOrder = [];
 let timelineChecked = false;
 
@@ -32,7 +32,6 @@ function shuffle(arr) {
 
 function initTimeline() {
   let mixed = shuffle(GESCHICHTE_DATA.timelineEvents);
-  // Make sure it's not accidentally already sorted
   if (mixed.every((item, idx) => item.order === idx + 1)) {
     [mixed[0], mixed[1]] = [mixed[1], mixed[0]];
   }
@@ -45,22 +44,27 @@ export function cleanupSprint() {
 }
 
 export function renderSprint(container, ctx, forceQuickStart = false) {
-  const { state, awardXP, showToast, save } = ctx;
+  const { state, t, awardXP, showToast, save } = ctx;
 
   if (timelineOrder.length === 0) initTimeline();
 
-  function getDeck() {
-    const pool =
+  function getFilteredPool() {
+    let pool =
       state.examFilter === 'all'
         ? GESCHICHTE_DATA.sprintQuestions
         : GESCHICHTE_DATA.sprintQuestions.filter((q) => q.examId === state.examFilter);
-    return shuffle(pool.length ? pool : GESCHICHTE_DATA.sprintQuestions);
+
+    if (poolFilter === 'real') pool = pool.filter((q) => !q.isPrognosis);
+    if (poolFilter === 'prognosis') pool = pool.filter((q) => q.isPrognosis);
+
+    return pool.length ? pool : GESCHICHTE_DATA.sprintQuestions;
   }
 
-  function startQuiz(useTimer) {
+  function startQuiz(useTimer, maxQuestions = null) {
     stopTimer();
     timedMode = useTimer;
-    quizDeck = getDeck();
+    const shuffled = shuffle(getFilteredPool());
+    quizDeck = maxQuestions ? shuffled.slice(0, maxQuestions) : shuffled;
     qIndex = 0;
     score = 0;
     answeredIdx = null;
@@ -98,7 +102,8 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
 
   if (forceQuickStart) {
     activeMode = 'quiz';
-    startQuiz(false);
+    poolFilter = 'all';
+    startQuiz(false, 8);
     return;
   }
 
@@ -108,14 +113,20 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
 
   const finished = quizRunning && qIndex >= quizDeck.length;
   const currentQ = quizRunning && !finished ? quizDeck[qIndex] : null;
+  const currentPoolSize = getFilteredPool().length;
 
   container.innerHTML = `
     <div class="view-enter">
       <div class="page-header">
         <div>
-          <div class="eyebrow">Operator: Benennen · Daten &amp; Fachbegriffe</div>
+          <div class="eyebrow">Operator: Benennen · Daten, Begriffe &amp; Prognosen</div>
           <h1>Daten-Sprint &amp; Zeitstrahl</h1>
-          <p class="lead">Sichere dir die schnellen 2–3 Daten-VP ohne Stress — wahlweise im 60-Sekunden-Sprint oder entspannt ohne Uhr.</p>
+          <p class="lead">
+            ${t(
+              'Trainiere alle 10 echten Klausurfragen + 16 wahrscheinliche BW-Prüfungsfragen (Zollverein, Art. 48, 1929, 1933 …) – entspannt oder auf Zeit.',
+              '26 kurze Fragen (auch super für den Bus!) + Zeitstrahl zum Sortieren.'
+            )}
+          </p>
         </div>
       </div>
 
@@ -124,7 +135,7 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
           Fakten-Quiz (Rekord: ${state.sprintBestScore})
         </button>
         <button type="button" id="sprint-mode-timeline" class="filter-pill ${activeMode === 'timeline' ? 'is-active' : ''}" data-smode="timeline">
-          Zeitstrahl-Sortierer ${state.timelineSolved ? '✓' : ''}
+          Zeitstrahl (10 Ereignisse) ${state.timelineSolved ? '✓' : ''}
         </button>
       </div>
 
@@ -133,16 +144,28 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
           ? !quizRunning
             ? `
               <section class="paper-card">
-                <h2>Wähle dein Tempo</h2>
+                <div class="subtabs" style="margin-bottom:14px;">
+                  <button type="button" id="pool-all" class="filter-pill ${poolFilter === 'all' ? 'is-active' : ''}" data-pool="all">Alle (Mix)</button>
+                  <button type="button" id="pool-real" class="filter-pill ${poolFilter === 'real' ? 'is-active' : ''}" data-pool="real">Nur echte Klausuren</button>
+                  <button type="button" id="pool-prognosis" class="filter-pill ${poolFilter === 'prognosis' ? 'is-active' : ''}" data-pool="prognosis">Klausur-Prognose (Neu!)</button>
+                </div>
+
+                <h2>Wähle dein Tempo (${currentPoolSize} Fragen bereit)</h2>
                 <p class="lead" style="font-size:0.9rem; margin-bottom:20px;">
-                  Enthält alle prüfungsrelevanten Daten, Epochenanfänge („-er Jahre“!), Parteien &amp; Begriffe aus J1.1 und J1.2.
+                  ${t(
+                    'Die Prognose-Fragen decken typische BW-G9-Themen ab, die sehr häufig in J1-Klausuren drankommen (z. B. Zollverein, Märzforderungen, Dolchstoßlegende, Art. 48, 1929, 1933).',
+                    'Kurz-Runde (8 Fragen) ist perfekt für 3 Minuten im Bus. Oder mach alle auf einmal!'
+                  )}
                 </p>
-                <div style="display:flex; flex-wrap:wrap; gap:12px;">
-                  <button type="button" id="btn-start-relaxed" class="btn btn-primary">
-                    Entspannt starten (ohne Timer)
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                  <button type="button" id="btn-start-bus" class="btn btn-primary">
+                    Bus-Runde (8 Fragen, ohne Uhr)
+                  </button>
+                  <button type="button" id="btn-start-relaxed" class="btn btn-secondary">
+                    Alle ${currentPoolSize} Fragen entspannt
                   </button>
                   <button type="button" id="btn-start-timed" class="btn btn-ink">
-                    60-Sekunden-Sprint starten
+                    60-Sekunden-Sprint
                   </button>
                 </div>
               </section>
@@ -155,21 +178,22 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
                 <p class="lead" style="font-size:0.92rem; margin-bottom:18px;">
                   ${
                     score === quizDeck.length
-                      ? 'Makellos! Die Daten-Aufgaben in der Klausur sind für dich geschenkte Punkte.'
-                      : 'Starke Runde! Wiederhole die kniffligen Daten in 2 Minuten nochmal für 100%.'
+                      ? 'Makellos! Das sitzt wie eine Eins.'
+                      : 'Starke Runde! Noch ein kurzer Durchgang und du knackst die 100 %.'
                   }
                 </p>
                 <div style="display:flex; flex-wrap:wrap; gap:10px;">
-                  <button type="button" id="btn-replay-relaxed" class="btn btn-primary">Nochmal entspannt</button>
-                  <button type="button" id="btn-replay-timed" class="btn btn-secondary">Nochmal 60s-Sprint</button>
+                  <button type="button" id="btn-replay-bus" class="btn btn-primary">Noch eine Bus-Runde (8)</button>
+                  <button type="button" id="btn-replay-all" class="btn btn-secondary">Alle Fragen</button>
+                  <button type="button" id="btn-back-menu" class="btn btn-secondary">Auswahl ändern</button>
                 </div>
               </section>
             `
             : `
               <section class="paper-card">
                 <div class="sprint-header">
-                  <div style="display:flex; align-items:center; gap:8px;">
-                    <span class="tag tag-prussian">${currentQ.category}</span>
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span class="tag ${currentQ.isPrognosis ? 'tag-ochre' : 'tag-prussian'}">${currentQ.category}</span>
                     <span class="mono" style="font-size:0.82rem; color:var(--ink-muted);">Frage ${qIndex + 1} / ${quizDeck.length}</span>
                   </div>
                   <div style="display:flex; align-items:center; gap:10px;">
@@ -178,7 +202,7 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
                   </div>
                 </div>
 
-                <h2 style="margin-bottom:18px;">${currentQ.question}</h2>
+                <h2 style="margin-bottom:18px;">${t(currentQ.question, currentQ.simpleQuestion)}</h2>
 
                 <div class="choice-list">
                   ${currentQ.options
@@ -197,9 +221,10 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
                   answeredIdx !== null
                     ? `
                       <div class="feedback-box ${answeredIdx === currentQ.answer ? 'is-success' : 'is-error'}">
-                        <strong>${answeredIdx === currentQ.answer ? 'Richtig!' : 'Nicht ganz:'}</strong> ${currentQ.explanation}
+                        <strong>${answeredIdx === currentQ.answer ? 'Richtig!' : 'Nicht ganz:'}</strong>
+                        ${t(currentQ.explanation, currentQ.simpleExplanation)}
                       </div>
-                      <button type="button" id="btn-sprint-next" class="btn btn-primary" style="margin-top:16px;">
+                      <button type="button" id="btn-sprint-next" class="btn btn-primary" style="margin-top:16px; width:100%;">
                         ${qIndex + 1 === quizDeck.length ? 'Ergebnis anzeigen' : 'Nächste Frage →'}
                       </button>
                     `
@@ -211,9 +236,12 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
             <section class="paper-card">
               <div class="sprint-header">
                 <div>
-                  <h2>Zeitstrahl-Sortierer (1780er → 1923)</h2>
+                  <h2>Zeitstrahl-Sortierer (1780er → 1933)</h2>
                   <p class="lead" style="font-size:0.86rem; margin-top:4px;">
-                    Bringe alle 8 Schlüsselereignisse aus J1.1 &amp; J1.2 mit den Pfeilen in die richtige chronologische Reihenfolge (frühestes oben).
+                    ${t(
+                      'Bringe alle 10 Schlüsselereignisse in die richtige chronologische Reihenfolge (frühestes oben).',
+                      'Sortiere mit ↑ und ↓ von alt (oben) nach neu (unten).'
+                    )}
                   </p>
                 </div>
                 <button type="button" id="btn-timeline-shuffle" class="btn btn-secondary btn-sm">Neu mischen</button>
@@ -230,7 +258,7 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
                           <strong style="font-size:0.94rem;">${idx + 1}. ${ev.label}</strong>
                           ${
                             timelineChecked
-                              ? `<div class="mono" style="font-size:0.78rem; color:var(--ink-secondary); margin-top:2px;">Datum: ${ev.year} ${isRight ? '✓' : `(gehört auf Platz ${ev.order})`}</div>`
+                              ? `<div class="mono" style="font-size:0.78rem; color:var(--ink-secondary); margin-top:2px;">${ev.year} ${isRight ? '✓' : `(Platz ${ev.order})`}</div>`
                               : ''
                           }
                         </div>
@@ -248,7 +276,7 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
                 ${
                   timelineChecked
                     ? `<span class="tag ${timelineOrder.every((e, i) => e.order === i + 1) ? 'tag-sage' : 'tag-ochre'}">
-                        ${timelineOrder.filter((e, i) => e.order === i + 1).length} / ${timelineOrder.length} am richtigen Platz
+                        ${timelineOrder.filter((e, i) => e.order === i + 1).length} / ${timelineOrder.length} richtig
                       </span>`
                     : ''
                 }
@@ -268,10 +296,27 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
   });
 
   if (activeMode === 'quiz') {
-    const startRelaxed = container.querySelector('#btn-start-relaxed') || container.querySelector('#btn-replay-relaxed');
-    const startTimed = container.querySelector('#btn-start-timed') || container.querySelector('#btn-replay-timed');
-    if (startRelaxed) startRelaxed.addEventListener('click', () => startQuiz(false));
-    if (startTimed) startTimed.addEventListener('click', () => startQuiz(true));
+    container.querySelectorAll('[data-pool]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        poolFilter = btn.dataset.pool;
+        rerender();
+      });
+    });
+
+    const startBus = container.querySelector('#btn-start-bus') || container.querySelector('#btn-replay-bus');
+    const startRelaxed = container.querySelector('#btn-start-relaxed') || container.querySelector('#btn-replay-all');
+    const startTimed = container.querySelector('#btn-start-timed');
+    const backMenu = container.querySelector('#btn-back-menu');
+
+    if (startBus) startBus.addEventListener('click', () => startQuiz(false, 8));
+    if (startRelaxed) startRelaxed.addEventListener('click', () => startQuiz(false, null));
+    if (startTimed) startTimed.addEventListener('click', () => startQuiz(true, null));
+    if (backMenu) {
+      backMenu.addEventListener('click', () => {
+        quizRunning = false;
+        rerender();
+      });
+    }
 
     container.querySelectorAll('[data-qopt]').forEach((btn) => {
       btn.addEventListener('click', () => {

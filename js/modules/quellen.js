@@ -15,7 +15,7 @@ function getFilteredSources(examFilter) {
 }
 
 export function renderQuellen(container, ctx) {
-  const { state, awardXP, showToast } = ctx;
+  const { state, t, awardXP, showToast } = ctx;
   const sources = getFilteredSources(state.examFilter);
 
   if (!activeSourceId || !sources.some((s) => s.id === activeSourceId)) {
@@ -46,36 +46,41 @@ export function renderQuellen(container, ctx) {
         <div>
           <div class="eyebrow">Operator: Analysieren (4 Arbeitsschritte)</div>
           <h1>Quellen-Detektiv</h1>
-          <p class="lead">Statt vier Seiten am Stück zu schreiben, zerlegst du echte Klausurquellen Schritt für Schritt direkt am Originaltext.</p>
+          <p class="lead">
+            ${t(
+              'Zerlege echte Klausurquellen & wahrscheinliche Prüfungsquellen Schritt für Schritt direkt am Originaltext.',
+              'Tipp: Im Einfachen Modus siehst du unter jedem alten Satz eine kurze, moderne Übersetzung!'
+            )}
+          </p>
         </div>
-        <div class="subtabs" style="margin-bottom:0;">
-          ${sources
-            .map(
-              (s) => `
-              <button
-                type="button"
-                id="src-tab-${s.id}"
-                class="filter-pill ${s.id === activeSourceId ? 'is-active' : ''}"
-                data-source-id="${s.id}"
-              >
-                ${s.id === 'verbruderung_1849' ? 'J1.1 · Die Verbrüderung (1849)' : 'J1.2 · Rosa Luxemburg (1918)'}
-                ${state.completedMissions.includes(`source:${s.id}`) ? ' ✓' : ''}
-              </button>`
-            )
-            .join('')}
-        </div>
+      </div>
+
+      <div class="subtabs">
+        ${sources
+          .map(
+            (s) => `
+            <button
+              type="button"
+              id="src-tab-${s.id}"
+              class="filter-pill ${s.id === activeSourceId ? 'is-active' : ''}"
+              data-source-id="${s.id}"
+            >
+              ${s.shortTab}${state.completedMissions.includes(`source:${s.id}`) ? ' ✓' : ''}
+            </button>`
+          )
+          .join('')}
       </div>
 
       <div class="source-workspace">
         <article class="source-paper" aria-label="Historische Textquelle">
-          <span class="tag tag-crimson">${source.tag}</span>
+          <span class="tag ${source.isPrognosis ? 'tag-prussian' : 'tag-crimson'}">${source.tag}</span>
           <h2 style="margin-top: 10px;">${source.title}</h2>
           <p class="source-citation">${source.citation}</p>
 
           ${
             !isAllDone && mission.type === 'highlight' && !stepSolved
               ? `<div class="feedback-box is-info" style="margin-top:0; margin-bottom:14px;">
-                  <strong>Klicke direkt auf den passenden Textabschnitt unten!</strong>
+                  <strong>Tippe unten auf den passenden Textabschnitt!</strong>
                 </div>`
               : ''
           }
@@ -103,7 +108,14 @@ export function renderQuellen(container, ctx) {
                     ${isSelectable ? '' : 'disabled'}
                   >
                     <span class="seg-lines">${seg.lines}</span>
-                    <span>${seg.text}</span>
+                    <span>
+                      ${seg.text}
+                      ${
+                        state.simpleMode && seg.simple
+                          ? `<span class="seg-simple-box">Klartext: ${seg.simple}</span>`
+                          : ''
+                      }
+                    </span>
                   </button>`;
               })
               .join('')}
@@ -134,11 +146,14 @@ export function renderQuellen(container, ctx) {
                 <span class="tag tag-sage">Quelle gemeistert ✓</span>
                 <h2 style="margin-top:10px;">Alle Schritte gelöst!</h2>
                 <p class="lead" style="font-size:0.92rem;">
-                  Du hast Formalia, Belegstellen, Sprache, historischen Kontext und Kernaussage dieser Klausurquelle sicher drauf.
+                  ${t(
+                    'Du hast Formalia, Belegstellen, Sprache, historischen Kontext und Kernaussage dieser Quelle sicher drauf.',
+                    'Super gemacht! Du kennst jetzt alle wichtigen Stellen und Fakten zu dieser Quelle.'
+                  )}
                 </p>
                 <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;">
                   <button type="button" id="btn-source-replay" class="btn btn-secondary">Nochmal üben</button>
-                  <button type="button" id="btn-source-guide" class="btn btn-ink">Satzbausteine ansehen</button>
+                  <button type="button" id="btn-source-guide" class="btn btn-ink">Satzbausteine</button>
                 </div>
               `
               : `
@@ -148,7 +163,7 @@ export function renderQuellen(container, ctx) {
                     ${missionIndex + 1} / ${source.missions.length}
                   </span>
                 </div>
-                <p class="mission-prompt">${mission.prompt}</p>
+                <p class="mission-prompt">${t(mission.prompt, mission.simplePrompt)}</p>
 
                 ${
                   mission.type === 'choice'
@@ -168,14 +183,17 @@ export function renderQuellen(container, ctx) {
                                 class="${cls}"
                                 data-choice-idx="${idx}"
                                 ${stepSolved ? 'disabled' : ''}
-                              >${opt.text}</button>`;
+                              >${t(opt.text, opt.simpleText)}</button>`;
                           })
                           .join('')}
                       </div>
                     `
                     : `
                       <p style="font-size:0.86rem; color:var(--ink-secondary); margin:0 0 12px;">
-                        Tippe links (oder oben auf dem Handy) auf den Textabschnitt mit der passenden Stelle.
+                        ${t(
+                          'Tippe auf den passenden Abschnitt in der Textquelle.',
+                          'Scrolle kurz zum Text und tippe den passenden Abschnitt an.'
+                        )}
                       </p>
                       ${
                         !stepSolved
@@ -236,9 +254,9 @@ export function renderQuellen(container, ctx) {
         selectedChoiceIdx = idx;
         if (opt.correct) {
           stepSolved = true;
-          stepFeedback = { type: 'success', text: opt.feedback };
+          stepFeedback = { type: 'success', text: t(opt.feedback, opt.simpleFeedback) };
         } else {
-          stepFeedback = { type: 'error', text: opt.feedback };
+          stepFeedback = { type: 'error', text: t(opt.feedback, opt.simpleFeedback) };
         }
         rerender();
       });
@@ -251,7 +269,7 @@ export function renderQuellen(container, ctx) {
           foundSegmentIds.add(segId);
           wrongSegmentId = null;
           stepSolved = true;
-          stepFeedback = { type: 'success', text: mission.successFeedback };
+          stepFeedback = { type: 'success', text: t(mission.successFeedback, mission.simpleSuccess) };
         } else {
           wrongSegmentId = segId;
           stepFeedback = { type: 'error', text: `Noch nicht ganz. Tipp: ${mission.hint}` };

@@ -1255,7 +1255,82 @@ h3 {
 }
 
 /* ==========================================================================
-   Toast Notification & Modal
+   Einfache Sprache Toggle & Bus-Modus Readability
+   ========================================================================== */
+
+.simple-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.simple-toggle:hover {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+}
+
+.simple-toggle.is-on {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #FFFFFF;
+}
+
+.simple-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+}
+
+.simple-toggle.is-on .simple-dot {
+  background: #D9F9E6;
+}
+
+body.is-simple-mode {
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+
+body.is-simple-mode .choice-btn,
+body.is-simple-mode .sort-card-text,
+body.is-simple-mode .feedback-box,
+body.is-simple-mode .check-item {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.seg-simple-box {
+  display: block;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--sage-soft);
+  color: #16442F;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Mobile Bottom Thumb Navigation (Hidden on Desktop)
+   ========================================================================== */
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* ==========================================================================
+   Toast Notification
    ========================================================================== */
 
 .toast {
@@ -1282,7 +1357,7 @@ h3 {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Responsive Breakpoints (Tablet & Phone / Bus-Optimized)
    ========================================================================== */
 
 @media (max-width: 880px) {
@@ -1294,43 +1369,187 @@ h3 {
 
   .mission-panel {
     position: static;
+    order: -1;
   }
 }
 
-@media (max-width: 600px) {
-  .topbar-inner {
-    padding: 10px 14px;
-  }
-
-  .stat-chip--rank {
+@media (max-width: 720px) {
+  .nav-tabs-wrap {
     display: none;
   }
 
+  .topbar-inner {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+
+  .brand-text strong {
+    font-size: 0.98rem;
+  }
+
+  .brand-text span {
+    font-size: 0.7rem;
+  }
+
+  .stat-chip--rank,
+  .stat-chip--streak {
+    display: none;
+  }
+
+  .simple-toggle {
+    padding: 7px 11px;
+    font-size: 0.78rem;
+  }
+
   .app-main {
-    padding: 18px 14px 64px;
+    padding: 16px 14px 96px;
   }
 
   .hero-banner,
   .paper-card,
   .source-paper,
   .mission-panel {
-    padding: 18px;
+    padding: 16px;
+    border-radius: var(--radius-md);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .btn,
+  .choice-btn,
+  .sort-btn,
+  .filter-pill {
+    min-height: 44px;
+  }
+
+  .choice-btn {
+    padding: 13px 14px;
+  }
+
+  .filter-bar,
+  .subtabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-bar::-webkit-scrollbar,
+  .subtabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .sort-actions {
     grid-template-columns: 1fr;
   }
 
+  .scale-visual {
+    gap: 8px;
+    padding: 12px 10px;
+  }
+
+  .scale-beam {
+    width: 52px;
+  }
+
   .source-segment {
     grid-template-columns: 1fr;
-    gap: 2px;
+    gap: 4px;
+    padding: 12px;
   }
 
   .bar-chart {
-    gap: 8px;
+    gap: 6px;
+    padding: 18px 8px 10px;
   }
 
   .bar-col {
     width: 20px;
+  }
+
+  .stat-table th,
+  .stat-table td {
+    padding: 8px 6px;
+    font-size: 0.78rem;
+  }
+
+  .party-stance-btns {
+    grid-template-columns: 1fr;
+  }
+
+  .stance-btn {
+    min-height: 40px;
+    font-size: 0.82rem;
+  }
+
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: rgba(252, 251, 247, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border-strong);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 18px rgba(27, 26, 23, 0.08);
+  }
+
+  .mob-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    border-radius: 8px;
+    color: var(--ink-muted);
+    font-size: 0.65rem;
+    font-weight: 600;
+    min-height: 48px;
+  }
+
+  .mob-nav-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .mob-nav-btn.is-active {
+    color: var(--crimson);
+    background: var(--crimson-soft);
+  }
+
+  .toast {
+    left: 14px;
+    right: 14px;
+    bottom: 74px;
+    text-align: center;
   }
 }

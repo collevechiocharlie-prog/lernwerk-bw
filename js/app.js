@@ -26,17 +26,39 @@ function updateHeaderStats() {
   const xpEl = document.getElementById('header-xp');
   const streakEl = document.getElementById('header-streak');
   const rankEl = document.getElementById('header-rank');
+  const simpleBtn = document.getElementById('btn-simple-toggle');
+  const simpleLabel = document.getElementById('simple-toggle-label');
   const rank = getRank(state.xp);
 
   if (xpEl) xpEl.textContent = `${state.xp} XP`;
   if (streakEl) streakEl.textContent = `${state.streak}d`;
   if (rankEl) rankEl.textContent = rank.title;
 
-  document.querySelectorAll('.nav-tab').forEach((btn) => {
+  document.body.classList.toggle('is-simple-mode', Boolean(state.simpleMode));
+  if (simpleBtn) {
+    simpleBtn.classList.toggle('is-on', Boolean(state.simpleMode));
+    simpleBtn.setAttribute('aria-pressed', state.simpleMode ? 'true' : 'false');
+  }
+  if (simpleLabel) {
+    simpleLabel.textContent = state.simpleMode ? 'Einfach: An' : 'Einfach: Aus';
+  }
+
+  document.querySelectorAll('.nav-tab, .mob-nav-btn').forEach((btn) => {
     const isActive = btn.dataset.tab === state.activeTab;
     btn.classList.toggle('is-active', isActive);
     btn.setAttribute('aria-current', isActive ? 'page' : 'false');
   });
+}
+
+function toggleSimpleMode() {
+  state.simpleMode = !state.simpleMode;
+  saveState(state);
+  showToast(
+    state.simpleMode
+      ? 'Einfache Sprache AN (kurze Sätze & Übersetzungen für unterwegs!)'
+      : 'Normale Klausursprache wieder aktiv.'
+  );
+  renderCurrentView();
 }
 
 function awardXP(amount, missionKey = null) {
@@ -81,8 +103,10 @@ function renderCurrentView(options = {}) {
 
   const ctx = {
     state,
+    t: (normal, simple) => (state.simpleMode && simple ? simple : normal),
     navigate,
     setExamFilter,
+    toggleSimpleMode,
     awardXP,
     showToast,
     save: () => saveState(state),
@@ -119,13 +143,18 @@ function init() {
     state.activeTab = hashTab;
   }
 
-  document.querySelectorAll('.nav-tab').forEach((btn) => {
+  document.querySelectorAll('.nav-tab, .mob-nav-btn').forEach((btn) => {
     btn.addEventListener('click', () => navigate(btn.dataset.tab));
   });
 
   const brandBtn = document.getElementById('brand-home-btn');
   if (brandBtn) {
     brandBtn.addEventListener('click', () => navigate('home'));
+  }
+
+  const simpleBtn = document.getElementById('btn-simple-toggle');
+  if (simpleBtn) {
+    simpleBtn.addEventListener('click', toggleSimpleMode);
   }
 
   window.addEventListener('hashchange', () => {
