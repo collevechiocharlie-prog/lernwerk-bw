@@ -231,6 +231,97 @@ export const GESCHICHTE_DATA = {
       ]
     },
     {
+      id: 'manifest_1848',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      shortTab: 'Lernzettel · Komm. Manifest (1848)',
+      tag: 'Lernzettel J1.1 · Quellen-Beispiel',
+      title: 'Marx & Engels: „Kommunistisches Manifest“ (1848)',
+      citation: 'Karl Marx & Friedrich Engels: Manifest der Kommunistischen Partei (1848) – Beispiel aus deinem Lernzettel S. 5',
+      vocab: [
+        { term: 'Bourgeoisie', meaning: 'Besitzer der Produktionsmittel (Fabriken, Maschinen, Kapital).' },
+        { term: 'Proletariat', meaning: 'Lohnarbeiter, die nur ihre eigene Arbeitskraft verkaufen können.' },
+        { term: 'Arbeitsteilung', meaning: 'Zerlegung der Arbeit in immer kleinere, eintönige Handgriffe.' }
+      ],
+      segments: [
+        {
+          id: 'km1',
+          lines: 'Z. 1–6',
+          text: 'Die ganze Gesellschaft spaltet sich mehr und mehr in zwei große feindliche Lager, in zwei große, einander direkt gegenüberstehende Klassen: Bourgeoisie und Proletariat.',
+          simple: 'Die Gesellschaft teilt sich immer stärker in zwei verfeindete Gruppen: reiche Fabrikbesitzer und arme Lohnarbeiter.'
+        },
+        {
+          id: 'km2',
+          lines: 'Z. 38–44',
+          text: 'Durch die Ausdehnung der Maschinerie und die Teilung der Arbeit hat die Arbeit der Proletarier allen selbstständigen Charakter verloren. Der Arbeiter wird ein bloßes Zubehör der Maschine, von dem nur der einfachste, eintönigste, am leichtesten erlernbare Handgriff verlangt wird.',
+          simple: 'Wegen der Maschinen und Arbeitsteilung ist der Arbeiter nicht mehr selbstständig – er ist nur noch ein „Anhängsel der Maschine“.'
+        },
+        {
+          id: 'km3',
+          lines: 'Z. 45–50',
+          text: 'Die Kosten, die der Arbeiter verursacht, beschränken sich daher fast nur auf die Lebensmittel, die er zu seinem Unterhalt und zur Fortpflanzung seiner Rasse bedarf.',
+          simple: 'Der Arbeiter bekommt gerade so viel Lohn, dass er überleben und weiterarbeiten kann.'
+        }
+      ],
+      missions: [
+        {
+          step: 'Schritt 1 · Einordnen',
+          type: 'choice',
+          prompt: 'Wie ordnest du diesen Text von 1848 formal richtig ein (Lernzettel S. 5)?',
+          simplePrompt: 'Was für eine Quelle ist das Kommunistische Manifest (1848)?',
+          options: [
+            {
+              text: 'Zeitgenössische politische Programmschrift von Karl Marx & Friedrich Engels (1848) aus stark parteiischer, antikapitalistischer Perspektive',
+              simpleText: 'Eine zeitgenössische politische Kampfschrift von Marx & Engels (1848) – klar gegen Kapitalisten',
+              correct: true,
+              feedback: 'Volle VP! Du trennst sauber „zeitgenössische Quelle“ von einer späteren Darstellung und benennst den Standort.',
+              simpleFeedback: 'Richtig! Zeitgenössische Quelle + klar parteiisch auf Seite der Arbeiter.'
+            },
+            {
+              text: 'Neutrale historische Rückschau eines Historikers aus dem 20. Jahrhundert',
+              simpleText: 'Ein neutraler Schulbuchtext aus dem 20. Jahrhundert',
+              correct: false,
+              feedback: 'Achtung (Lernzettel S. 5): Immer unterscheiden zwischen zeitgenössischer Quelle (1848) und späterer historischer Darstellung!',
+              simpleFeedback: 'Nein! Der Text entstand direkt 1848 – also eine zeitgenössische Quelle.'
+            }
+          ]
+        },
+        {
+          step: 'Schritt 2 · Sprachbild & Wirkung',
+          type: 'highlight',
+          prompt: 'Klicke auf die Passage mit dem berühmten Sprachbild aus deinem Lernzettel („bloßes Zubehör der Maschine“).',
+          simplePrompt: 'Tippe auf die Stelle mit „bloßes Zubehör der Maschine“!',
+          targetSegmentId: 'km2',
+          successFeedback: 'Exakt wie im Lernzettel! Das Bild „bloßes Zubehör der Maschine“ (Z. 42–43) kehrt das Verhältnis von Mensch und Werkzeug um und zeigt den Verlust von Selbstständigkeit.',
+          simpleSuccess: 'Volltreffer! Normalerweise steuert der Mensch das Werkzeug – hier ist es umgekehrt!',
+          hint: 'Mittlerer Abschnitt (Z. 38–44).'
+        },
+        {
+          step: 'Schritt 3 · Deuten & Grenzen prüfen',
+          type: 'choice',
+          prompt: 'Was zeigt diese Quelle besonders gut – und was blendet sie bewusst aus?',
+          simplePrompt: 'Was zeigt der Text gut und was lässt er weg?',
+          options: [
+            {
+              text: 'Sie zeigt eindrucksvoll die Entfremdung und Armut der Fabrikarbeiter, blendet aber das breite Bürgertum (Klein-/Bildungsbürger) sowie langfristige Fortschritte und Reformen bewusst aus.',
+              simpleText: 'Zeigt die harte Fabrikarbeit sehr deutlich – blendet aber andere Gruppen (z. B. Kleinbürger) und spätere Verbesserungen aus.',
+              correct: true,
+              feedback: 'Perfekte Quellenkritik (Schritt 3 im Lernzettel)! Eine politische Streitschrift spitzt bewusst auf zwei Lager zu.',
+              simpleFeedback: 'Super! Genau so prüft man eine Quelle kritisch.'
+            },
+            {
+              text: 'Sie beweist objektiv, dass es 1848 in Deutschland überhaupt keine Bauern oder Handwerker mehr gab.',
+              simpleText: 'Sie beweist, dass es 1848 keine Bauern mehr gab.',
+              correct: false,
+              feedback: 'Falsch! 1848 lebte noch ein Großteil der Deutschen auf dem Land – Marx & Engels spitzen bewusst zu.',
+              simpleFeedback: 'Falsch – 1848 gab es noch sehr viele Bauern! Der Text übertreibt bewusst.'
+            }
+          ]
+        }
+      ]
+    },
+    {
       id: 'luxemburg_1918',
       examId: 'j1_2',
       isPrognosis: false,
@@ -631,6 +722,91 @@ export const GESCHICHTE_DATA = {
             correct: false,
             feedback: 'Zu einseitig – ignoriert Bürgertum, technischen Fortschritt und langfristige Entwicklung.',
             simpleFeedback: 'Zu einseitig! Es gab auch große langfristige Fortschritte.'
+          }
+        ]
+      }
+    },
+    {
+      id: 'reichsgruendung_1871',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      vp: 12,
+      shortTab: 'Lernzettel · 1871: 1848 erfüllt?',
+      question: 'Lernzettel J1.1: Inwiefern erfüllte die Reichsgründung 1871 die Forderungen von 1848/49?',
+      simpleQuestion: 'Lernzettel J1.1: Hat das Kaiserreich 1871 die Ziele von 1848 erfüllt (Pro) oder nicht (Contra)?',
+      sideLabels: {
+        pro: 'Pro (Erfüllt)',
+        contra: 'Contra (Defizite)',
+        trap: 'Falle / Falsch'
+      },
+      cards: [
+        {
+          id: 'r1',
+          text: 'Die nationale Einheit gelang als kleindeutscher Bundesstaat unter preußischer Führung (18. Januar 1871 in Versailles).',
+          simpleText: 'Deutschland wurde endlich ein geeinter Nationalstaat (18.1.1871, kleindeutsch ohne Österreich).',
+          category: 'pro',
+          explanation: 'Das Ziel „Einheit“ aus 1848/49 wurde verwirklicht – allerdings „von oben“ durch Bismarck und die Fürsten.',
+          simpleExplanation: 'Ziel „Einheit“ geschafft – aber „von oben“ statt vom Volk.'
+        },
+        {
+          id: 'r2',
+          text: 'Der Reichstag wurde von Männern ab 25 allgemein, direkt, frei, gleich und geheim gewählt und musste Gesetzen zustimmen.',
+          simpleText: 'Männer ab 25 wählten den Reichstag allgemein & gleich – und ohne Reichstag gab es keine Gesetze.',
+          category: 'pro',
+          explanation: 'Echte parlamentarische Mitwirkung an der Gesetzgebung und am Haushalt!',
+          simpleExplanation: 'Wichtiger Fortschritt: Der Reichstag durfte bei Gesetzen mitbestimmen.'
+        },
+        {
+          id: 'r3',
+          text: 'Die Reichsverfassung von 1871 enthielt KEINEN eigenen Grundrechtskatalog (anders als die Paulskirchenverfassung 1849).',
+          simpleText: 'In der Verfassung von 1871 fehlte ein eigener Grundrechtskatalog!',
+          category: 'contra',
+          explanation: 'Zentraler Unterschied zu 1848/49: Viele Liberale stellten 1871 „Einheit vor Freiheit“.',
+          simpleExplanation: 'Großes Minus gegenüber 1849: Keine eigenen Grundrechte in der Verfassung.'
+        },
+        {
+          id: 'r4',
+          text: 'Der Kaiser ernannte den Reichskanzler und befehligte das Militär – der Reichstag konnte den Kanzler per Misstrauensvotum NICHT absetzen.',
+          simpleText: 'Der Kaiser bestimmte Kanzler & Militär. Der Reichstag konnte den Kanzler nicht abwählen!',
+          category: 'contra',
+          explanation: 'Kernmerkmal des obrigkeitsstaatlichen Systems: Keine parlamentarische Verantwortlichkeit der Regierung.',
+          simpleExplanation: 'Macht blieb oben beim Kaiser – keine echte parlamentarische Demokratie.'
+        },
+        {
+          id: 'r5',
+          text: 'Im Bundesrat konnte Preußen Verfassungsänderungen blockieren; im Preußischen Landtag galt das ungleiche Dreiklassenwahlrecht, und Frauen blieben überall ausgeschlossen.',
+          simpleText: 'Preußen konnte im Bundesrat blockieren, hatte das ungleiche Dreiklassenwahlrecht und Frauen durften nirgends wählen.',
+          category: 'contra',
+          explanation: 'Starke preußische Dominanz und massive politische Ungleichheit.',
+          simpleExplanation: 'Reiche Steuerzahler hatten in Preußen viel mehr Einfluss; Frauen gar keinen.'
+        },
+        {
+          id: 'r6',
+          text: '1871 entstand durch eine friedliche Volksabstimmung eine parlamentarische Republik mit Frauenwahlrecht.',
+          simpleText: '1871 wurde per Volksabstimmung eine Republik mit Frauenwahlrecht gegründet.',
+          category: 'trap',
+          explanation: 'FALSCH! 1871 war eine „Revolution von oben“ (nach 3 Einigungskriegen) als Monarchie unter Wilhelm I. – Republik & Frauenwahlrecht kamen erst 1918/19!',
+          simpleExplanation: 'FALLE! 1871 war ein Kaiserreich „von oben“ – Republik & Frauenwahlrecht gab es erst 1918/19!'
+        }
+      ],
+      fazitQuiz: {
+        prompt: 'Welches Urteil aus deinem Lernzettel (S. 4) fasst das Kaiserreich 1871 am präzisesten zusammen?',
+        simplePrompt: 'Welches Urteil aus deinem Lernzettel trifft 1871 auf den Punkt?',
+        options: [
+          {
+            text: 'Die Reichsgründung verwirklichte die nationale Einheit und ermöglichte über Reichstagswahlen echte Mitwirkung an Gesetzen. Weil aber der Kaiser die Regierung bestimmte und der Reichstag sie nicht absetzen konnte, blieb das Reich ein halbparlamentarischer Staat mit obrigkeitsstaatlichen Zügen.',
+            simpleText: 'Einheit geschafft und der Reichstag durfte bei Gesetzen mitreden. Aber weil der Kaiser die Regierung bestimmte und der Reichstag sie nicht absetzen konnte, blieb es ein „halbparlamentarischer Staat mit obrigkeitsstaatlichen Zügen“.',
+            correct: true,
+            feedback: '100% Lernzettel-Treffer! Der Begriff „halbparlamentarischer Staat mit obrigkeitsstaatlichen Zügen“ ist das perfekte Oberstufen-Urteil.',
+            simpleFeedback: 'Perfekt! Merk dir die Formel: „halbparlamentarischer Staat mit obrigkeitsstaatlichen Zügen“.'
+          },
+          {
+            text: 'Das Kaiserreich 1871 erfüllte restlos alle demokratischen Freiheitsforderungen der Paulskirche.',
+            simpleText: '1871 wurden alle Freiheitsziele von 1848 komplett erfüllt.',
+            correct: false,
+            feedback: 'Falsch: Es fehlten Grundrechtskatalog, parlamentarische Regierungskontrolle und echte Volkssouveränität.',
+            simpleFeedback: 'Nein! Grundrechte und volle Macht für das Parlament fehlten.'
           }
         ]
       }
@@ -1370,20 +1546,276 @@ export const GESCHICHTE_DATA = {
       answer: 0,
       explanation: 'Nur die SPD stimmte im Reichstag gegen das Ermächtigungsgesetz (KPD-Abgeordnete waren bereits verhaftet oder geflohen).',
       simpleExplanation: 'Das Ermächtigungsgesetz! Nur die SPD stimmte mutig dagegen (KPD war schon verhaftet).'
+    },
+
+    /* --- 14 NEUE Fragen direkt aus deinem Lernzettel_Geschichte_J1.pdf (Klausur 1) --- */
+    {
+      id: 'lz1',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      category: 'Lernzettel J1.1 · Moderne',
+      question: 'Was ist der Unterschied zwischen „Moderne“ und „Modernisierung“?',
+      simpleQuestion: 'Moderne vs. Modernisierung – was ist der Unterschied?',
+      options: [
+        'Moderne = Epoche neuer Herrschafts-/Arbeitsformen; Modernisierung = langfristiger Prozess dorthin',
+        'Moderne = Mittelalter; Modernisierung = Digitalisierung',
+        'Beide Begriffe bedeuten exakt dasselbe',
+        'Moderne = nur Wirtschaft; Modernisierung = nur Kunst'
+      ],
+      answer: 0,
+      explanation: 'Lernzettel S. 1: Moderne = Epoche; Modernisierung = langfristiger Prozess (verläuft je nach Land unterschiedlich schnell).',
+      simpleExplanation: 'Moderne = die Epoche. Modernisierung = der lange Prozess dorthin!'
+    },
+    {
+      id: 'lz2',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      category: 'Lernzettel J1.1 · Doppelrevolution',
+      question: 'Welche Umbrüche bilden die „Doppelrevolution“?',
+      simpleQuestion: 'Aus welchen zwei Teilen besteht die „Doppelrevolution“?',
+      options: [
+        'Politische Revolutionen (1776 USA, 1789 Frankreich) + Industrielle Revolution (ab 1780er England)',
+        'Revolution 1848 + Novemberrevolution 1918',
+        'Erster Weltkrieg + Zweiter Weltkrieg',
+        'Wiener Kongress 1815 + Reichsgründung 1871'
+      ],
+      answer: 0,
+      explanation: 'Politische Revolutionen verändern, WER herrscht & welche Rechte gelten; die Industrielle Revolution verändert, WIE produziert & gelebt wird.',
+      simpleExplanation: 'Politik (USA 1776, Frankreich 1789) + Wirtschaft (Fabriken ab 1780er in England) wirken zusammen!'
+    },
+    {
+      id: 'lz3',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      category: 'Lernzettel J1.1 · Moderne',
+      question: 'Wie verändert sich die Gesellschaft im Zuge der Modernisierung?',
+      simpleQuestion: 'Was ändert sich in der Gesellschaft bei der Modernisierung?',
+      options: [
+        'Von der Ständegesellschaft (Geburt bestimmt Rang) zur bürgerlichen Klassengesellschaft (Besitz, Bildung, Leistung)',
+        'Von der Demokratie zurück zur Ständegesellschaft',
+        'Alle Menschen erhalten sofort das gleiche Einkommen',
+        'Adel und Klerus bekommen mehr Vorrechte'
+      ],
+      answer: 0,
+      explanation: 'Lernzettel S. 1: Ständegesellschaft (Geburt) → Klassengesellschaft (Besitz, Bildung, Leistung). Politik: Konstitutionalisierung & Partizipation.',
+      simpleExplanation: 'Früher zählte die Geburt (Stände) – jetzt zählen Besitz, Bildung und Leistung (Klassen).'
+    },
+    {
+      id: 'lz4',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      category: 'Lernzettel J1.1 · Industrialisierung',
+      question: 'Welche Reihenfolge der 3 Industrialisierungsphasen & Leitbranchen stimmt?',
+      simpleQuestion: 'Was sind die 3 Phasen & Leitbranchen der Industrialisierung?',
+      options: [
+        '1. Frühindustrialisierung (Textil) → 2. Durchbruch/„Take-off“ (Eisenbahn) → 3. Hochindustrialisierung (Elektrotechnik & Chemie)',
+        '1. Chemie → 2. Textil → 3. Eisenbahn',
+        '1. Eisenbahn → 2. Elektrotechnik → 3. Landwirtschaft',
+        '1. Hochindustrialisierung → 2. Take-off → 3. Frühindustrialisierung'
+      ],
+      answer: 0,
+      explanation: 'Lernzettel S. 2: Textil (Ende 18./Anf. 19. Jh.) → Eisenbahn „Take-off“ (Anf.–Mitte 19. Jh.) → Elektrotechnik & Chemie (ab Ende 19. Jh.).',
+      simpleExplanation: 'Merksatz: Textil → Eisenbahn (Take-off) → Strom & Chemie!'
+    },
+    {
+      id: 'lz5',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      category: 'Lernzettel J1.1 · Industrialisierung',
+      question: 'Was meint „Strukturwandel“ bei der Industrialisierung?',
+      simpleQuestion: 'Was bedeutet „Strukturwandel“?',
+      options: [
+        'Der primäre Sektor (Landwirtschaft) sinkt; sekundärer (Industrie) & tertiärer Sektor (Dienstleistungen) wachsen',
+        'Immer mehr Menschen arbeiten wieder als Bauern auf dem Land',
+        'Städte werden kleiner und Dörfer wachsen',
+        'Es gibt keine Fabriken mehr'
+      ],
+      answer: 0,
+      explanation: 'Lernzettel S. 2: Gleichzeitig zieht Fabrikarbeit Menschen vom Land in wachsende Städte (Urbanisierung).',
+      simpleExplanation: 'Weniger Landwirtschaft (primär), mehr Industrie (sekundär) & Dienstleistungen (tertiär) → Menschen ziehen in Städte (Urbanisierung).'
+    },
+    {
+      id: 'lz6',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      category: 'Lernzettel J1.1 · Adam Smith',
+      question: 'Was beschreibt Adam Smiths „unsichtbare Hand“ („Der Wohlstand der Nationen“, 1776)?',
+      simpleQuestion: 'Was meint Adam Smith (1776) mit der „unsichtbaren Hand“?',
+      options: [
+        'Wer im Wettbewerb Gewinn will, muss gute Qualität/günstige Preise bieten – so nützt Eigennutz unbeabsichtigt auch anderen',
+        'Der Staat plant jeden Preis und jede Fabrik zentral',
+        'Der König verteilt heimlich Geld an Fabriken',
+        'Arbeiter müssen ohne Lohn arbeiten'
+      ],
+      answer: 0,
+      explanation: 'Lernzettel S. 2: Chancen = Eigeninitiative & Wachstum; Grenzen = Verdrängung Schwächerer → Gegenmaßnahmen: soziale Absicherung & Regeln gegen Monopole/Kartelle.',
+      simpleExplanation: 'Wettbewerb sorgt für bessere & günstigere Waren. Aber Achtung: Gegen Monopole/Kartelle braucht es Regeln!'
+    },
+    {
+      id: 'lz7',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      category: 'Lernzettel J1.1 · 1815–1848',
+      question: 'Wofür standen der Wiener Kongress (1815) und die „Restauration“?',
+      simpleQuestion: 'Was passierte 1815 beim Wiener Kongress?',
+      options: [
+        'Neuordnung Europas nach Napoleon, Wiederherstellung der Fürstenherrschaft, Heilige Allianz (RUS/ÖST/PR) & Deutscher Bund',
+        'Gründung des Deutschen Kaiserreichs unter Wilhelm I.',
+        'Einführung der Republik in ganz Europa',
+        'Abschaffung aller Fürsten und Könige'
+      ],
+      answer: 0,
+      explanation: 'Lernzettel S. 3: Restauration = Fürstenherrschaft wieder festigen; Heilige Allianz schützt monarchische Ordnung.',
+      simpleExplanation: '1815 = Fürsten holen ihre Macht zurück („Restauration“), gründen Heilige Allianz & Deutschen Bund.'
+    },
+    {
+      id: 'lz8',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      category: 'Lernzettel J1.1 · 1848/49',
+      question: 'Was unterschied Liberale und Demokraten in der Frankfurter Paulskirche (1848/49)?',
+      simpleQuestion: 'Liberale vs. Demokraten in der Paulskirche – wer wollte was?',
+      options: [
+        'Liberale: konstitutionelle Monarchie + oft Zensuswahlrecht; Demokraten: Republik + gewählter Präsident + allgemeines Männerwahlrecht',
+        'Liberale wollten eine Diktatur; Demokraten wollten den alten Absolutismus',
+        'Beide wollten keinen Nationalstaat',
+        'Demokraten wollten das Zensuswahlrecht nur für Reiche'
+      ],
+      answer: 0,
+      explanation: 'Lernzettel S. 3: Und Konservative wollten einen starken Erbkaiser. Zensuswahlrecht bindet Mitsprache an Besitz/Steuern!',
+      simpleExplanation: 'Konservative = starker Kaiser · Liberale = Monarchie + Verfassung (oft Wahlrecht nach Geld/Steuer) · Demokraten = Republik + allgemeines Männerwahlrecht.'
+    },
+    {
+      id: 'lz9',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      category: 'Lernzettel J1.1 · 1871',
+      question: 'Über welche drei Einigungskriege und wann genau entstand das Deutsche Kaiserreich?',
+      simpleQuestion: 'Welche 3 Kriege führten zur Reichsgründung 1871 (und genaues Datum)?',
+      options: [
+        'Dänemark (1864), Österreich (1866), Frankreich (1870/71) → Kaiserproklamation am 18. Januar 1871 in Versailles',
+        'England (1848), Russland (1855), USA (1865) → 9. November 1871',
+        'Nur ein Krieg gegen Frankreich 1849 → 1. Mai 1871 in Frankfurt',
+        'Friedlich ohne Kriege durch Volksabstimmung am 18. Januar 1871'
+      ],
+      answer: 0,
+      explanation: 'Lernzettel S. 4: „Revolution von oben“ unter Bismarck – Wilhelm I. wird am 18.01.1871 im Spiegelsaal von Versailles zum Kaiser ausgerufen.',
+      simpleExplanation: 'Kriege: 1864 Dänemark, 1866 Österreich, 1870/71 Frankreich → 18. Januar 1871: Wilhelm I. wird Kaiser in Versailles!'
+    },
+    {
+      id: 'lz10',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      category: 'Lernzettel J1.1 · 1871',
+      question: 'Warum konnte der Reichstag im Kaiserreich (1871) den Reichskanzler NICHT stürzen?',
+      simpleQuestion: 'Warum war der Reichskanzler 1871 nicht vom Reichstag abhängig?',
+      options: [
+        'Der Kaiser ernannte den Reichskanzler – dieser brauchte kein Vertrauen der Reichstagsmehrheit (kein Misstrauensvotum)',
+        'Es gab im Kaiserreich gar keinen Reichstag',
+        'Der Reichskanzler wurde direkt vom Volk auf Lebenszeit gewählt',
+        'Der Bundesrat bestand nur aus Arbeitern'
+      ],
+      answer: 0,
+      explanation: 'Lernzettel S. 4: Deshalb spricht man von einem „halbparlamentarischen Staat mit obrigkeitsstaatlichen Zügen“.',
+      simpleExplanation: 'Nur der Kaiser ernannte und entließ den Kanzler – der Reichstag konnte ihn nicht abwählen!'
+    },
+    {
+      id: 'lz11',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      category: 'Lernzettel J1.1 · 1871 Wahlrecht',
+      question: 'Wie unterschied sich die Wahl zum Reichstag von der Wahl zum Preußischen Landtag (1871)?',
+      simpleQuestion: 'Reichstag vs. Preußischer Landtag – wie wurde gewählt?',
+      options: [
+        'Reichstag: Männer ab 25 allgemein, direkt, frei, gleich, geheim · Preußen: Dreiklassenwahlrecht (indirekt, öffentlich, ungleich nach Steuern)',
+        'In beiden durften Frauen ab 21 frei wählen',
+        'Der Reichstag hatte das Dreiklassenwahlrecht, Preußen war gleich',
+        'In beiden gab es gar keine Wahlen'
+      ],
+      answer: 0,
+      explanation: 'Lernzettel S. 4: Frauen waren in BEIDEN Fällen ausgeschlossen! Beim Reichstag benachteiligten zudem ungleiche Wahlkreisgrößen zunehmend die Städte.',
+      simpleExplanation: 'Reichstag = Männer ab 25 gleich & geheim. Preußen = Dreiklassenwahlrecht (Reiche hatten viel mehr Macht). Frauen: nirgends!'
+    },
+    {
+      id: 'lz12',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      category: 'Lernzettel J1.1 · Nationalismus',
+      question: 'Was versteht man unter „sezessionistischem Nationalismus“ im östlichen Europa?',
+      simpleQuestion: 'Was bedeutet „sezessionistischer Nationalismus“?',
+      options: [
+        'Nationalitäten wollen sich aus Vielvölkerreichen abspalten (z. B. Ungarn 1848/49, Polen 1863)',
+        'Viele kleine Staaten schließen sich friedlich zusammen',
+        'Der Wunsch nach Abschaffung aller Grenzen',
+        'Wirtschaftsliberalismus nach Adam Smith'
+      ],
+      answer: 0,
+      explanation: 'Lernzettel S. 5: In Deutschland wirkte Nationalismus einigend, in Vielvölkerreichen (z. B. Österreich-Ungarn, Russland) abspaltend (sezessionistisch).',
+      simpleExplanation: 'Sezession = Abspaltung! Gruppen (wie Ungarn 1848/49 oder Polen 1863) wollten raus aus Vielvölkerreichen.'
+    },
+    {
+      id: 'lz13',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      category: 'Lernzettel J1.1 · 1848 Vergleich',
+      question: 'Was zeigt der europäische Vergleich nach 1848 (z. B. Frankreich 1852)?',
+      simpleQuestion: 'Was lernt man aus Frankreich 1852 im Vergleich zu 1848?',
+      options: [
+        'Politische Modernisierung ist nicht unumkehrbar – in Frankreich folgte auf die Republik 1852 erneut ein Kaiserreich',
+        'Nach 1848 wurden sofort alle Länder Europas dauerhafte Republiken',
+        'In der Schweiz und den Niederlanden gab es 1848 keinerlei Verfassungen',
+        'Dänemark schaffte 1848 sein Parlament ab'
+      ],
+      answer: 0,
+      explanation: 'Lernzettel S. 5: Dänemark & Niederlande machten Verfassungsreformen, die Schweiz erhielt eine Bundesverfassung – Frankreich fiel 1852 ins Kaiserreich zurück.',
+      simpleExplanation: 'Fortschritt kann auch wieder rückgängig gemacht werden (Frankreich 1852 wieder Kaiserreich)!'
+    },
+    {
+      id: 'lz14',
+      examId: 'j1_1',
+      isPrognosis: false,
+      isLernzettel: true,
+      category: 'Lernzettel J1.1 · Statistik-Methode',
+      question: 'In Deutschland stiegen erteilte Patente 1869–1913 auf das 16,6-Fache (M 5.1). Was darf man daraus NICHT einfach schließen?',
+      simpleQuestion: 'Patente stiegen auf das 16,6-Fache (M 5.1) – welche Aussage wäre voreilig?',
+      options: [
+        'Dass die gesamte Industrieproduktion automatisch genauso stark wuchs – Patente messen nur Erfindungstätigkeit!',
+        'Dass die Erfindungstätigkeit stark gewachsen ist',
+        'Dass Forschung und Technik wichtiger wurden',
+        'Dass man die Einheit („erteilte Patente“) genau prüfen muss'
+      ],
+      answer: 0,
+      explanation: 'Lernzettel S. 5: Immer prüfen, WAS genau gezählt wurde – und: ein zeitlicher Zusammenhang allein beweist noch keine Ursache!',
+      simpleExplanation: 'Mehr Patente = mehr Erfindungen, aber es zeigt nicht direkt, wie stark die Fabriken gewachsen sind!'
     }
   ],
 
   timelineEvents: [
-    { id: 't1', year: '1780er', label: 'Anfänge der Industrialisierung in England', order: 1 },
-    { id: 't2', year: '1830er', label: 'Anfänge der Industrialisierung in Deutschland', order: 2 },
-    { id: 't3', year: '1848/49', label: 'Revolution 1848/49 & Paulskirchenverfassung', order: 3 },
-    { id: 't4', year: '27.07.1849', label: 'Artikel „Die Verbrüderung“ zum Scheitern 1848/49', order: 4 },
-    { id: 't5', year: '9.11.1918', label: 'Novemberrevolution & Ausrufung der Republik', order: 5 },
-    { id: 't6', year: '20.11.1918', label: 'Rosa Luxemburg: „Die Nationalversammlung“', order: 6 },
-    { id: 't7', year: '11.08.1919', label: 'Inkrafttreten der Weimarer Reichsverfassung', order: 7 },
-    { id: 't8', year: '1923', label: 'Krisenjahr (Ruhrbesetzung & Hyperinflation)', order: 8 },
-    { id: 't9', year: 'Okt. 1929', label: 'Weltwirtschaftskrise (Börsencrash New York)', order: 9 },
-    { id: 't10', year: '30.01.1933', label: 'Ernennung Hitlers zum Reichskanzler', order: 10 }
+    { id: 't0', year: '1776', label: 'US-Unabhängigkeitserklärung & Adam Smith („Wohlstand der Nationen“)', order: 1 },
+    { id: 't1', year: '1780er', label: 'Anfänge der Industrialisierung in England', order: 2 },
+    { id: 't1b', year: '1789', label: 'Französische Revolution (Menschen- & Bürgerrechte)', order: 3 },
+    { id: 't1c', year: '1815', label: 'Wiener Kongress (Restauration & Deutscher Bund)', order: 4 },
+    { id: 't2', year: '1830er', label: 'Julirevolution (1830) & Beginn Industrialisierung in Deutschland', order: 5 },
+    { id: 't3', year: '1848/49', label: 'Revolution 1848/49 & Paulskirchenverfassung', order: 6 },
+    { id: 't4b', year: '18.01.1871', label: 'Reichsgründung in Versailles (Wilhelm I. wird Deutscher Kaiser)', order: 7 },
+    { id: 't5', year: '9.11.1918', label: 'Novemberrevolution & Ausrufung der Republik', order: 8 },
+    { id: 't7', year: '11.08.1919', label: 'Inkrafttreten der Weimarer Reichsverfassung', order: 9 },
+    { id: 't8', year: '1923', label: 'Krisenjahr (Ruhrbesetzung & Hyperinflation)', order: 10 },
+    { id: 't9', year: 'Okt. 1929', label: 'Weltwirtschaftskrise (Börsencrash New York)', order: 11 },
+    { id: 't10', year: '30.01.1933', label: 'Ernennung Hitlers zum Reichskanzler', order: 12 }
   ],
 
   /* ============================================================
@@ -1582,6 +2014,55 @@ export const GESCHICHTE_DATA = {
       ],
       takeaway: 'Nie „nur wegen …“ schreiben! Immer mehrere Ursachen verknüpfen (Wirtschaft + Verfassung + Gesellschaft/Eliten).',
       simpleTakeaway: 'Nie „nur wegen …“! Es waren immer mehrere Gründe zusammen (Krise + Art. 48 + fehlende Demokraten).'
+    },
+    /* --- 3 NEUE Lernzettel-Methoden- & Fakten-Fallen --- */
+    {
+      id: 'm13',
+      examId: 'j1_1',
+      badge: 'Lernzettel S. 5 · Statistik-Falle',
+      title: 'BIP-pro-Kopf-Falle: Durchschnitt ≠ Wohlstand für alle',
+      snippet: '„Weil das BIP pro Kopf im 19. Jahrhundert stark stieg, lebten alle Fabrikarbeiter in Wohlstand.“',
+      question: 'Welche Grenze der Statistik nennt dein Lernzettel (S. 5) ausdrücklich?',
+      simpleQuestion: 'Warum stimmt dieser Schluss aus dem BIP pro Kopf nicht?',
+      options: [
+        { text: 'Das BIP pro Kopf misst nur den Durchschnitt je Einwohner – über die gerechte Verteilung zwischen Arm und Reich sagt es wenig aus!', correct: true },
+        { text: 'Das BIP pro Kopf misst nur die Zahl der Patente.', correct: false },
+        { text: 'Das BIP sank im 19. Jahrhundert auf Null.', correct: false }
+      ],
+      takeaway: 'Lernzettel S. 5: Gesamtes BIP = Wirtschaftsleistung; BIP pro Kopf = Durchschnitt je Einwohner (sagt NICHTS über soziale Ungleichheit!).',
+      simpleTakeaway: 'BIP pro Kopf ist nur ein Durchschnitt – wenn wenige superreich sind, können Arbeiter trotzdem arm sein!'
+    },
+    {
+      id: 'm14',
+      examId: 'j1_1',
+      badge: 'Lernzettel S. 5 · Statistik-Falle',
+      title: 'Kausalitäts-Falle: Zeitlicher Zusammenhang ≠ Ursache',
+      snippet: '„Zwischen 1880 und 1914 stieg die Zahl der Tageszeitungstitel von 863 auf 3.716, gleichzeitig stiegen die Patente auf das 16,6-Fache. Also sorgten Zeitungen direkt für die Erfindungen.“',
+      question: 'Welcher Denkfehler steckt in dieser Statistik-Deutung?',
+      simpleQuestion: 'Was ist an diesem Schluss aus zwei steigenden Zahlen falsch?',
+      options: [
+        { text: 'Ein zeitlicher Zusammenhang allein beweist noch keine Ursache! Außerdem messen Zeitungstitel, Auflagen und Patente jeweils etwas ganz anderes.', correct: true },
+        { text: '1880 gab es in Deutschland noch gar keine Zeitungen.', correct: false },
+        { text: 'Man darf Statistiken nie mit historischen Ursachen verbinden.', correct: false }
+      ],
+      takeaway: 'Lernzettel S. 5: Immer prüfen, WAS genau gezählt wurde (Titel ≠ Auflage ≠ Abos), und: zeitlicher Zusammenhang ≠ Ursache!',
+      simpleTakeaway: 'Nur weil zwei Dinge gleichzeitig steigen, ist das eine nicht automatisch der Grund für das andere!'
+    },
+    {
+      id: 'm15',
+      examId: 'j1_1',
+      badge: 'Lernzettel S. 4 · 1871-Falle',
+      title: 'Wahlrecht-Falle im Kaiserreich 1871',
+      snippet: '„Im Kaiserreich 1871 galt überall das gleiche Wahlrecht für alle Erwachsenen.“',
+      question: 'Welche zwei wichtigen Einschränkungen aus deinem Lernzettel (S. 4) fehlen hier?',
+      simpleQuestion: 'Was stimmt an „gleiches Wahlrecht für alle“ im Jahr 1871 nicht?',
+      options: [
+        { text: '1. Frauen waren komplett ausgeschlossen! 2. Im Preußischen Landtag galt das ungleiche, öffentliche Dreiklassenwahlrecht (nur im Reichstag war es für Männer ab 25 gleich/geheim).', correct: true },
+        { text: 'Nur Frauen durften den Reichstag wählen.', correct: false },
+        { text: 'Männer durften erst ab 60 Jahren wählen.', correct: false }
+      ],
+      takeaway: '1871 sauber trennen: Reichstag (Männer ab 25, gleich & geheim, aber ungleiche Wahlkreise) vs. Preußischer Landtag (Dreiklassenwahlrecht, öffentlich & ungleich) – Frauen überall ausgeschlossen!',
+      simpleTakeaway: '1871: Frauen durften gar nicht wählen, und in Preußen galt das unfaire Dreiklassenwahlrecht!'
     }
   ],
 
@@ -1601,14 +2082,14 @@ export const GESCHICHTE_DATA = {
           num: '1',
           name: 'Formale Beschreibung (Einleitung)',
           mustHave: [
-            'Textsorte (z. B. Zeitungsartikel, Rede, Flugblatt)',
+            'Textsorte (z. B. Zeitungsartikel, Rede, Flugblatt) & unterscheiden: zeitgenössische Quelle vs. spätere historische Darstellung!',
             'Titel & Autor (inkl. Rolle/Partei, z. B. Rosa Luxemburg, Spartakusbund)',
             'Datum & Ort / Zeitung (z. B. „Die Rote Fahne“, 20.11.1918)',
             'Adressaten (genau sein! z. B. „linksrevolutionäre Kräfte“, nicht nur „Arbeiter“)',
-            'Hauptthema in einem Satz'
+            'Anlass & Hauptthema in einem Satz'
           ],
           simpleMustHave: [
-            'Was für ein Text ist es? (Artikel, Rede …)',
+            'Was für ein Text ist es? (Und: damals entstanden = Quelle, oder später = Darstellung?)',
             'Wer hat ihn geschrieben + welche Partei/Rolle?',
             'Wann und wo erschienen?',
             'Wer soll das lesen? (so genau wie möglich!)',
@@ -1790,9 +2271,17 @@ export const GESCHICHTE_DATA = {
         },
         {
           num: '4',
-          name: 'Kurzes Fazit (ganz am Schluss!)',
-          mustHave: ['Kern-Ergebnis in 2 Sätzen bündeln – NIEMALS vor dem Vergleich!'],
-          simpleMustHave: ['2 Sätze Zusammenfassung – IMMER ganz am Schluss!']
+          name: 'Erklären, begrenzen & Fazit (am Schluss!)',
+          mustHave: [
+            'Plausible Ursachen aus dem historischen Kontext nennen – aber Achtung: Zeitlicher Zusammenhang allein beweist keine Ursache!',
+            'Grenzen der Zahlen prüfen (z. B. BIP pro Kopf sagt nichts über soziale Verteilung; Patente zeigen Erfindungstätigkeit, nicht direkt Industrieproduktion; Zeitungstitel ≠ Auflagen)',
+            'Kern-Ergebnis in 2 Sätzen bündeln – NIEMALS vor dem Vergleich!'
+          ],
+          simpleMustHave: [
+            'Mögliche Gründe aus Geschichte nennen – aber: Gleichzeitig ≠ automatisch Ursache!',
+            'Grenzen nennen (z. B. BIP pro Kopf = nur Durchschnitt; Patente ≠ ganze Produktion)',
+            '2 Sätze Fazit – IMMER ganz am Schluss!'
+          ]
         }
       ],
       phrases: [
@@ -1805,13 +2294,18 @@ export const GESCHICHTE_DATA = {
           label: 'Unterschied',
           text: 'Auffällig ist, dass … relativ deutlich dynamischer wächst als …, obwohl … absolut betrachtet klar vorn bleibt.',
           simpleText: 'Deutschland wächst prozentual viel schneller, aber England hat insgesamt trotzdem fast doppelt so viele Menschen.'
+        },
+        {
+          label: 'Kritische Grenze (Lernzettel S. 5)',
+          text: 'Aussagekräftig sind die Zahlen zwar für [Erfindungstätigkeit / Durchschnitt], jedoch lässt sich daraus allein nicht ablesen, wie [Industrieproduktion / Verteilung zwischen Arm und Reich] konkret aussah.',
+          simpleText: 'Die Zahlen zeigen zwar […], aber man kann daraus allein nicht direkt ablesen, wie […] war.'
         }
       ],
       killers: [
         '„Fazit vor Vergleich“: Fazit IMMER ganz ans Ende!',
         'Absolute Zahlen (Mio.) und Prozent-Wachstum verwechseln',
-        'Falscher Bezugspunkt bei Prozenten (Vorwert vs. Startjahr prüfen!)',
-        'Zahlen nur stumpf ablesen statt gezielt zu vergleichen'
+        'Zeitlichen Zusammenhang vorschnell als Ursache darstellen (Lernzettel S. 5!)',
+        'BIP pro Kopf mit gerechter Verteilung gleichsetzen oder Zeitungstitel mit Auflagen verwechseln'
       ]
     },
     {

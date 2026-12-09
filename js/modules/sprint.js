@@ -54,7 +54,8 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
         ? GESCHICHTE_DATA.sprintQuestions
         : GESCHICHTE_DATA.sprintQuestions.filter((q) => q.examId === state.examFilter);
 
-    if (poolFilter === 'real') pool = pool.filter((q) => !q.isPrognosis);
+    if (poolFilter === 'lernzettel') pool = pool.filter((q) => q.isLernzettel);
+    if (poolFilter === 'real') pool = pool.filter((q) => !q.isPrognosis && !q.isLernzettel);
     if (poolFilter === 'prognosis') pool = pool.filter((q) => q.isPrognosis);
 
     return pool.length ? pool : GESCHICHTE_DATA.sprintQuestions;
@@ -119,12 +120,12 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
     <div class="view-enter">
       <div class="page-header">
         <div>
-          <div class="eyebrow">Operator: Benennen · Daten, Begriffe &amp; Prognosen</div>
+          <div class="eyebrow">Operator: Benennen · Daten, Lernzettel &amp; Prognosen</div>
           <h1>Daten-Sprint &amp; Zeitstrahl</h1>
           <p class="lead">
             ${t(
-              'Trainiere alle 10 echten Klausurfragen + 16 wahrscheinliche BW-Prüfungsfragen (Zollverein, Art. 48, 1929, 1933 …) – entspannt oder auf Zeit.',
-              '26 kurze Fragen (auch super für den Bus!) + Zeitstrahl zum Sortieren.'
+              'Trainiere alle 40 Fragen (Lernzettel Klausur 1, echte Klausuren & Prognosen) – entspannt, in der Bus-Runde oder auf Zeit.',
+              '40 kurze Fragen (inkl. komplettem Lernzettel J1.1!) + Zeitstrahl zum Sortieren.'
             )}
           </p>
         </div>
@@ -135,7 +136,7 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
           Fakten-Quiz (Rekord: ${state.sprintBestScore})
         </button>
         <button type="button" id="sprint-mode-timeline" class="filter-pill ${activeMode === 'timeline' ? 'is-active' : ''}" data-smode="timeline">
-          Zeitstrahl (10 Ereignisse) ${state.timelineSolved ? '✓' : ''}
+          Zeitstrahl (12 Ereignisse) ${state.timelineSolved ? '✓' : ''}
         </button>
       </div>
 
@@ -146,15 +147,16 @@ export function renderSprint(container, ctx, forceQuickStart = false) {
               <section class="paper-card">
                 <div class="subtabs" style="margin-bottom:14px;">
                   <button type="button" id="pool-all" class="filter-pill ${poolFilter === 'all' ? 'is-active' : ''}" data-pool="all">Alle (Mix)</button>
-                  <button type="button" id="pool-real" class="filter-pill ${poolFilter === 'real' ? 'is-active' : ''}" data-pool="real">Nur echte Klausuren</button>
-                  <button type="button" id="pool-prognosis" class="filter-pill ${poolFilter === 'prognosis' ? 'is-active' : ''}" data-pool="prognosis">Klausur-Prognose (Neu!)</button>
+                  <button type="button" id="pool-lernzettel" class="filter-pill ${poolFilter === 'lernzettel' ? 'is-active' : ''}" data-pool="lernzettel">Lernzettel J1.1 (Neu!)</button>
+                  <button type="button" id="pool-real" class="filter-pill ${poolFilter === 'real' ? 'is-active' : ''}" data-pool="real">Echte Klausuren</button>
+                  <button type="button" id="pool-prognosis" class="filter-pill ${poolFilter === 'prognosis' ? 'is-active' : ''}" data-pool="prognosis">Klausur-Prognose</button>
                 </div>
 
                 <h2>Wähle dein Tempo (${currentPoolSize} Fragen bereit)</h2>
                 <p class="lead" style="font-size:0.9rem; margin-bottom:20px;">
                   ${t(
-                    'Die Prognose-Fragen decken typische BW-G9-Themen ab, die sehr häufig in J1-Klausuren drankommen (z. B. Zollverein, Märzforderungen, Dolchstoßlegende, Art. 48, 1929, 1933).',
-                    'Kurz-Runde (8 Fragen) ist perfekt für 3 Minuten im Bus. Oder mach alle auf einmal!'
+                    'Deckt deinen gesamten Lernzettel (Moderne, Doppelrevolution, 3 Phasen, Adam Smith, 1815–1849, Reichsgründung 1871, Wahlrecht & Statistik-Methoden) sowie J1.2 komplett ab.',
+                    'Kurz-Runde (8 Fragen) ist perfekt für 3 Minuten im Bus. Oder wähle oben gezielt „Lernzettel J1.1“!'
                   )}
                 </p>
                 <div style="display:flex; flex-wrap:wrap; gap:10px;">

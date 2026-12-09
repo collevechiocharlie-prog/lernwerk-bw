@@ -31,19 +31,18 @@ export function renderEroerterung(container, ctx) {
     renderEroerterung(container, ctx);
   }
 
-  const eroTabs = GESCHICHTE_DATA.eroerterungen.map((e) => ({
-    id: e.id,
-    examId: e.examId,
-    label: e.shortTab,
-    key: `ero:${e.id}`
-  }));
+  const j11Eros = GESCHICHTE_DATA.eroerterungen
+    .filter((e) => e.examId === 'j1_1')
+    .map((e) => ({ id: e.id, examId: e.examId, label: e.shortTab, key: `ero:${e.id}` }));
+
+  const j12Eros = GESCHICHTE_DATA.eroerterungen
+    .filter((e) => e.examId === 'j1_2')
+    .map((e) => ({ id: e.id, examId: e.examId, label: e.shortTab, key: `ero:${e.id}` }));
 
   const tabs = [
-    eroTabs[0],
-    eroTabs[1],
+    ...j11Eros,
     { id: 'statistik', examId: 'j1_1', label: 'Statistik-Labor M1 (7 VP)', key: 'stat:m1' },
-    eroTabs[2],
-    eroTabs[3],
+    ...j12Eros,
     { id: 'spectrum', examId: 'j1_2', label: 'Weimarer Parteien (7)', key: 'weimar:parties' }
   ].filter((tab) => state.examFilter === 'all' || tab.examId === state.examFilter);
 

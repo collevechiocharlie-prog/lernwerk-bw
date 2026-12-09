@@ -33,12 +33,12 @@ export function renderHome(container, ctx) {
   const modes = [
     {
       id: 'quellen',
-      tag: 'Analysieren · 4 Quellen',
+      tag: 'Analysieren · 5 Quellen',
       tagClass: 'tag-crimson',
       title: 'Quellen-Detektiv',
       desc: t(
-        'Finde Beweise, Ironie & Metaphern in den 2 Original-Klausurquellen + 2 häufigen Klausur-Prognosen (Kaiserkrone 1849 & 9.11.1918).',
-        'Tippe Beweise direkt im Text an. Mit einfacher Übersetzung unter jedem Satz!'
+        'Knacke 2 echte Klausurquellen, das Kommunistische Manifest (Lernzettel) & 2 Klausur-Prognosen direkt am Originaltext.',
+        'Tippe Beweise direkt im Text an – jetzt inkl. Kommunistischem Manifest (1848) & Klartext-Übersetzung!'
       ),
       cta: 'Quelle knacken →',
       done: GESCHICHTE_DATA.sources.filter((s) => state.completedMissions.includes(`source:${s.id}`)).length,
@@ -46,12 +46,12 @@ export function renderHome(container, ctx) {
     },
     {
       id: 'eroerterung',
-      tag: 'Erörtern & Statistik · 6 Modi',
+      tag: 'Erörtern & Statistik · 7 Modi',
       tagClass: 'tag-prussian',
       title: 'Argument-Arena & Statistik',
       desc: t(
-        '4 Erörterungen (inkl. Industrialisierung & Scheitern Weimars), Statistik-Labor M1 und alle 7 Weimarer Parteien.',
-        'Sortiere Pro/Contra-Karten auf die Waage, teste Statistik M1 & alle 7 Weimarer Parteien.'
+        '5 Erörterungen (inkl. Reichsgründung 1871 aus dem Lernzettel!), Statistik-Labor M1 und alle 7 Weimarer Parteien.',
+        'Sortiere Pro/Contra-Karten (inkl. Reichsgründung 1871!), teste Statistik M1 & Weimarer Parteien.'
       ),
       cta: 'Arena starten →',
       done:
@@ -62,12 +62,12 @@ export function renderHome(container, ctx) {
     },
     {
       id: 'radar',
-      tag: 'Echte Korrekturen · 12 Fallen',
+      tag: 'Korrekturen & Lernzettel · 15',
       tagClass: 'tag-ochre',
       title: 'Fehler-Radar (Punkte-Retter)',
       desc: t(
-        'Erkenne 8 echte Punktabzüge aus den Klausuren + 4 typische Oberstufen-Fallen („1780er Jahre“, „Fazit vor Vergleich“, Konjunktiv I).',
-        'Sieh sofort, wo Lehrer am häufigsten Punkte abziehen – in 12 kurzen Fällen.'
+        '15 Klausur- & Methoden-Fallen (inkl. BIP pro Kopf, Korrelation ≠ Ursache & 1871-Dreiklassenwahlrecht aus dem Lernzettel).',
+        '15 typische Fehler, bei denen Lehrer Punkte abziehen – kurz & direkt erklärt.'
       ),
       cta: 'Fallen aufdecken →',
       done: GESCHICHTE_DATA.mistakeRadar.filter((m) => state.completedMissions.includes(`radar:${m.id}`)).length,
@@ -75,12 +75,12 @@ export function renderHome(container, ctx) {
     },
     {
       id: 'sprint',
-      tag: '26 Fragen + Zeitstrahl',
+      tag: '40 Fragen + Zeitstrahl',
       tagClass: 'tag-sage',
-      title: 'Daten-Sprint & Prognose-Quiz',
+      title: 'Daten-Sprint & Lernzettel-Quiz',
       desc: t(
-        '10 echte Klausurfragen + 16 wahrscheinliche BW-Prüfungsfragen (Zollverein, Art. 48, 1929, 1933 …) + Zeitstrahl.',
-        '26 kurze Fragen (auch ohne Timer) + Zeitstrahl – perfekt für die Busfahrt!'
+        'Alle Lernzettel-Themen (Moderne, Doppelrevolution, Adam Smith, 1815–1871, Nationalismus) + Klausuren J1.1 & J1.2.',
+        '40 kurze Fragen (mit extra „Lernzettel J1.1“-Filter!) + 12er-Zeitstrahl – ideal für den Bus!'
       ),
       cta: 'Sprint starten →',
       done: (state.timelineSolved ? 1 : 0) + (state.sprintBestScore >= 10 ? 1 : 0),
