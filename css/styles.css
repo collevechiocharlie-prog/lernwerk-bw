@@ -1255,6 +1255,46 @@ h3 {
 }
 
 /* ==========================================================================
+   Subject Switcher & Sport Theme Accent
+   ========================================================================== */
+
+.subject-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-canvas-subtle);
+  border: 1px solid var(--border-hairline);
+  gap: 2px;
+}
+
+.subject-pill {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.subject-pill:hover {
+  color: var(--ink-primary);
+}
+
+.subject-pill.is-active {
+  background: var(--ink-primary);
+  color: #F5F1E8;
+  box-shadow: 0 1px 3px rgba(27, 26, 23, 0.16);
+}
+
+body[data-subject="sport"] {
+  --crimson: #1E4E68;
+  --crimson-soft: #E8F1F6;
+  --crimson-deep: #15394D;
+}
+
+/* ==========================================================================
    Einfache Sprache Toggle & Bus-Modus Readability
    ========================================================================== */
 
@@ -1381,6 +1421,20 @@ body.is-simple-mode .check-item {
   .topbar-inner {
     padding: 10px 14px;
     gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .subject-switcher {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .subject-pill {
+    text-align: center;
+    padding: 7px 10px;
+    min-height: 36px;
   }
 
   .brand-mark {
