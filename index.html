@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LernWerk BW · Geschichte J1 Klausur-Trainer (G9 Gymnasium)</title>
+  <meta
+    name="description"
+    content="Interaktive Lern-App für das G9 Gymnasium Baden-Württemberg: Quellenanalyse, Erörterung, Statistik-Vergleich, Fehler-Radar und Schreib-Guide für Geschichte J1."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" id="brand-home-btn" class="brand" aria-label="Zur Startseite">
+        <span class="brand-mark" aria-hidden="true">LW</span>
+        <span class="brand-text">
+          <strong>LernWerk BW</strong>
+          <span>Geschichte · G9 J1 Basisfach</span>
+        </span>
+      </button>
+
+      <div class="topbar-stats" aria-label="Lernstatus">
+        <span class="stat-chip stat-chip--rank" id="header-rank">Einsteiger J1</span>
+        <span class="stat-chip stat-chip--xp">
+          <span class="mono" id="header-xp">0 XP</span>
+        </span>
+        <span class="stat-chip" title="Lern-Serie">
+          <span>Serie</span>
+          <span class="mono" id="header-streak">1d</span>
+        </span>
+      </div>
+    </div>
+
+    <nav class="nav-tabs-wrap" aria-label="Hauptnavigation">
+      <div class="nav-tabs">
+        <button type="button" id="tab-home" class="nav-tab is-active" data-tab="home">Übersicht</button>
+        <button type="button" id="tab-quellen" class="nav-tab" data-tab="quellen">
+          Quellen-Detektiv <span class="tab-badge">2</span>
+        </button>
+        <button type="button" id="tab-eroerterung" class="nav-tab" data-tab="eroerterung">
+          Argument-Arena <span class="tab-badge">4</span>
+        </button>
+        <button type="button" id="tab-radar" class="nav-tab" data-tab="radar">
+          Fehler-Radar <span class="tab-badge">8</span>
+        </button>
+        <button type="button" id="tab-sprint" class="nav-tab" data-tab="sprint">
+          Daten-Sprint
+        </button>
+        <button type="button" id="tab-tipps" class="nav-tab" data-tab="tipps">
+          Schreib-Tipps <span class="tab-badge">Guide</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="app-root" class="app-main" aria-live="polite"></main>
+
+  <div id="app-toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

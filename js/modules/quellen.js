@@ -1,0 +1,288 @@
+import { GESCHICHTE_DATA } from '../data/geschichte.js';
+
+let activeSourceId = null;
+let missionIndex = 0;
+let stepSolved = false;
+let stepFeedback = null;
+let foundSegmentIds = new Set();
+let wrongSegmentId = null;
+let selectedChoiceIdx = null;
+
+function getFilteredSources(examFilter) {
+  if (examFilter === 'all') return GESCHICHTE_DATA.sources;
+  const filtered = GESCHICHTE_DATA.sources.filter((s) => s.examId === examFilter);
+  return filtered.length ? filtered : GESCHICHTE_DATA.sources;
+}
+
+export function renderQuellen(container, ctx) {
+  const { state, awardXP, showToast } = ctx;
+  const sources = getFilteredSources(state.examFilter);
+
+  if (!activeSourceId || !sources.some((s) => s.id === activeSourceId)) {
+    activeSourceId = sources[0].id;
+    resetMissionState();
+  }
+
+  const source = sources.find((s) => s.id === activeSourceId);
+  const mission = source.missions[missionIndex];
+  const isAllDone = missionIndex >= source.missions.length;
+
+  function resetMissionState() {
+    missionIndex = 0;
+    stepSolved = false;
+    stepFeedback = null;
+    foundSegmentIds = new Set();
+    wrongSegmentId = null;
+    selectedChoiceIdx = null;
+  }
+
+  function rerender() {
+    renderQuellen(container, ctx);
+  }
+
+  container.innerHTML = `
+    <div class="view-enter">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Operator: Analysieren (4 Arbeitsschritte)</div>
+          <h1>Quellen-Detektiv</h1>
+          <p class="lead">Statt vier Seiten am Stück zu schreiben, zerlegst du echte Klausurquellen Schritt für Schritt direkt am Originaltext.</p>
+        </div>
+        <div class="subtabs" style="margin-bottom:0;">
+          ${sources
+            .map(
+              (s) => `
+              <button
+                type="button"
+                id="src-tab-${s.id}"
+                class="filter-pill ${s.id === activeSourceId ? 'is-active' : ''}"
+                data-source-id="${s.id}"
+              >
+                ${s.id === 'verbruderung_1849' ? 'J1.1 · Die Verbrüderung (1849)' : 'J1.2 · Rosa Luxemburg (1918)'}
+                ${state.completedMissions.includes(`source:${s.id}`) ? ' ✓' : ''}
+              </button>`
+            )
+            .join('')}
+        </div>
+      </div>
+
+      <div class="source-workspace">
+        <article class="source-paper" aria-label="Historische Textquelle">
+          <span class="tag tag-crimson">${source.tag}</span>
+          <h2 style="margin-top: 10px;">${source.title}</h2>
+          <p class="source-citation">${source.citation}</p>
+
+          ${
+            !isAllDone && mission.type === 'highlight' && !stepSolved
+              ? `<div class="feedback-box is-info" style="margin-top:0; margin-bottom:14px;">
+                  <strong>Klicke direkt auf den passenden Textabschnitt unten!</strong>
+                </div>`
+              : ''
+          }
+
+          <div class="source-segments">
+            ${source.segments
+              .map((seg) => {
+                const isSelectable = !isAllDone && mission.type === 'highlight' && !stepSolved;
+                const isFound = foundSegmentIds.has(seg.id);
+                const isWrong = wrongSegmentId === seg.id;
+                const classes = [
+                  'source-segment',
+                  isSelectable ? 'is-selectable' : '',
+                  isFound ? 'is-found' : '',
+                  isWrong ? 'is-wrong-flash' : ''
+                ]
+                  .filter(Boolean)
+                  .join(' ');
+                return `
+                  <button
+                    type="button"
+                    id="seg-${seg.id}"
+                    class="${classes}"
+                    data-seg-id="${seg.id}"
+                    ${isSelectable ? '' : 'disabled'}
+                  >
+                    <span class="seg-lines">${seg.lines}</span>
+                    <span>${seg.text}</span>
+                  </button>`;
+              })
+              .join('')}
+          </div>
+
+          <div class="vocab-strip" aria-label="Worterklärungen">
+            ${source.vocab
+              .map((v) => `<span class="vocab-chip"><strong>${v.term}:</strong> ${v.meaning}</span>`)
+              .join('')}
+          </div>
+        </article>
+
+        <aside class="mission-panel" aria-label="Analyse-Auftrag">
+          <div class="step-dots">
+            ${source.missions
+              .map((_, idx) => {
+                let cls = 'step-dot';
+                if (idx < missionIndex || isAllDone) cls += ' is-done';
+                else if (idx === missionIndex) cls += ' is-current';
+                return `<span class="${cls}"></span>`;
+              })
+              .join('')}
+          </div>
+
+          ${
+            isAllDone
+              ? `
+                <span class="tag tag-sage">Quelle gemeistert ✓</span>
+                <h2 style="margin-top:10px;">Alle Schritte gelöst!</h2>
+                <p class="lead" style="font-size:0.92rem;">
+                  Du hast Formalia, Belegstellen, Sprache, historischen Kontext und Kernaussage dieser Klausurquelle sicher drauf.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;">
+                  <button type="button" id="btn-source-replay" class="btn btn-secondary">Nochmal üben</button>
+                  <button type="button" id="btn-source-guide" class="btn btn-ink">Satzbausteine ansehen</button>
+                </div>
+              `
+              : `
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="tag tag-prussian">${mission.step}</span>
+                  <span class="mono" style="font-size:0.78rem; color:var(--ink-muted);">
+                    ${missionIndex + 1} / ${source.missions.length}
+                  </span>
+                </div>
+                <p class="mission-prompt">${mission.prompt}</p>
+
+                ${
+                  mission.type === 'choice'
+                    ? `
+                      <div class="choice-list">
+                        ${mission.options
+                          .map((opt, idx) => {
+                            let cls = 'choice-btn';
+                            if (selectedChoiceIdx !== null) {
+                              if (opt.correct) cls += ' is-correct';
+                              else if (idx === selectedChoiceIdx) cls += ' is-wrong';
+                            }
+                            return `
+                              <button
+                                type="button"
+                                id="src-choice-${idx}"
+                                class="${cls}"
+                                data-choice-idx="${idx}"
+                                ${stepSolved ? 'disabled' : ''}
+                              >${opt.text}</button>`;
+                          })
+                          .join('')}
+                      </div>
+                    `
+                    : `
+                      <p style="font-size:0.86rem; color:var(--ink-secondary); margin:0 0 12px;">
+                        Tippe links (oder oben auf dem Handy) auf den Textabschnitt mit der passenden Stelle.
+                      </p>
+                      ${
+                        !stepSolved
+                          ? `<button type="button" id="btn-show-hint" class="btn btn-secondary btn-sm">Tipp anzeigen</button>`
+                          : ''
+                      }
+                    `
+                }
+
+                ${
+                  stepFeedback
+                    ? `<div class="feedback-box ${stepFeedback.type === 'success' ? 'is-success' : stepFeedback.type === 'info' ? 'is-info' : 'is-error'}">
+                        ${stepFeedback.text}
+                      </div>`
+                    : ''
+                }
+
+                ${
+                  stepSolved
+                    ? `<div style="margin-top:16px;">
+                        <button type="button" id="btn-next-mission" class="btn btn-primary" style="width:100%;">
+                          ${missionIndex + 1 === source.missions.length ? 'Quelle abschließen (+60 XP)' : 'Nächster Schritt →'}
+                        </button>
+                      </div>`
+                    : ''
+                }
+              `
+          }
+        </aside>
+      </div>
+    </div>
+  `;
+
+  container.querySelectorAll('[data-source-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeSourceId = btn.dataset.sourceId;
+      resetMissionState();
+      rerender();
+    });
+  });
+
+  if (isAllDone) {
+    container.querySelector('#btn-source-replay').addEventListener('click', () => {
+      resetMissionState();
+      rerender();
+    });
+    container.querySelector('#btn-source-guide').addEventListener('click', () => {
+      ctx.navigate('tipps');
+    });
+    return;
+  }
+
+  if (mission.type === 'choice') {
+    container.querySelectorAll('[data-choice-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.choiceIdx);
+        const opt = mission.options[idx];
+        selectedChoiceIdx = idx;
+        if (opt.correct) {
+          stepSolved = true;
+          stepFeedback = { type: 'success', text: opt.feedback };
+        } else {
+          stepFeedback = { type: 'error', text: opt.feedback };
+        }
+        rerender();
+      });
+    });
+  } else if (mission.type === 'highlight') {
+    container.querySelectorAll('[data-seg-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const segId = btn.dataset.segId;
+        if (segId === mission.targetSegmentId) {
+          foundSegmentIds.add(segId);
+          wrongSegmentId = null;
+          stepSolved = true;
+          stepFeedback = { type: 'success', text: mission.successFeedback };
+        } else {
+          wrongSegmentId = segId;
+          stepFeedback = { type: 'error', text: `Noch nicht ganz. Tipp: ${mission.hint}` };
+        }
+        rerender();
+      });
+    });
+
+    const hintBtn = container.querySelector('#btn-show-hint');
+    if (hintBtn) {
+      hintBtn.addEventListener('click', () => {
+        stepFeedback = { type: 'info', text: `Tipp: ${mission.hint}` };
+        rerender();
+      });
+    }
+  }
+
+  const nextBtn = container.querySelector('#btn-next-mission');
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      missionIndex += 1;
+      stepSolved = false;
+      stepFeedback = null;
+      wrongSegmentId = null;
+      selectedChoiceIdx = null;
+
+      if (missionIndex >= source.missions.length) {
+        const xp = awardXP(60, `source:${source.id}`);
+        showToast(xp > 0 ? `Quelle gemeistert! +${xp} XP` : 'Quelle erfolgreich wiederholt!');
+      }
+      rerender();
+    });
+  }
+}
