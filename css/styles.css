@@ -1984,6 +1984,23 @@ body.is-simple-mode .check-item {
 /* ==========================================================================
    Rank & XP System Modal
    ========================================================================== */
+.progress-row-btn {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.progress-row-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
 .rank-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1997,7 +2014,8 @@ body.is-simple-mode .check-item {
   -webkit-backdrop-filter: blur(8px);
 }
 
-.rank-modal-backdrop[hidden] {
+.rank-modal-backdrop[hidden],
+.rank-modal-backdrop:not(.is-open) {
   display: none;
 }
 

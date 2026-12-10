@@ -220,10 +220,10 @@ export function renderSportHome(container, ctx) {
         </div>
 
         <aside class="progress-panel" aria-label="Lernfortschritt Sport">
-          <div class="progress-row">
-            <strong>${rank.title}</strong>
+          <button type="button" class="progress-row progress-row-btn" data-open-rank-modal title="Alle Ränge &amp; XP anzeigen">
+            <strong>Lv.${rank.level} · ${rank.title} ▾</strong>
             <span class="mono">${state.xp} XP</span>
-          </div>
+          </button>
           <div class="progress-bar">
             <div class="progress-fill" style="transform: scaleX(${rank.pct / 100});"></div>
           </div>

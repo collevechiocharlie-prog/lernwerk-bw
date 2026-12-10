@@ -1,12 +1,12 @@
-const CACHE_NAME = 'lernwerk-bw-v4';
+const CACHE_NAME = 'lernwerk-bw-v5';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './favicon.svg',
   './manifest.webmanifest',
-  './css/styles.css',
-  './js/app.js',
+  './css/styles.css?v=5',
+  './js/app.js?v=5',
   './js/state.js',
   './js/data/registry.js',
   './js/data/geschichte.js',
@@ -55,7 +55,7 @@ self.addEventListener('fetch', (event) => {
 
   if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();

@@ -283,10 +283,23 @@ function registerServiceWorker() {
   }
 }
 
+function getOrCreateRankModalRoot() {
+  let modalRoot = document.getElementById('rank-modal-root');
+  if (!modalRoot) {
+    modalRoot = document.createElement('div');
+    modalRoot.id = 'rank-modal-root';
+    modalRoot.className = 'rank-modal-backdrop';
+    modalRoot.hidden = true;
+    document.body.appendChild(modalRoot);
+  }
+  return modalRoot;
+}
+
 function closeRankModal() {
   const modalRoot = document.getElementById('rank-modal-root');
   const rankBtn = document.getElementById('btn-rank-menu');
   if (modalRoot) {
+    modalRoot.classList.remove('is-open');
     modalRoot.hidden = true;
     modalRoot.innerHTML = '';
   }
@@ -297,9 +310,8 @@ function closeRankModal() {
 }
 
 function openRankModal() {
-  const modalRoot = document.getElementById('rank-modal-root');
+  const modalRoot = getOrCreateRankModalRoot();
   const rankBtn = document.getElementById('btn-rank-menu');
-  if (!modalRoot) return;
 
   const rank = getRank(state.xp);
   const xpRemaining = rank.next !== null ? Math.max(0, rank.next - state.xp) : 0;
@@ -395,6 +407,7 @@ function openRankModal() {
   `;
 
   modalRoot.hidden = false;
+  modalRoot.classList.add('is-open');
   if (rankBtn) rankBtn.setAttribute('aria-expanded', 'true');
 
   const closeBtn = document.getElementById('btn-rank-close');
@@ -426,17 +439,16 @@ function init() {
     simpleBtn.addEventListener('click', toggleSimpleMode);
   }
 
-  const rankMenuBtn = document.getElementById('btn-rank-menu');
-  if (rankMenuBtn) {
-    rankMenuBtn.addEventListener('click', openRankModal);
-  }
-
-  const rankModalRoot = document.getElementById('rank-modal-root');
-  if (rankModalRoot) {
-    rankModalRoot.addEventListener('click', (e) => {
-      if (e.target === rankModalRoot) closeRankModal();
-    });
-  }
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#btn-rank-menu, [data-open-rank-modal]')) {
+      openRankModal();
+      return;
+    }
+    const modalRoot = document.getElementById('rank-modal-root');
+    if (modalRoot && e.target === modalRoot) {
+      closeRankModal();
+    }
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -455,4 +467,8 @@ function init() {
   renderCurrentView();
 }
 
-document.addEventListener('DOMContentLoaded', init);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
