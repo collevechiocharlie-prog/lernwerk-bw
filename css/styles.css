@@ -23,6 +23,10 @@
   --crimson-soft: #FBECE9;
   --crimson-deep: #8C261A;
 
+  --accent: #B43728;
+  --accent-soft: #FBECE9;
+  --accent-deep: #8C261A;
+
   --prussian: #1E4E68;
   --prussian-soft: #E8F1F6;
 
@@ -278,7 +282,7 @@ button:focus-visible,
   font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--crimson);
+  color: var(--accent);
   font-weight: 600;
   margin-bottom: 6px;
 }
@@ -344,8 +348,8 @@ h3 {
 }
 
 .filter-pill.is-active {
-  background: var(--crimson);
-  border-color: var(--crimson);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #FFFFFF;
 }
 
@@ -362,12 +366,24 @@ h3 {
 }
 
 .btn-primary {
-  background: var(--crimson);
+  background: var(--accent);
   color: #FFFFFF;
 }
 
 .btn-primary:hover {
-  background: var(--crimson-deep);
+  background: var(--accent-deep);
+  transform: translateY(-1px);
+}
+
+.btn-ochre {
+  background: var(--ochre-soft);
+  color: #7D4D0B;
+  border: 1px solid rgba(183, 116, 22, 0.35);
+}
+
+.btn-ochre:hover {
+  background: #FAECD0;
+  border-color: var(--ochre);
   transform: translateY(-1px);
 }
 
@@ -454,7 +470,7 @@ h3 {
 .progress-fill {
   height: 100%;
   border-radius: var(--radius-pill);
-  background: var(--crimson);
+  background: var(--accent);
   transition: width 350ms ease;
 }
 
@@ -535,6 +551,7 @@ h3 {
   font-weight: 600;
 }
 
+.tag-accent { background: var(--accent-soft); color: var(--accent-deep); }
 .tag-crimson { background: var(--crimson-soft); color: var(--crimson-deep); }
 .tag-prussian { background: var(--prussian-soft); color: var(--prussian); }
 .tag-sage { background: var(--sage-soft); color: var(--sage); }
@@ -680,7 +697,7 @@ h3 {
 }
 
 .step-dot.is-done { background: var(--sage); }
-.step-dot.is-current { background: var(--crimson); }
+.step-dot.is-current { background: var(--accent); }
 
 .mission-prompt {
   font-size: 1rem;
@@ -709,6 +726,10 @@ h3 {
 .choice-btn:hover:not(:disabled) {
   background: var(--bg-ink-tint);
   border-color: var(--ink-primary);
+}
+
+.choice-btn:disabled {
+  cursor: default;
 }
 
 .choice-btn.is-correct {
@@ -799,7 +820,7 @@ h3 {
   top: 50%;
   width: 12px;
   height: 12px;
-  background: var(--crimson);
+  background: var(--accent);
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
@@ -835,9 +856,23 @@ h3 {
   transition: all var(--transition-fast);
 }
 
-.sort-btn--pro:hover { background: var(--prussian-soft); border-color: var(--prussian); color: var(--prussian); }
-.sort-btn--contra:hover { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
-.sort-btn--trap:hover { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson-deep); }
+.sort-btn--pro,
+.sort-btn--prussian { border-left: 4px solid var(--prussian); }
+.sort-btn--pro:hover,
+.sort-btn--prussian:hover { background: var(--prussian-soft); border-color: var(--prussian); color: var(--prussian); }
+
+.sort-btn--contra,
+.sort-btn--sage { border-left: 4px solid var(--sage); }
+.sort-btn--contra:hover,
+.sort-btn--sage:hover { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
+
+.sort-btn--ochre { border-left: 4px solid var(--ochre); }
+.sort-btn--ochre:hover { background: var(--ochre-soft); border-color: var(--ochre); color: #875308; }
+
+.sort-btn--trap,
+.sort-btn--crimson { border-left: 4px solid var(--crimson); }
+.sort-btn--trap:hover,
+.sort-btn--crimson:hover { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson-deep); }
 
 .sorted-columns {
   display: grid;
@@ -1289,9 +1324,9 @@ h3 {
 }
 
 body[data-subject="sport"] {
-  --crimson: #1E4E68;
-  --crimson-soft: #E8F1F6;
-  --crimson-deep: #15394D;
+  --accent: #1E4E68;
+  --accent-soft: #E8F1F6;
+  --accent-deep: #15394D;
 }
 
 /* ==========================================================================
@@ -1596,8 +1631,8 @@ body.is-simple-mode .check-item {
   }
 
   .mob-nav-btn.is-active {
-    color: var(--crimson);
-    background: var(--crimson-soft);
+    color: var(--accent);
+    background: var(--accent-soft);
   }
 
   .toast {

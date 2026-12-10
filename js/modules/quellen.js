@@ -1,4 +1,6 @@
 import { GESCHICHTE_DATA } from '../data/geschichte.js';
+import { shuffleChoiceObjects } from '../utils/shuffle.js';
+import { preserveFocus } from '../utils/focus.js';
 
 let activeSourceId = null;
 let missionIndex = 0;
@@ -6,12 +8,28 @@ let stepSolved = false;
 let stepFeedback = null;
 let foundSegmentIds = new Set();
 let wrongSegmentId = null;
-let selectedChoiceIdx = null;
+let wrongChoiceIndices = new Set();
+let shuffledChoiceMap = {};
 
 function getFilteredSources(examFilter) {
   if (examFilter === 'all') return GESCHICHTE_DATA.sources;
   const filtered = GESCHICHTE_DATA.sources.filter((s) => s.examId === examFilter);
   return filtered.length ? filtered : GESCHICHTE_DATA.sources;
+}
+
+function resetMissionState() {
+  missionIndex = 0;
+  stepSolved = false;
+  stepFeedback = null;
+  foundSegmentIds = new Set();
+  wrongSegmentId = null;
+  wrongChoiceIndices = new Set();
+  shuffledChoiceMap = {};
+}
+
+export function resetQuellenSession() {
+  activeSourceId = null;
+  resetMissionState();
 }
 
 export function renderQuellen(container, ctx) {
@@ -27,18 +45,18 @@ export function renderQuellen(container, ctx) {
   const mission = source.missions[missionIndex];
   const isAllDone = missionIndex >= source.missions.length;
 
-  function resetMissionState() {
-    missionIndex = 0;
-    stepSolved = false;
-    stepFeedback = null;
-    foundSegmentIds = new Set();
-    wrongSegmentId = null;
-    selectedChoiceIdx = null;
+  const choiceKey = `${source.id}:${missionIndex}`;
+  let choiceOptions = [];
+  if (!isAllDone && mission.type === 'choice') {
+    if (!shuffledChoiceMap[choiceKey]) {
+      shuffledChoiceMap[choiceKey] = shuffleChoiceObjects(mission.options);
+    }
+    choiceOptions = shuffledChoiceMap[choiceKey];
   }
 
-  function rerender() {
-    renderQuellen(container, ctx);
-  }
+  const rerender = (preferredSelector = null) => {
+    preserveFocus(container, () => renderQuellen(container, ctx), preferredSelector);
+  };
 
   container.innerHTML = `
     <div class="view-enter">
@@ -55,12 +73,14 @@ export function renderQuellen(container, ctx) {
         </div>
       </div>
 
-      <div class="subtabs">
+      <div class="subtabs" role="tablist" aria-label="Quelle auswählen">
         ${sources
           .map(
             (s) => `
             <button
               type="button"
+              role="tab"
+              aria-selected="${s.id === activeSourceId ? 'true' : 'false'}"
               id="src-tab-${s.id}"
               class="filter-pill ${s.id === activeSourceId ? 'is-active' : ''}"
               data-source-id="${s.id}"
@@ -169,12 +189,17 @@ export function renderQuellen(container, ctx) {
                   mission.type === 'choice'
                     ? `
                       <div class="choice-list">
-                        ${mission.options
+                        ${choiceOptions
                           .map((opt, idx) => {
                             let cls = 'choice-btn';
-                            if (selectedChoiceIdx !== null) {
+                            let disabled = false;
+                            if (stepSolved) {
+                              disabled = true;
                               if (opt.correct) cls += ' is-correct';
-                              else if (idx === selectedChoiceIdx) cls += ' is-wrong';
+                              else if (wrongChoiceIndices.has(idx)) cls += ' is-wrong';
+                            } else if (wrongChoiceIndices.has(idx)) {
+                              disabled = true;
+                              cls += ' is-wrong';
                             }
                             return `
                               <button
@@ -182,7 +207,7 @@ export function renderQuellen(container, ctx) {
                                 id="src-choice-${idx}"
                                 class="${cls}"
                                 data-choice-idx="${idx}"
-                                ${stepSolved ? 'disabled' : ''}
+                                ${disabled ? 'disabled' : ''}
                               >${t(opt.text, opt.simpleText)}</button>`;
                           })
                           .join('')}
@@ -205,7 +230,7 @@ export function renderQuellen(container, ctx) {
 
                 ${
                   stepFeedback
-                    ? `<div class="feedback-box ${stepFeedback.type === 'success' ? 'is-success' : stepFeedback.type === 'info' ? 'is-info' : 'is-error'}">
+                    ? `<div class="feedback-box ${stepFeedback.type === 'success' ? 'is-success' : stepFeedback.type === 'info' ? 'is-info' : 'is-error'}" role="status" aria-live="polite">
                         ${stepFeedback.text}
                       </div>`
                     : ''
@@ -231,14 +256,14 @@ export function renderQuellen(container, ctx) {
     btn.addEventListener('click', () => {
       activeSourceId = btn.dataset.sourceId;
       resetMissionState();
-      rerender();
+      rerender(`#src-tab-${activeSourceId}`);
     });
   });
 
   if (isAllDone) {
     container.querySelector('#btn-source-replay').addEventListener('click', () => {
       resetMissionState();
-      rerender();
+      rerender('#src-choice-0');
     });
     container.querySelector('#btn-source-guide').addEventListener('click', () => {
       ctx.navigate('tipps');
@@ -249,21 +274,25 @@ export function renderQuellen(container, ctx) {
   if (mission.type === 'choice') {
     container.querySelectorAll('[data-choice-idx]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (stepSolved) return;
         const idx = Number(btn.dataset.choiceIdx);
-        const opt = mission.options[idx];
-        selectedChoiceIdx = idx;
+        const opt = choiceOptions[idx];
+        if (!opt) return;
+
         if (opt.correct) {
           stepSolved = true;
           stepFeedback = { type: 'success', text: t(opt.feedback, opt.simpleFeedback) };
         } else {
+          wrongChoiceIndices.add(idx);
           stepFeedback = { type: 'error', text: t(opt.feedback, opt.simpleFeedback) };
         }
-        rerender();
+        rerender(opt.correct ? '#btn-next-mission' : null);
       });
     });
   } else if (mission.type === 'highlight') {
     container.querySelectorAll('[data-seg-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (stepSolved) return;
         const segId = btn.dataset.segId;
         if (segId === mission.targetSegmentId) {
           foundSegmentIds.add(segId);
@@ -274,7 +303,7 @@ export function renderQuellen(container, ctx) {
           wrongSegmentId = segId;
           stepFeedback = { type: 'error', text: `Noch nicht ganz. Tipp: ${mission.hint}` };
         }
-        rerender();
+        rerender(stepSolved ? '#btn-next-mission' : `#seg-${segId}`);
       });
     });
 
@@ -282,7 +311,7 @@ export function renderQuellen(container, ctx) {
     if (hintBtn) {
       hintBtn.addEventListener('click', () => {
         stepFeedback = { type: 'info', text: `Tipp: ${mission.hint}` };
-        rerender();
+        rerender('#btn-show-hint');
       });
     }
   }
@@ -294,13 +323,13 @@ export function renderQuellen(container, ctx) {
       stepSolved = false;
       stepFeedback = null;
       wrongSegmentId = null;
-      selectedChoiceIdx = null;
+      wrongChoiceIndices = new Set();
 
       if (missionIndex >= source.missions.length) {
         const xp = awardXP(60, `source:${source.id}`);
         showToast(xp > 0 ? `Quelle gemeistert! +${xp} XP` : 'Quelle erfolgreich wiederholt!');
       }
-      rerender();
+      rerender('#src-choice-0');
     });
   }
 }

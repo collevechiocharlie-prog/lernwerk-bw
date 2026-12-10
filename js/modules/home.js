@@ -4,19 +4,27 @@ import { getRank } from '../state.js';
 
 export function renderHome(container, ctx) {
   const { state, t, navigate, setExamFilter, startQuickMix, toggleSimpleMode } = ctx;
-  const subject = SUBJECTS[0];
+  const subject = SUBJECTS.find((s) => s.id === 'geschichte') || SUBJECTS[0];
   const rank = getRank(state.xp);
 
-  const totalMissions =
-    GESCHICHTE_DATA.sources.length +
-    GESCHICHTE_DATA.eroerterungen.length +
-    1 + // statistik
-    1 + // weimar parties
-    1 + // timeline
-    GESCHICHTE_DATA.mistakeRadar.length;
+  const validMissionKeys = new Set([
+    ...GESCHICHTE_DATA.sources.map((s) => `source:${s.id}`),
+    ...GESCHICHTE_DATA.eroerterungen.map((e) => `ero:${e.id}`),
+    'stat:m1',
+    'weimar:parties',
+    'timeline:j1',
+    ...GESCHICHTE_DATA.mistakeRadar.map((m) => `radar:${m.id}`)
+  ]);
 
-  const doneCount = state.completedMissions.length;
+  const totalMissions = validMissionKeys.size;
+  const doneCount = state.completedMissions.filter((k) => validMissionKeys.has(k)).length;
   const masteryPct = Math.min(100, Math.round((doneCount / totalMissions) * 100));
+
+  const bestSprint = state.sprintBestScores?.geschichte || 0;
+  const sprintIds = new Set(GESCHICHTE_DATA.sprintQuestions.map((q) => q.id));
+  const masteredSprint = (state.solvedSprintQuestions || []).filter(
+    (k) => k.startsWith('geschichte:') && sprintIds.has(k.slice('geschichte:'.length))
+  ).length;
 
   const filterPills = subject.exams
     .map(
@@ -33,12 +41,12 @@ export function renderHome(container, ctx) {
   const modes = [
     {
       id: 'quellen',
-      tag: 'Analysieren · 5 Quellen',
+      tag: `Analysieren · ${GESCHICHTE_DATA.sources.length} Quellen`,
       tagClass: 'tag-crimson',
       title: 'Quellen-Detektiv',
       desc: t(
         'Knacke 2 echte Klausurquellen, das Kommunistische Manifest (Lernzettel) & 2 Klausur-Prognosen direkt am Originaltext.',
-        'Tippe Beweise direkt im Text an – jetzt inkl. Kommunistischem Manifest (1848) & Klartext-Übersetzung!'
+        'Tippe Beweise direkt im Text an – inkl. Kommunistischem Manifest (1848) & Klartext-Übersetzung!'
       ),
       cta: 'Quelle knacken →',
       done: GESCHICHTE_DATA.sources.filter((s) => state.completedMissions.includes(`source:${s.id}`)).length,
@@ -46,11 +54,11 @@ export function renderHome(container, ctx) {
     },
     {
       id: 'eroerterung',
-      tag: 'Erörtern & Statistik · 7 Modi',
+      tag: `Erörtern & Statistik · ${GESCHICHTE_DATA.eroerterungen.length + 2} Modi`,
       tagClass: 'tag-prussian',
       title: 'Argument-Arena & Statistik',
       desc: t(
-        '5 Erörterungen (inkl. Reichsgründung 1871 aus dem Lernzettel!), Statistik-Labor M1 und alle 7 Weimarer Parteien.',
+        `${GESCHICHTE_DATA.eroerterungen.length} Erörterungen (inkl. Reichsgründung 1871 aus dem Lernzettel), Statistik-Labor M1 und alle ${GESCHICHTE_DATA.weimarParties.length} Weimarer Parteien.`,
         'Sortiere Pro/Contra-Karten (inkl. Reichsgründung 1871!), teste Statistik M1 & Weimarer Parteien.'
       ),
       cta: 'Arena starten →',
@@ -62,12 +70,12 @@ export function renderHome(container, ctx) {
     },
     {
       id: 'radar',
-      tag: 'Korrekturen & Lernzettel · 15',
+      tag: `Korrekturen & Lernzettel · ${GESCHICHTE_DATA.mistakeRadar.length}`,
       tagClass: 'tag-ochre',
       title: 'Fehler-Radar (Punkte-Retter)',
       desc: t(
-        '15 Klausur- & Methoden-Fallen (inkl. BIP pro Kopf, Korrelation ≠ Ursache & 1871-Dreiklassenwahlrecht aus dem Lernzettel).',
-        '15 typische Fehler, bei denen Lehrer Punkte abziehen – kurz & direkt erklärt.'
+        `${GESCHICHTE_DATA.mistakeRadar.length} Klausur- & Methoden-Fallen (inkl. BIP pro Kopf, Korrelation ≠ Ursache & 1871-Dreiklassenwahlrecht aus dem Lernzettel).`,
+        `${GESCHICHTE_DATA.mistakeRadar.length} typische Fehler, bei denen Lehrer Punkte abziehen – kurz & direkt erklärt.`
       ),
       cta: 'Fallen aufdecken →',
       done: GESCHICHTE_DATA.mistakeRadar.filter((m) => state.completedMissions.includes(`radar:${m.id}`)).length,
@@ -75,15 +83,15 @@ export function renderHome(container, ctx) {
     },
     {
       id: 'sprint',
-      tag: '40 Fragen + Zeitstrahl',
+      tag: `${GESCHICHTE_DATA.sprintQuestions.length} Fragen + Zeitstrahl`,
       tagClass: 'tag-sage',
       title: 'Daten-Sprint & Lernzettel-Quiz',
       desc: t(
-        'Alle Lernzettel-Themen (Moderne, Doppelrevolution, Adam Smith, 1815–1871, Nationalismus) + Klausuren J1.1 & J1.2.',
-        '40 kurze Fragen (mit extra „Lernzettel J1.1“-Filter!) + 12er-Zeitstrahl – ideal für den Bus!'
+        `Alle Lernzettel-Themen (Moderne, Doppelrevolution, Adam Smith, 1815–1871, Nationalismus) + Klausuren J1.1 & J1.2 (${masteredSprint}/${GESCHICHTE_DATA.sprintQuestions.length} gemeistert, Rekord ${bestSprint}).`,
+        `${GESCHICHTE_DATA.sprintQuestions.length} kurze Fragen (mit „Lernzettel J1.1“-Filter!) + ${GESCHICHTE_DATA.timelineEvents.length}er-Zeitstrahl – ideal für den Bus!`
       ),
       cta: 'Sprint starten →',
-      done: (state.timelineSolved ? 1 : 0) + (state.sprintBestScore >= 10 ? 1 : 0),
+      done: (state.timelineSolved ? 1 : 0) + (bestSprint >= 10 ? 1 : 0),
       total: 2
     },
     {
@@ -181,7 +189,7 @@ export function renderHome(container, ctx) {
                   ${
                     m.total !== null
                       ? `<span class="tag tag-neutral">${m.done}/${m.total}</span>`
-                      : `<span class="tag tag-sage">4 Textsorten</span>`
+                      : `<span class="tag tag-sage">${GESCHICHTE_DATA.writingGuides.length} Textsorten</span>`
                   }
                 </div>
                 <h3 style="margin-top: 12px;">${m.title}</h3>
@@ -197,12 +205,12 @@ export function renderHome(container, ctx) {
 
       <section class="paper-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
         <div>
-          <div class="eyebrow" style="color: var(--prussian);">Erweiterbar für alle Fächer</div>
+          <div class="eyebrow" style="color: var(--prussian);">Multi-Fach Trainer · Offline-fähig</div>
           <h3>Bereit für weitere Klausuren &amp; Fächer</h3>
           <p class="lead" style="font-size: 0.88rem; margin-top: 4px;">
             ${t(
-              'Aktuell geladen: Geschichte J1 (2 echte Klausuren + Klausur-Prognosen). Sobald weitere Dateien aus Google Drive angehängt werden, kommen sie direkt dazu.',
-              'Aktuell drin: Geschichte J1 + Prognose-Fragen. Neue Klausuren aus Drive können jederzeit ergänzt werden.'
+              'Aktive Fächer: Geschichte J1 & Sport Theorie (Teil 1). Über den Fachwechsler oben springst du direkt zwischen beiden Fächern.',
+              'Oben kannst du jederzeit zwischen Geschichte und Sport wechseln – funktioniert auch offline im Bus!'
             )}
           </p>
         </div>

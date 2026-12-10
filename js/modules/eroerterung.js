@@ -1,35 +1,37 @@
 import { GESCHICHTE_DATA } from '../data/geschichte.js';
+import { shuffleChoiceObjects } from '../utils/shuffle.js';
+import { preserveFocus } from '../utils/focus.js';
+import { createArenaSessionStore, buildArenaCardHTML, bindArenaCardEvents } from '../components/arenaEngine.js';
 
 let activeSubView = 'rev_1848';
 
-const eroSessions = {};
+const arenaStore = createArenaSessionStore();
+
 let statCheckIdx = 0;
 let statFeedback = null;
-let statSelectedIdx = null;
-const partyAnswers = {};
+let statSolved = false;
+let statWrongIndices = new Set();
+let statShuffledMap = {};
 
-function getSession(ero) {
-  if (!eroSessions[ero.id]) {
-    eroSessions[ero.id] = {
-      remaining: [...ero.cards],
-      pro: [],
-      contra: [],
-      trap: [],
-      lastFeedback: null,
-      fazitSolved: false,
-      fazitFeedback: null,
-      fazitChoice: null
-    };
-  }
-  return eroSessions[ero.id];
+let partyAnswers = {};
+
+export function resetEroSession() {
+  activeSubView = 'rev_1848';
+  arenaStore.resetAll();
+  statCheckIdx = 0;
+  statFeedback = null;
+  statSolved = false;
+  statWrongIndices = new Set();
+  statShuffledMap = {};
+  partyAnswers = {};
 }
 
 export function renderEroerterung(container, ctx) {
   const { state, t } = ctx;
 
-  function rerender() {
-    renderEroerterung(container, ctx);
-  }
+  const rerender = (preferredSelector = null) => {
+    preserveFocus(container, () => renderEroerterung(container, ctx), preferredSelector);
+  };
 
   const j11Eros = GESCHICHTE_DATA.eroerterungen
     .filter((e) => e.examId === 'j1_1')
@@ -43,7 +45,7 @@ export function renderEroerterung(container, ctx) {
     ...j11Eros,
     { id: 'statistik', examId: 'j1_1', label: 'Statistik-Labor M1 (7 VP)', key: 'stat:m1' },
     ...j12Eros,
-    { id: 'spectrum', examId: 'j1_2', label: 'Weimarer Parteien (7)', key: 'weimar:parties' }
+    { id: 'spectrum', examId: 'j1_2', label: `Weimarer Parteien (${GESCHICHTE_DATA.weimarParties.length})`, key: 'weimar:parties' }
   ].filter((tab) => state.examFilter === 'all' || tab.examId === state.examFilter);
 
   if (!tabs.some((tab) => tab.id === activeSubView)) {
@@ -57,7 +59,11 @@ export function renderEroerterung(container, ctx) {
     bodyHTML = buildSpectrumHTML(t);
   } else {
     const ero = GESCHICHTE_DATA.eroerterungen.find((e) => e.id === activeSubView);
-    bodyHTML = buildEroHTML(ero, t);
+    bodyHTML = buildArenaCardHTML(ero, arenaStore, ctx, {
+      tagHTML: `<span class="tag ${ero.isPrognosis ? 'tag-ochre' : 'tag-prussian'}">
+        ${ero.isPrognosis ? `Klausur-Prognose · ca. ${ero.vp} VP` : `Echte Klausur · ${ero.vp} VP`}
+      </span>`
+    });
   }
 
   container.innerHTML = `
@@ -75,12 +81,14 @@ export function renderEroerterung(container, ctx) {
         </div>
       </div>
 
-      <div class="subtabs" role="tablist">
+      <div class="subtabs" role="tablist" aria-label="Modus wählen">
         ${tabs
           .map(
             (tab) => `
             <button
               type="button"
+              role="tab"
+              aria-selected="${activeSubView === tab.id ? 'true' : 'false'}"
               id="arena-tab-${tab.id}"
               class="filter-pill ${activeSubView === tab.id ? 'is-active' : ''}"
               data-subview="${tab.id}"
@@ -98,7 +106,7 @@ export function renderEroerterung(container, ctx) {
   container.querySelectorAll('[data-subview]').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeSubView = btn.dataset.subview;
-      rerender();
+      rerender(`#arena-tab-${activeSubView}`);
     });
   });
 
@@ -108,161 +116,27 @@ export function renderEroerterung(container, ctx) {
     bindSpectrumEvents(container, ctx, rerender);
   } else {
     const ero = GESCHICHTE_DATA.eroerterungen.find((e) => e.id === activeSubView);
-    bindEroEvents(container, ero, ctx, rerender);
+    bindArenaCardEvents(container, ero, arenaStore, ctx, () => renderEroerterung(container, ctx), {
+      missionPrefix: 'ero',
+      toastSolved: 'Erörterung gemeistert!'
+    });
   }
 }
 
-/* ---------- ERÖRTERUNGS-WAAGE ---------- */
-function buildEroHTML(ero, t) {
-  const s = getSession(ero);
-  const currentCard = s.remaining[0];
-  const tilt = Math.max(-14, Math.min(14, (s.contra.length - s.pro.length) * 4));
-
-  return `
-    <section class="paper-card">
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
-        <span class="tag ${ero.isPrognosis ? 'tag-ochre' : 'tag-prussian'}">
-          ${ero.isPrognosis ? `Klausur-Prognose · ca. ${ero.vp} VP` : `Echte Klausur · ${ero.vp} VP`}
-        </span>
-        <button type="button" id="btn-ero-reset" class="btn btn-secondary btn-sm">Neu mischen</button>
-      </div>
-      <h2>${t(ero.question, ero.simpleQuestion)}</h2>
-      <p class="lead" style="font-size:0.88rem; margin-bottom:18px;">
-        ${t(
-          `Ordne jede Karte zu: ${ero.sideLabels.pro}, ${ero.sideLabels.contra} oder ${ero.sideLabels.trap}.`,
-          'Tippe unten an, wohin die Karte gehört!'
-        )}
-      </p>
-
-      <div class="scale-visual" aria-label="Argument-Waage">
-        <div class="scale-side">
-          <div class="scale-count" style="color:var(--prussian);">${s.pro.length}</div>
-          <div style="font-size:0.78rem; color:var(--ink-secondary);">${ero.sideLabels.pro}</div>
-        </div>
-        <div class="scale-beam" style="transform: rotate(${tilt}deg);"></div>
-        <div class="scale-side">
-          <div class="scale-count" style="color:var(--sage);">${s.contra.length}</div>
-          <div style="font-size:0.78rem; color:var(--ink-secondary);">${ero.sideLabels.contra}</div>
-        </div>
-      </div>
-
-      ${
-        currentCard
-          ? `
-            <div class="sort-deck">
-              <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--ink-muted);">
-                <span class="mono">ARGUMENT-KARTE</span>
-                <span class="mono">Noch ${s.remaining.length} übrig</span>
-              </div>
-              <p class="sort-card-text">„${t(currentCard.text, currentCard.simpleText)}“</p>
-              <div class="sort-actions">
-                <button type="button" id="btn-sort-pro" class="sort-btn sort-btn--pro" data-cat="pro">${ero.sideLabels.pro}</button>
-                <button type="button" id="btn-sort-contra" class="sort-btn sort-btn--contra" data-cat="contra">${ero.sideLabels.contra}</button>
-                <button type="button" id="btn-sort-trap" class="sort-btn sort-btn--trap" data-cat="trap">${ero.sideLabels.trap}</button>
-              </div>
-              ${
-                s.lastFeedback
-                  ? `<div class="feedback-box ${s.lastFeedback.ok ? 'is-success' : 'is-error'}">${s.lastFeedback.msg}</div>`
-                  : ''
-              }
-            </div>
-          `
-          : `
-            <div class="sort-deck" style="border-color: var(--sage);">
-              <span class="tag tag-sage">Alle Argumente sortiert!</span>
-              <h3 style="margin-top:10px;">Finale: Wähle das beste Fazit</h3>
-              <p style="font-size:0.9rem; color:var(--ink-secondary); margin:6px 0 14px;">${t(ero.fazitQuiz.prompt, ero.fazitQuiz.simplePrompt)}</p>
-              <div class="choice-list">
-                ${ero.fazitQuiz.options
-                  .map((opt, idx) => {
-                    let cls = 'choice-btn';
-                    if (s.fazitChoice !== null) {
-                      if (opt.correct) cls += ' is-correct';
-                      else if (idx === s.fazitChoice) cls += ' is-wrong';
-                    }
-                    return `<button type="button" id="fazit-opt-${idx}" class="${cls}" data-fazit-idx="${idx}" ${s.fazitSolved ? 'disabled' : ''}>${t(opt.text, opt.simpleText)}</button>`;
-                  })
-                  .join('')}
-              </div>
-              ${
-                s.fazitFeedback
-                  ? `<div class="feedback-box ${s.fazitFeedback.ok ? 'is-success' : 'is-error'}">${s.fazitFeedback.msg}</div>`
-                  : ''
-              }
-            </div>
-          `
-      }
-
-      <div class="sorted-columns">
-        <div class="sorted-col">
-          <h4 style="color:var(--prussian);">${ero.sideLabels.pro} (${s.pro.length})</h4>
-          ${s.pro.length ? s.pro.map((c) => `<div class="sorted-item">${t(c.text, c.simpleText)}</div>`).join('') : '<div style="font-size:0.8rem; color:var(--ink-muted);">Noch keine Karten</div>'}
-        </div>
-        <div class="sorted-col">
-          <h4 style="color:var(--sage);">${ero.sideLabels.contra} (${s.contra.length})</h4>
-          ${s.contra.length ? s.contra.map((c) => `<div class="sorted-item">${t(c.text, c.simpleText)}</div>`).join('') : '<div style="font-size:0.8rem; color:var(--ink-muted);">Noch keine Karten</div>'}
-        </div>
-        <div class="sorted-col">
-          <h4 style="color:var(--crimson);">${ero.sideLabels.trap} (${s.trap.length})</h4>
-          ${s.trap.length ? s.trap.map((c) => `<div class="sorted-item">${t(c.text, c.simpleText)}</div>`).join('') : '<div style="font-size:0.8rem; color:var(--ink-muted);">Noch keine Fallen entlarvt</div>'}
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function bindEroEvents(container, ero, ctx, rerender) {
-  const s = getSession(ero);
-  const { t } = ctx;
-
-  container.querySelector('#btn-ero-reset').addEventListener('click', () => {
-    delete eroSessions[ero.id];
-    rerender();
-  });
-
-  container.querySelectorAll('[data-cat]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const chosen = btn.dataset.cat;
-      const card = s.remaining[0];
-      if (!card) return;
-
-      const expl = t(card.explanation, card.simpleExplanation);
-      if (chosen === card.category) {
-        s[card.category].push(card);
-        s.remaining.shift();
-        s.lastFeedback = { ok: true, msg: `Richtig! ${expl}` };
-      } else {
-        s.lastFeedback = { ok: false, msg: `Fast! ${expl}` };
-      }
-      rerender();
-    });
-  });
-
-  container.querySelectorAll('[data-fazit-idx]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.fazitIdx);
-      const opt = ero.fazitQuiz.options[idx];
-      s.fazitChoice = idx;
-      const fb = t(opt.feedback, opt.simpleFeedback);
-      if (opt.correct) {
-        s.fazitSolved = true;
-        s.fazitFeedback = { ok: true, msg: fb };
-        const xp = ctx.awardXP(55, `ero:${ero.id}`);
-        ctx.showToast(xp > 0 ? `Erörterung gemeistert! +${xp} XP` : 'Starkes Fazit!');
-      } else {
-        s.fazitFeedback = { ok: false, msg: fb };
-      }
-      rerender();
-    });
-  });
-}
-
 /* ---------- STATISTIK-LABOR (M1) ---------- */
+function getStatCheckOptions(check) {
+  if (!statShuffledMap[statCheckIdx]) {
+    statShuffledMap[statCheckIdx] = shuffleChoiceObjects(check.options);
+  }
+  return statShuffledMap[statCheckIdx];
+}
+
 function buildStatistikHTML(t) {
   const stat = GESCHICHTE_DATA.statistik;
   const maxPop = 32;
-  const check = stat.quickChecks[statCheckIdx];
   const allChecksDone = statCheckIdx >= stat.quickChecks.length;
+  const check = !allChecksDone ? stat.quickChecks[statCheckIdx] : null;
+  const checkOptions = check ? getStatCheckOptions(check) : [];
 
   return `
     <section class="paper-card">
@@ -353,24 +227,36 @@ function buildStatistikHTML(t) {
               </div>
               <h3 style="margin-bottom:14px;">${t(check.question, check.simpleQuestion)}</h3>
               <div class="choice-list">
-                ${check.options
+                ${checkOptions
                   .map((opt, idx) => {
                     let cls = 'choice-btn';
-                    if (statSelectedIdx !== null) {
+                    let disabled = false;
+                    if (statSolved) {
+                      disabled = true;
                       if (opt.correct) cls += ' is-correct';
-                      else if (idx === statSelectedIdx) cls += ' is-wrong';
+                      else if (statWrongIndices.has(idx)) cls += ' is-wrong';
+                    } else if (statWrongIndices.has(idx)) {
+                      disabled = true;
+                      cls += ' is-wrong';
                     }
-                    return `<button type="button" id="stat-opt-${idx}" class="${cls}" data-stat-opt="${idx}">${opt.text}</button>`;
+                    return `
+                      <button
+                        type="button"
+                        id="stat-opt-${idx}"
+                        class="${cls}"
+                        data-stat-opt="${idx}"
+                        ${disabled ? 'disabled' : ''}
+                      >${opt.text}</button>`;
                   })
                   .join('')}
               </div>
               ${
                 statFeedback
-                  ? `<div class="feedback-box ${statFeedback.ok ? 'is-success' : 'is-error'}">${statFeedback.msg}</div>`
+                  ? `<div class="feedback-box ${statFeedback.ok ? 'is-success' : 'is-error'}" role="status" aria-live="polite">${statFeedback.msg}</div>`
                   : ''
               }
               ${
-                statFeedback && statFeedback.ok
+                statSolved
                   ? `<button type="button" id="btn-stat-next" class="btn btn-primary" style="margin-top:14px; width:100%;">
                       ${statCheckIdx + 1 === stat.quickChecks.length ? 'Abschließen & Bauplan zeigen (+45 XP)' : 'Nächste Frage →'}
                     </button>`
@@ -391,19 +277,32 @@ function bindStatistikEvents(container, ctx, rerender) {
     replay.addEventListener('click', () => {
       statCheckIdx = 0;
       statFeedback = null;
-      statSelectedIdx = null;
-      rerender();
+      statSolved = false;
+      statWrongIndices = new Set();
+      statShuffledMap = {};
+      rerender('#stat-opt-0');
     });
     return;
   }
 
+  const check = stat.quickChecks[statCheckIdx];
+  const checkOptions = check ? getStatCheckOptions(check) : [];
+
   container.querySelectorAll('[data-stat-opt]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (statSolved) return;
       const idx = Number(btn.dataset.statOpt);
-      const opt = stat.quickChecks[statCheckIdx].options[idx];
-      statSelectedIdx = idx;
-      statFeedback = { ok: opt.correct, msg: t(opt.feedback, opt.simpleFeedback) };
-      rerender();
+      const opt = checkOptions[idx];
+      if (!opt) return;
+
+      if (opt.correct) {
+        statSolved = true;
+        statFeedback = { ok: true, msg: t(opt.feedback, opt.simpleFeedback) };
+      } else {
+        statWrongIndices.add(idx);
+        statFeedback = { ok: false, msg: t(opt.feedback, opt.simpleFeedback) };
+      }
+      rerender(statSolved ? '#btn-stat-next' : null);
     });
   });
 
@@ -412,12 +311,15 @@ function bindStatistikEvents(container, ctx, rerender) {
     nextBtn.addEventListener('click', () => {
       statCheckIdx += 1;
       statFeedback = null;
-      statSelectedIdx = null;
+      statSolved = false;
+      statWrongIndices = new Set();
       if (statCheckIdx >= stat.quickChecks.length) {
         const xp = ctx.awardXP(45, 'stat:m1');
         ctx.showToast(xp > 0 ? `Statistik-Labor geschafft! +${xp} XP` : 'Statistik-Labor wiederholt!');
+        rerender('#btn-stat-replay');
+      } else {
+        rerender('#stat-opt-0');
       }
-      rerender();
     });
   }
 }
@@ -433,7 +335,7 @@ function buildSpectrumHTML(t) {
       <h2 style="margin-top:8px;">Weimarer Parteienspektrum (Links → Rechts)</h2>
       <p class="lead" style="font-size:0.88rem; margin-bottom:18px;">
         ${t(
-          `Ordne alle 7 Parteien nach ihrer Haltung zur Demokratie zu (${solvedCount}/${parties.length} gelöst).`,
+          `Ordne alle ${parties.length} Parteien nach ihrer Haltung zur Demokratie zu (${solvedCount}/${parties.length} gelöst).`,
           `Tippe bei jeder Partei an: War sie FÜR oder GEGEN die Demokratie? (${solvedCount}/${parties.length})`
         )}
       </p>
@@ -465,14 +367,21 @@ function buildSpectrumHTML(t) {
                         if (ans.correct && st.id === p.stance) cls += ' is-correct';
                         else if (!ans.correct && st.id === ans.chosen) cls += ' is-wrong';
                       }
-                      return `<button type="button" class="${cls}" data-party-id="${p.id}" data-stance="${st.id}">${st.label}</button>`;
+                      return `
+                        <button
+                          type="button"
+                          id="party-${p.id}-${st.id}"
+                          class="${cls}"
+                          data-party-id="${p.id}"
+                          data-stance="${st.id}"
+                        >${st.label}</button>`;
                     })
                     .join('')}
                 </div>
 
                 ${
                   ans
-                    ? `<div style="font-size:0.82rem; color:${ans.correct ? 'var(--sage)' : 'var(--crimson-deep)'}; line-height:1.45;">
+                    ? `<div style="font-size:0.82rem; color:${ans.correct ? 'var(--sage)' : 'var(--crimson-deep)'}; line-height:1.45;" role="status" aria-live="polite">
                         ${ans.correct ? '✓ ' : '✗ Nochmal: '}${t(p.hint, p.simpleHint)}
                       </div>`
                     : ''
@@ -497,9 +406,9 @@ function bindSpectrumEvents(container, ctx, rerender) {
       const allRight = GESCHICHTE_DATA.weimarParties.every((p) => partyAnswers[p.id]?.correct);
       if (allRight) {
         const xp = ctx.awardXP(50, 'weimar:parties');
-        ctx.showToast(xp > 0 ? `Alle 7 Weimarer Parteien gemeistert! +${xp} XP` : 'Perfektes Parteienspektrum!');
+        ctx.showToast(xp > 0 ? `Alle ${GESCHICHTE_DATA.weimarParties.length} Weimarer Parteien gemeistert! +${xp} XP` : 'Perfektes Parteienspektrum!');
       }
-      rerender();
+      rerender(`#party-${pId}-${stance}`);
     });
   });
 }

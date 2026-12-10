@@ -6,9 +6,13 @@
   <title>LernWerk BW · Klausur-Trainer (Geschichte &amp; Sport Theorie · G9 J1)</title>
   <meta
     name="description"
-    content="Interaktive Lern-App für das G9 Gymnasium Baden-Württemberg: Geschichte J1 (Moderne, 1848, 1871, Weimar) & Sport Theorie Teil 1 (Begriff, Struktur, Gesellschaft, Jugend)."
+    content="Interaktive Lern-App für das G9 Gymnasium Baden-Württemberg: Geschichte J1 (Moderne, 1848, 1871, Weimar) &amp; Sport Theorie Teil 1 (Begriff, Struktur, Gesellschaft, Jugend)."
   />
   <meta name="theme-color" content="#F5F1E8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="LernWerk BW" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -50,7 +54,7 @@
         </span>
         <span class="stat-chip stat-chip--streak" title="Lern-Serie">
           <span>Serie</span>
-          <span class="mono" id="header-streak">1d</span>
+          <span class="mono" id="header-streak">0d</span>
         </span>
       </div>
     </div>
@@ -59,16 +63,16 @@
       <div class="nav-tabs">
         <button type="button" id="tab-home" class="nav-tab is-active" data-tab="home">Übersicht</button>
         <button type="button" id="tab-quellen" class="nav-tab" data-tab="quellen">
-          <span class="tab-label">Quellen-Detektiv</span> <span class="tab-badge">5</span>
+          <span class="tab-label">Quellen-Detektiv</span> <span class="tab-badge">·</span>
         </button>
         <button type="button" id="tab-eroerterung" class="nav-tab" data-tab="eroerterung">
-          <span class="tab-label">Argument-Arena</span> <span class="tab-badge">7</span>
+          <span class="tab-label">Argument-Arena</span> <span class="tab-badge">·</span>
         </button>
         <button type="button" id="tab-radar" class="nav-tab" data-tab="radar">
-          <span class="tab-label">Fehler-Radar</span> <span class="tab-badge">15</span>
+          <span class="tab-label">Fehler-Radar</span> <span class="tab-badge">·</span>
         </button>
         <button type="button" id="tab-sprint" class="nav-tab" data-tab="sprint">
-          <span class="tab-label">Daten-Sprint</span> <span class="tab-badge">40</span>
+          <span class="tab-label">Daten-Sprint</span> <span class="tab-badge">·</span>
         </button>
         <button type="button" id="tab-tipps" class="nav-tab" data-tab="tipps">
           <span class="tab-label">Schreib-Tipps</span> <span class="tab-badge">Guide</span>
@@ -77,7 +81,7 @@
     </nav>
   </header>
 
-  <main id="app-root" class="app-main" aria-live="polite"></main>
+  <main id="app-root" class="app-main"></main>
 
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
     <button type="button" id="mob-home" class="mob-nav-btn is-active" data-tab="home">

@@ -1,0 +1,19 @@
+{
+  "name": "LernWerk BW · Klausur-Trainer",
+  "short_name": "LernWerk BW",
+  "description": "Interaktive Lern-App für das G9 Gymnasium Baden-Württemberg (Geschichte J1 & Sport Theorie Teil 1) – auch offline und im Bus-Modus.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F1E8",
+  "theme_color": "#F5F1E8",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

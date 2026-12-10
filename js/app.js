@@ -1,43 +1,48 @@
-import { loadState, saveState, addXP, getRank, resetProgress } from './state.js';
-import { SUBJECTS } from './data/registry.js';
-import { renderHome } from './modules/home.js';
-import { renderQuellen } from './modules/quellen.js';
-import { renderEroerterung } from './modules/eroerterung.js';
-import { renderSprint, cleanupSprint } from './modules/sprint.js';
-import { renderRadar } from './modules/radar.js';
-import { renderTipps } from './modules/tipps.js';
 import {
-  renderSportHome,
-  renderSportSort,
-  renderSportArena,
-  renderSportRadar,
-  renderSportSprint,
-  renderSportTipps,
-  cleanupSportSprint
-} from './modules/sport.js';
+  loadState,
+  saveState,
+  addXP,
+  getRank,
+  resetProgress,
+  recordSprintQuestionResult,
+  claimDailySprintBonus,
+  updateSprintBestScore
+} from './state.js';
+import { SUBJECTS } from './data/registry.js';
 
 let state = loadState();
 let toastTimer = null;
+let renderToken = 0;
 
 const VALID_TABS = ['home', 'quellen', 'eroerterung', 'radar', 'sprint', 'tipps'];
 const VALID_SUBJECTS = ['geschichte', 'sport'];
 
-const NAV_CONFIG = {
-  geschichte: {
-    quellen: { desktop: 'Quellen-Detektiv', badge: '5', mobile: 'Quellen' },
-    eroerterung: { desktop: 'Argument-Arena', badge: '7', mobile: 'Arena' },
-    radar: { desktop: 'Fehler-Radar', badge: '15', mobile: 'Fallen' },
-    sprint: { desktop: 'Daten-Sprint', badge: '40', mobile: 'Sprint' },
-    tipps: { desktop: 'Schreib-Tipps', badge: 'Guide', mobile: 'Tipps' }
-  },
-  sport: {
-    quellen: { desktop: 'Sortier-Labor', badge: '4', mobile: 'Sortieren' },
-    eroerterung: { desktop: 'Erörterungs-Arena', badge: '2', mobile: 'Arena' },
-    radar: { desktop: 'Fehler-Radar', badge: '8', mobile: 'Fallen' },
-    sprint: { desktop: 'Theorie-Sprint', badge: '22', mobile: 'Sprint' },
-    tipps: { desktop: 'Schreib-Tipps', badge: 'Guide', mobile: 'Tipps' }
-  }
+const SUBJECT_LOADERS = {
+  geschichte: () => import('./modules/geschichte.js'),
+  sport: () => import('./modules/sport.js')
 };
+
+const loadedSubjects = {};
+
+async function loadSubjectModule(subjectId) {
+  const id = VALID_SUBJECTS.includes(subjectId) ? subjectId : 'geschichte';
+  if (!loadedSubjects[id]) {
+    loadedSubjects[id] = await SUBJECT_LOADERS[id]();
+  }
+  return loadedSubjects[id];
+}
+
+function cleanupAll() {
+  Object.values(loadedSubjects).forEach((mod) => {
+    mod?.cleanup?.();
+  });
+}
+
+function resetAllModuleSessions() {
+  Object.values(loadedSubjects).forEach((mod) => {
+    mod?.resetSessions?.();
+  });
+}
 
 function showToast(message) {
   const toast = document.getElementById('app-toast');
@@ -48,6 +53,24 @@ function showToast(message) {
   toastTimer = setTimeout(() => {
     toast.classList.remove('is-visible');
   }, 2800);
+}
+
+function applyNavConfig(navCfg) {
+  if (!navCfg) return;
+  Object.entries(navCfg).forEach(([tabKey, cfg]) => {
+    const deskBtn = document.getElementById(`tab-${tabKey}`);
+    if (deskBtn) {
+      const lbl = deskBtn.querySelector('.tab-label');
+      const bdg = deskBtn.querySelector('.tab-badge');
+      if (lbl) lbl.textContent = cfg.desktop;
+      if (bdg) bdg.textContent = cfg.badge;
+    }
+    const mobBtn = document.getElementById(`mob-${tabKey}`);
+    if (mobBtn) {
+      const mlbl = mobBtn.querySelector('.mob-label');
+      if (mlbl) mlbl.textContent = cfg.mobile;
+    }
+  });
 }
 
 function updateHeaderStats() {
@@ -69,22 +92,9 @@ function updateHeaderStats() {
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
 
-  // Update desktop & mobile nav labels for current subject
-  const navCfg = NAV_CONFIG[subjectObj.id] || NAV_CONFIG.geschichte;
-  Object.entries(navCfg).forEach(([tabKey, cfg]) => {
-    const deskBtn = document.getElementById(`tab-${tabKey}`);
-    if (deskBtn) {
-      const lbl = deskBtn.querySelector('.tab-label');
-      const bdg = deskBtn.querySelector('.tab-badge');
-      if (lbl) lbl.textContent = cfg.desktop;
-      if (bdg) bdg.textContent = cfg.badge;
-    }
-    const mobBtn = document.getElementById(`mob-${tabKey}`);
-    if (mobBtn) {
-      const mlbl = mobBtn.querySelector('.mob-label');
-      if (mlbl) mlbl.textContent = cfg.mobile;
-    }
-  });
+  if (loadedSubjects[subjectObj.id]?.getNavBadges) {
+    applyNavConfig(loadedSubjects[subjectObj.id].getNavBadges());
+  }
 
   if (xpEl) xpEl.textContent = `${state.xp} XP`;
   if (streakEl) streakEl.textContent = `${state.streak}d`;
@@ -102,14 +112,17 @@ function updateHeaderStats() {
   document.querySelectorAll('.nav-tab, .mob-nav-btn').forEach((btn) => {
     const isActive = btn.dataset.tab === state.activeTab;
     btn.classList.toggle('is-active', isActive);
-    btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+    if (isActive) {
+      btn.setAttribute('aria-current', 'page');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
   });
 }
 
 function setSubject(subjectId) {
   if (!VALID_SUBJECTS.includes(subjectId) || subjectId === state.subject) return;
-  cleanupSprint();
-  cleanupSportSprint();
+  cleanupAll();
   state.subject = subjectId;
   state.activeTab = 'home';
   saveState(state);
@@ -136,6 +149,19 @@ function awardXP(amount, missionKey = null) {
   return awarded;
 }
 
+function recordSprintAnswer(subjectId, questionId, isCorrect) {
+  const res = recordSprintQuestionResult(state, subjectId, questionId, isCorrect);
+  updateHeaderStats();
+  return res;
+}
+
+function finishSprintRun(subjectId, score, total) {
+  const isNewRecord = updateSprintBestScore(state, subjectId, score);
+  const dailyBonusXP = claimDailySprintBonus(state, subjectId, score, total);
+  updateHeaderStats();
+  return { isNewRecord, dailyBonusXP };
+}
+
 function setExamFilter(examId) {
   state.examFilter = examId;
   saveState(state);
@@ -145,8 +171,7 @@ function setExamFilter(examId) {
 function navigate(tab, options = {}) {
   if (!VALID_TABS.includes(tab)) tab = 'home';
   if (state.activeTab === 'sprint' && tab !== 'sprint') {
-    cleanupSprint();
-    cleanupSportSprint();
+    cleanupAll();
   }
   state.activeTab = tab;
   saveState(state);
@@ -160,8 +185,8 @@ function navigate(tab, options = {}) {
 
 function handleReset() {
   if (window.confirm('Möchtest du deinen gesamten XP-Fortschritt und alle Häkchen zurücksetzen?')) {
-    cleanupSprint();
-    cleanupSportSprint();
+    cleanupAll();
+    resetAllModuleSessions();
     const prevSubject = state.subject;
     state = resetProgress();
     state.subject = prevSubject;
@@ -171,70 +196,44 @@ function handleReset() {
   }
 }
 
-function renderCurrentView(options = {}) {
+async function renderCurrentView(options = {}) {
+  const token = ++renderToken;
   updateHeaderStats();
   const root = document.getElementById('app-root');
   if (!root) return;
 
-  const ctx = {
-    state,
-    t: (normal, simple) => (state.simpleMode && simple ? simple : normal),
-    navigate,
-    setExamFilter,
-    setSubject,
-    toggleSimpleMode,
-    awardXP,
-    showToast,
-    save: () => saveState(state),
-    startQuickMix: () => navigate('sprint', { quickStart: true }),
-    onReset: handleReset
-  };
+  try {
+    const mod = await loadSubjectModule(state.subject);
+    if (token !== renderToken) return;
 
-  if (state.subject === 'sport') {
-    switch (state.activeTab) {
-      case 'quellen':
-        renderSportSort(root, ctx);
-        break;
-      case 'eroerterung':
-        renderSportArena(root, ctx);
-        break;
-      case 'radar':
-        renderSportRadar(root, ctx);
-        break;
-      case 'sprint':
-        renderSportSprint(root, ctx, Boolean(options.quickStart));
-        break;
-      case 'tipps':
-        renderSportTipps(root, ctx);
-        break;
-      case 'home':
-      default:
-        renderSportHome(root, ctx);
-        break;
-    }
-    return;
-  }
+    applyNavConfig(mod.getNavBadges());
 
-  switch (state.activeTab) {
-    case 'quellen':
-      renderQuellen(root, ctx);
-      break;
-    case 'eroerterung':
-      renderEroerterung(root, ctx);
-      break;
-    case 'radar':
-      renderRadar(root, ctx);
-      break;
-    case 'sprint':
-      renderSprint(root, ctx, Boolean(options.quickStart));
-      break;
-    case 'tipps':
-      renderTipps(root, ctx);
-      break;
-    case 'home':
-    default:
-      renderHome(root, ctx);
-      break;
+    const ctx = {
+      state,
+      t: (normal, simple) => (state.simpleMode && simple ? simple : normal),
+      navigate,
+      setExamFilter,
+      setSubject,
+      toggleSimpleMode,
+      awardXP,
+      recordSprintAnswer,
+      finishSprintRun,
+      showToast,
+      save: () => saveState(state),
+      startQuickMix: () => navigate('sprint', { quickStart: true }),
+      onReset: handleReset
+    };
+
+    mod.renderTab(state.activeTab, root, ctx, options);
+  } catch (err) {
+    if (token !== renderToken) return;
+    console.error('Fehler beim Laden des Fachmoduls:', err);
+    root.innerHTML = `
+      <section class="paper-card" style="margin-top: 20px;">
+        <h2>Inhalt konnte nicht geladen werden</h2>
+        <p class="lead">Bitte prüfe deine Verbindung oder lade die Seite neu.</p>
+      </section>
+    `;
   }
 }
 
@@ -250,6 +249,16 @@ function parseHash() {
   } else if (VALID_SUBJECTS.includes(raw)) {
     state.subject = raw;
     state.activeTab = 'home';
+  }
+}
+
+function registerServiceWorker() {
+  if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        // Ignore registration issues in restricted contexts
+      });
+    });
   }
 }
 
@@ -276,13 +285,12 @@ function init() {
   }
 
   window.addEventListener('hashchange', () => {
-    cleanupSprint();
-    cleanupSportSprint();
+    cleanupAll();
     parseHash();
     renderCurrentView();
   });
 
-  saveState(state);
+  registerServiceWorker();
   renderCurrentView();
 }
 
