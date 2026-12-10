@@ -3,6 +3,7 @@ import {
   saveState,
   addXP,
   getRank,
+  RANKS,
   resetProgress,
   recordSprintQuestionResult,
   claimDailySprintBonus,
@@ -103,7 +104,7 @@ function updateHeaderStats() {
     xpFillEl.style.transform = `scaleX(${scale})`;
   }
   if (streakEl) streakEl.textContent = `${state.streak}d`;
-  if (rankEl) rankEl.textContent = rank.title;
+  if (rankEl) rankEl.textContent = `Lv.${rank.level} · ${rank.title}`;
 
   document.body.classList.toggle('is-simple-mode', Boolean(state.simpleMode));
   if (simpleBtn) {
@@ -123,6 +124,15 @@ function updateHeaderStats() {
       btn.removeAttribute('aria-current');
     }
   });
+}
+
+function maybeNotifyLevelUp(prevLevel) {
+  const nextRank = getRank(state.xp);
+  if (nextRank.level > prevLevel) {
+    setTimeout(() => {
+      showToast(`Level Up! Lv.${nextRank.level}: ${nextRank.title}`);
+    }, 350);
+  }
 }
 
 function setSubject(subjectId) {
@@ -149,21 +159,27 @@ function toggleSimpleMode() {
 }
 
 function awardXP(amount, missionKey = null) {
+  const prevLevel = getRank(state.xp).level;
   const awarded = addXP(state, amount, missionKey);
   updateHeaderStats();
+  maybeNotifyLevelUp(prevLevel);
   return awarded;
 }
 
 function recordSprintAnswer(subjectId, questionId, isCorrect) {
+  const prevLevel = getRank(state.xp).level;
   const res = recordSprintQuestionResult(state, subjectId, questionId, isCorrect);
   updateHeaderStats();
+  maybeNotifyLevelUp(prevLevel);
   return res;
 }
 
 function finishSprintRun(subjectId, score, total) {
+  const prevLevel = getRank(state.xp).level;
   const isNewRecord = updateSprintBestScore(state, subjectId, score);
   const dailyBonusXP = claimDailySprintBonus(state, subjectId, score, total);
   updateHeaderStats();
+  maybeNotifyLevelUp(prevLevel);
   return { isNewRecord, dailyBonusXP };
 }
 
@@ -267,6 +283,127 @@ function registerServiceWorker() {
   }
 }
 
+function closeRankModal() {
+  const modalRoot = document.getElementById('rank-modal-root');
+  const rankBtn = document.getElementById('btn-rank-menu');
+  if (modalRoot) {
+    modalRoot.hidden = true;
+    modalRoot.innerHTML = '';
+  }
+  if (rankBtn) {
+    rankBtn.setAttribute('aria-expanded', 'false');
+    rankBtn.focus();
+  }
+}
+
+function openRankModal() {
+  const modalRoot = document.getElementById('rank-modal-root');
+  const rankBtn = document.getElementById('btn-rank-menu');
+  if (!modalRoot) return;
+
+  const rank = getRank(state.xp);
+  const xpRemaining = rank.next !== null ? Math.max(0, rank.next - state.xp) : 0;
+
+  modalRoot.innerHTML = `
+    <div class="rank-modal" role="dialog" aria-modal="true" aria-labelledby="rank-modal-title">
+      <div class="rank-modal-header">
+        <div>
+          <div class="eyebrow">Level- &amp; XP-System</div>
+          <h2 id="rank-modal-title">Alle Ränge &amp; XP im Überblick</h2>
+        </div>
+        <button type="button" id="btn-rank-close" class="rank-modal-close" aria-label="Fenster schließen">×</button>
+      </div>
+
+      <div class="rank-modal-body">
+        <div class="rank-summary-card">
+          <div class="rank-summary-top">
+            <strong>Aktuell: Lv.${rank.level} · ${rank.title}</strong>
+            <span class="mono" style="color: var(--accent-deep); font-weight: 700;">${state.xp} XP</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="transform: scaleX(${rank.pct / 100});"></div>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--ink-secondary);">
+            ${
+              rank.next !== null
+                ? `Noch <strong class="mono">${xpRemaining} XP</strong> bis <strong>Lv.${rank.level + 1} · ${rank.nextTitle}</strong> (${rank.next} XP)`
+                : 'Maximaler Rang erreicht – alle 10 Level gemeistert!'
+            }
+          </div>
+        </div>
+
+        <div>
+          <div class="rank-section-title">So sammelst du XP</div>
+          <div class="xp-guide-grid">
+            <div class="xp-guide-item">
+              <div>
+                <strong>Sortier-Labor / Quellen</strong>
+                <div style="font-size:0.75rem; color:var(--ink-muted);">Pro abgeschlossenem Spiel</div>
+              </div>
+              <span class="xp-guide-val mono">+50 / +60 XP</span>
+            </div>
+            <div class="xp-guide-item">
+              <div>
+                <strong>Erörterungs-Arena</strong>
+                <div style="font-size:0.75rem; color:var(--ink-muted);">Argumente + Fazit gelöst</div>
+              </div>
+              <span class="xp-guide-val mono">+55 XP</span>
+            </div>
+            <div class="xp-guide-item">
+              <div>
+                <strong>Fehler-Radar</strong>
+                <div style="font-size:0.75rem; color:var(--ink-muted);">Pro entschärfter Falle</div>
+              </div>
+              <span class="xp-guide-val mono">+25 XP</span>
+            </div>
+            <div class="xp-guide-item">
+              <div>
+                <strong>Theorie- / Daten-Sprint</strong>
+                <div style="font-size:0.75rem; color:var(--ink-muted);">Erstlösung + Tagesbonus (≥50 %)</div>
+              </div>
+              <span class="xp-guide-val mono">+5 / +15 XP</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="rank-section-title">Alle ${RANKS.length} Ränge</div>
+          <div class="rank-list">
+            ${RANKS.map((r) => {
+              const isCurrent = r.level === rank.level;
+              const isUnlocked = state.xp >= r.minXp && !isCurrent;
+              const statusClass = isCurrent ? 'is-current' : isUnlocked ? 'is-unlocked' : 'is-locked';
+              const statusLabel = isCurrent ? 'Aktiv' : isUnlocked ? 'Erreicht ✓' : 'Gesperrt';
+              return `
+                <div class="rank-item ${statusClass}">
+                  <span class="rank-lvl-badge mono">Lv.${r.level}</span>
+                  <div class="rank-item-info">
+                    <strong>${r.title}</strong>
+                    <span>${r.desc}</span>
+                  </div>
+                  <div class="rank-item-xp">
+                    <div class="mono" style="font-weight:700; color:var(--ink-primary);">${r.minXp} XP</div>
+                    <div style="font-size:0.72rem;">${statusLabel}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  modalRoot.hidden = false;
+  if (rankBtn) rankBtn.setAttribute('aria-expanded', 'true');
+
+  const closeBtn = document.getElementById('btn-rank-close');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeRankModal);
+    closeBtn.focus();
+  }
+}
+
 function init() {
   if (!VALID_SUBJECTS.includes(state.subject)) state.subject = 'geschichte';
   parseHash();
@@ -288,6 +425,25 @@ function init() {
   if (simpleBtn) {
     simpleBtn.addEventListener('click', toggleSimpleMode);
   }
+
+  const rankMenuBtn = document.getElementById('btn-rank-menu');
+  if (rankMenuBtn) {
+    rankMenuBtn.addEventListener('click', openRankModal);
+  }
+
+  const rankModalRoot = document.getElementById('rank-modal-root');
+  if (rankModalRoot) {
+    rankModalRoot.addEventListener('click', (e) => {
+      if (e.target === rankModalRoot) closeRankModal();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const modal = document.getElementById('rank-modal-root');
+      if (modal && !modal.hidden) closeRankModal();
+    }
+  });
 
   window.addEventListener('hashchange', () => {
     cleanupAll();

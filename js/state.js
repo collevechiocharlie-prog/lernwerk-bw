@@ -203,12 +203,42 @@ export function updateSprintBestScore(state, subject, score) {
   return false;
 }
 
+export const RANKS = [
+  { level: 1, title: 'Einsteiger J1', minXp: 0, desc: 'Erste Schritte in Geschichte & Sport Theorie.' },
+  { level: 2, title: 'Operatoren-Kenner', minXp: 90, desc: 'Du kennst die ersten Klausur-Operatoren & Grundbegriffe.' },
+  { level: 3, title: 'Analyse-Profi', minXp: 250, desc: 'Du erkennst Zusammenhänge und vermeidest erste Fallen.' },
+  { level: 4, title: 'Themen-Checker', minXp: 450, desc: 'Solides Basiswissen über mehrere Module hinweg.' },
+  { level: 5, title: 'Klausur-Stratege', minXp: 700, desc: 'Du argumentierst sicher mit Pro, Contra & Fazit.' },
+  { level: 6, title: 'Theorie- & Quellen-Ass', minXp: 1000, desc: 'Stark in Detailfragen, Klassifikationen & Quellen.' },
+  { level: 7, title: 'Oberstufen-Champion', minXp: 1350, desc: 'Du beherrschst ein komplettes Fachgebiet auf Top-Niveau.' },
+  { level: 8, title: '15-NP-Kandidat', minXp: 1750, desc: 'Fast alle Fallen entschärft – bereit für die Klausur!' },
+  { level: 9, title: '15-NP-Legende', minXp: 2150, desc: 'Überragende Sicherheit in Geschichte & Sport Theorie.' },
+  { level: 10, title: 'Abitur-Meister', minXp: 2600, desc: 'Maximale Punktzahl – beide Fächer komplett gemeistert!' }
+];
+
 export function getRank(xp) {
-  if (xp >= 900) return { title: '15-NP-Legende', next: null, pct: 100 };
-  if (xp >= 550) return { title: 'Klausur-Stratege', next: 900, pct: Math.round(((xp - 550) / 350) * 100) };
-  if (xp >= 260) return { title: 'Analyse-Profi', next: 550, pct: Math.round(((xp - 260) / 290) * 100) };
-  if (xp >= 90) return { title: 'Operatoren-Kenner', next: 260, pct: Math.round(((xp - 90) / 170) * 100) };
-  return { title: 'Einsteiger J1', next: 90, pct: Math.round((xp / 90) * 100) };
+  const safeXp = Math.max(0, Number(xp) || 0);
+  let idx = 0;
+  for (let i = RANKS.length - 1; i >= 0; i--) {
+    if (safeXp >= RANKS[i].minXp) {
+      idx = i;
+      break;
+    }
+  }
+  const current = RANKS[idx];
+  const nextRank = RANKS[idx + 1] || null;
+  const pct = nextRank
+    ? Math.round(((safeXp - current.minXp) / (nextRank.minXp - current.minXp)) * 100)
+    : 100;
+
+  return {
+    level: current.level,
+    title: current.title,
+    minXp: current.minXp,
+    next: nextRank ? nextRank.minXp : null,
+    nextTitle: nextRank ? nextRank.title : null,
+    pct: Math.max(0, Math.min(100, pct))
+  };
 }
 
 export function resetProgress() {

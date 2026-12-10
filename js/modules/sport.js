@@ -132,8 +132,8 @@ export function renderSportHome(container, ctx) {
       tagClass: 'tag-prussian',
       title: 'Sortier-Labor',
       desc: t(
-        'Ordne Sport/Spiel/Bewegung, die 4 Struktur-Bereiche, Intrinsisch vs. Extrinsisch & die 5 Themenfelder der Sportwissenschaft zu.',
-        `${SPORT_DATA.sortGames.length} kurze Zuordnungs-Spiele zu allen Grundbegriffen aus Teil 1!`
+        'Ordne Sport/Spiel/Bewegung, die 4 Struktur-Bereiche, Intrinsisch vs. Extrinsisch, 5 Themenfelder, Leistungs-/Breiten-/Schulsport, SINUS-Studie & Digitales zu.',
+        `${SPORT_DATA.sortGames.length} abwechslungsreiche Zuordnungs-Spiele zu allen Themen aus Teil 1!`
       ),
       cta: 'Labor starten →',
       done: SPORT_DATA.sortGames.filter((g) => state.completedMissions.includes(`sport:sort:${g.id}`)).length,
@@ -146,7 +146,7 @@ export function renderSportHome(container, ctx) {
       tagClass: 'tag-sage',
       title: 'Erörterungs-Arena',
       desc: t(
-        'Sortiere Pro/Contra-Argumente zu Digitalisierung & Social Media im Jugendsport sowie Sport als Spiegelbild der Gesellschaft.',
+        'Sortiere Pro/Contra-Argumente zu Digitalisierung, Sport & Gesellschaft, Verein vs. Fitnessstudio, Leistungssport und verbindlichem Schulsport.',
         'Argumente auf die Waage legen + das beste Fazit für die Klausur wählen!'
       ),
       cta: 'Arena starten →',
@@ -496,7 +496,7 @@ export function renderSportArena(container, ctx) {
           <h1>Erörterungs-Arena (Sport)</h1>
           <p class="lead">
             ${t(
-              'Trainiere mögliche Hauptaufgaben zu Digitalisierung/Social Media im Jugendsport und Sport als Spiegelbild der Gesellschaft.',
+              `Trainiere ${list.length} mögliche Klausur-Hauptaufgaben rund um Digitalisierung, Gesellschaft, Vereinsstruktur, Leistungssport und Schulsport.`,
               'Sortiere Chancen, Risiken und Fallen auf die Waage – und wähle am Ende das beste Fazit!'
             )}
           </p>

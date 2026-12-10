@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lernwerk-bw-v3';
+const CACHE_NAME = 'lernwerk-bw-v4';
 
 const PRECACHE_ASSETS = [
   './',
