@@ -2,6 +2,14 @@ import { GESCHICHTE_DATA } from '../data/geschichte.js';
 import { SUBJECTS } from '../data/registry.js';
 import { getRank } from '../state.js';
 
+const MODE_ICONS = {
+  quellen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10"/><circle cx="17.5" cy="17.5" r="3"/><path d="m20 20 1.5 1.5"/></svg>',
+  eroerterung: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 8h14M4 15l3-7 3 7H4Zm10 0 3-7 3 7h-6Z"/></svg>',
+  radar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg>',
+  sprint: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>',
+  tipps: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>'
+};
+
 export function renderHome(container, ctx) {
   const { state, t, navigate, setExamFilter, startQuickMix, toggleSimpleMode } = ctx;
   const subject = SUBJECTS.find((s) => s.id === 'geschichte') || SUBJECTS[0];
@@ -41,6 +49,7 @@ export function renderHome(container, ctx) {
   const modes = [
     {
       id: 'quellen',
+      iconTone: 'crimson',
       tag: `Analysieren · ${GESCHICHTE_DATA.sources.length} Quellen`,
       tagClass: 'tag-crimson',
       title: 'Quellen-Detektiv',
@@ -54,6 +63,7 @@ export function renderHome(container, ctx) {
     },
     {
       id: 'eroerterung',
+      iconTone: 'cyan',
       tag: `Erörtern & Statistik · ${GESCHICHTE_DATA.eroerterungen.length + 2} Modi`,
       tagClass: 'tag-prussian',
       title: 'Argument-Arena & Statistik',
@@ -70,6 +80,7 @@ export function renderHome(container, ctx) {
     },
     {
       id: 'radar',
+      iconTone: 'ochre',
       tag: `Korrekturen & Lernzettel · ${GESCHICHTE_DATA.mistakeRadar.length}`,
       tagClass: 'tag-ochre',
       title: 'Fehler-Radar (Punkte-Retter)',
@@ -83,6 +94,7 @@ export function renderHome(container, ctx) {
     },
     {
       id: 'sprint',
+      iconTone: 'emerald',
       tag: `${GESCHICHTE_DATA.sprintQuestions.length} Fragen + Zeitstrahl`,
       tagClass: 'tag-sage',
       title: 'Daten-Sprint & Lernzettel-Quiz',
@@ -96,6 +108,7 @@ export function renderHome(container, ctx) {
     },
     {
       id: 'tipps',
+      iconTone: 'slate',
       tag: 'Schreib-Guide · Operatoren',
       tagClass: 'tag-neutral',
       title: 'Textsorten-Spickzettel',
@@ -117,7 +130,7 @@ export function renderHome(container, ctx) {
 
       <section class="hero-banner">
         <div>
-          <div class="eyebrow">Geschichte · G9 Gymnasium BW · J1 Basisfach</div>
+          <div class="eyebrow">Weiter lernen · Geschichte · G9 J1</div>
           <h1>${t('Lernen ohne stupides Auswendiglernen.', 'Kurz lernen – auch im Bus.')}</h1>
           <p class="lead">
             ${t(
@@ -127,7 +140,7 @@ export function renderHome(container, ctx) {
           </p>
           <div class="hero-actions">
             <button type="button" id="btn-quick-mix" class="btn btn-primary">
-              5-Minuten-Quiz starten
+              Tages-Sprint starten (8 Fragen)
             </button>
             <button type="button" id="btn-hero-simple" class="btn btn-secondary">
               ${state.simpleMode ? 'Einfache Sprache: Aktiv ✓' : 'Einfache Sprache einschalten'}
@@ -141,7 +154,7 @@ export function renderHome(container, ctx) {
             <span class="mono">${state.xp} XP</span>
           </div>
           <div class="progress-bar">
-            <div class="progress-fill" style="width: ${rank.pct}%"></div>
+            <div class="progress-fill" style="transform: scaleX(${rank.pct / 100});"></div>
           </div>
 
           <div class="progress-row">
@@ -149,7 +162,7 @@ export function renderHome(container, ctx) {
             <span class="mono">${doneCount}/${totalMissions} (${masteryPct}%)</span>
           </div>
           <div class="progress-bar">
-            <div class="progress-fill progress-fill--sage" style="width: ${masteryPct}%"></div>
+            <div class="progress-fill progress-fill--sage" style="transform: scaleX(${masteryPct / 100});"></div>
           </div>
 
           <div class="exam-list">
@@ -184,15 +197,18 @@ export function renderHome(container, ctx) {
             (m) => `
             <button type="button" id="card-mode-${m.id}" class="mode-card" data-nav="${m.id}">
               <div>
-                <div class="mode-meta">
-                  <span class="tag ${m.tagClass}">${m.tag}</span>
-                  ${
-                    m.total !== null
-                      ? `<span class="tag tag-neutral">${m.done}/${m.total}</span>`
-                      : `<span class="tag tag-sage">${GESCHICHTE_DATA.writingGuides.length} Textsorten</span>`
-                  }
+                <div class="mode-card-top">
+                  <span class="mode-icon-box mode-icon--${m.iconTone}" aria-hidden="true">${MODE_ICONS[m.id]}</span>
+                  <div class="mode-meta">
+                    <span class="tag ${m.tagClass}">${m.tag}</span>
+                    ${
+                      m.total !== null
+                        ? `<span class="tag tag-neutral mono">${m.done}/${m.total}</span>`
+                        : `<span class="tag tag-sage">${GESCHICHTE_DATA.writingGuides.length} Textsorten</span>`
+                    }
+                  </div>
                 </div>
-                <h3 style="margin-top: 12px;">${m.title}</h3>
+                <h3 style="margin-top: 14px;">${m.title}</h3>
                 <p>${m.desc}</p>
               </div>
               <div class="mode-footer">

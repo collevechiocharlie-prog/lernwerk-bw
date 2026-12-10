@@ -95,6 +95,14 @@ export function resetSessions() {
   guideCtrl.resetSession();
 }
 
+const SPORT_MODE_ICONS = {
+  quellen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><rect x="15" y="14" width="6" height="6" rx="1.5"/></svg>',
+  eroerterung: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 8h14M4 15l3-7 3 7H4Zm10 0 3-7 3 7h-6Z"/></svg>',
+  radar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg>',
+  sprint: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>',
+  tipps: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>'
+};
+
 /* ---------- 1. SPORT HOME HUB ---------- */
 export function renderSportHome(container, ctx) {
   const { state, t, navigate, toggleSimpleMode, startQuickMix } = ctx;
@@ -119,6 +127,7 @@ export function renderSportHome(container, ctx) {
   const modes = [
     {
       id: 'quellen',
+      iconTone: 'cyan',
       tag: `Zuordnen · ${SPORT_DATA.sortGames.length} Spiele`,
       tagClass: 'tag-prussian',
       title: 'Sortier-Labor',
@@ -132,6 +141,7 @@ export function renderSportHome(container, ctx) {
     },
     {
       id: 'eroerterung',
+      iconTone: 'emerald',
       tag: `Erörtern · ${SPORT_DATA.eroerterungen.length} Themen`,
       tagClass: 'tag-sage',
       title: 'Erörterungs-Arena',
@@ -145,6 +155,7 @@ export function renderSportHome(container, ctx) {
     },
     {
       id: 'radar',
+      iconTone: 'ochre',
       tag: `Klausur-Fallen · ${SPORT_DATA.mistakeRadar.length}`,
       tagClass: 'tag-ochre',
       title: 'Fehler-Radar (Sport)',
@@ -158,6 +169,7 @@ export function renderSportHome(container, ctx) {
     },
     {
       id: 'sprint',
+      iconTone: 'accent',
       tag: `${SPORT_DATA.sprintQuestions.length} Fragen · Rekord ${bestSprint}`,
       tagClass: 'tag-accent',
       title: 'Theorie-Sprint (Teil 1)',
@@ -171,6 +183,7 @@ export function renderSportHome(container, ctx) {
     },
     {
       id: 'tipps',
+      iconTone: 'slate',
       tag: 'Sport-Operatoren',
       tagClass: 'tag-neutral',
       title: 'Schreib-Tipps (Sport)',
@@ -188,7 +201,7 @@ export function renderSportHome(container, ctx) {
     <div class="view-enter">
       <section class="hero-banner">
         <div>
-          <div class="eyebrow">Sport Theorie · G9 J1 · Teil 1 (${SPORT_DATA.handouts.length} Handouts)</div>
+          <div class="eyebrow">Weiter lernen · Sport Theorie · Teil 1 (${SPORT_DATA.handouts.length} Handouts)</div>
           <h1>${t('Sport als Teil unseres Lebens.', 'Sport Theorie Teil 1 – kurz & klar.')}</h1>
           <p class="lead">
             ${t(
@@ -198,7 +211,7 @@ export function renderSportHome(container, ctx) {
           </p>
           <div class="hero-actions">
             <button type="button" id="btn-sport-quick" class="btn btn-primary">
-              Bus-Runde (8 Fragen) starten
+              Tages-Sprint · Bus-Runde (8)
             </button>
             <button type="button" id="btn-sport-simple" class="btn btn-secondary">
               ${state.simpleMode ? 'Einfache Sprache: Aktiv ✓' : 'Einfache Sprache einschalten'}
@@ -212,7 +225,7 @@ export function renderSportHome(container, ctx) {
             <span class="mono">${state.xp} XP</span>
           </div>
           <div class="progress-bar">
-            <div class="progress-fill" style="width: ${rank.pct}%"></div>
+            <div class="progress-fill" style="transform: scaleX(${rank.pct / 100});"></div>
           </div>
 
           <div class="progress-row">
@@ -220,7 +233,7 @@ export function renderSportHome(container, ctx) {
             <span class="mono">${doneCount}/${totalMissions} (${masteryPct}%)</span>
           </div>
           <div class="progress-bar">
-            <div class="progress-fill progress-fill--sage" style="width: ${masteryPct}%"></div>
+            <div class="progress-fill progress-fill--sage" style="transform: scaleX(${masteryPct / 100});"></div>
           </div>
 
           <div class="exam-list">
@@ -255,15 +268,18 @@ export function renderSportHome(container, ctx) {
             (m) => `
             <button type="button" id="sport-card-${m.id}" class="mode-card" data-nav="${m.id}">
               <div>
-                <div class="mode-meta">
-                  <span class="tag ${m.tagClass}">${m.tag}</span>
-                  ${
-                    m.total !== null
-                      ? `<span class="tag tag-neutral">${m.done}/${m.total}</span>`
-                      : `<span class="tag tag-sage">${SPORT_DATA.writingGuides.length} Operatoren</span>`
-                  }
+                <div class="mode-card-top">
+                  <span class="mode-icon-box mode-icon--${m.iconTone}" aria-hidden="true">${SPORT_MODE_ICONS[m.id]}</span>
+                  <div class="mode-meta">
+                    <span class="tag ${m.tagClass}">${m.tag}</span>
+                    ${
+                      m.total !== null
+                        ? `<span class="tag tag-neutral mono">${m.done}/${m.total}</span>`
+                        : `<span class="tag tag-sage">${SPORT_DATA.writingGuides.length} Operatoren</span>`
+                    }
+                  </div>
                 </div>
-                <h3 style="margin-top: 12px;">${m.title}</h3>
+                <h3 style="margin-top: 14px;">${m.title}</h3>
                 <p>${m.desc}</p>
               </div>
               <div class="mode-footer">

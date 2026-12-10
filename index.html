@@ -8,7 +8,7 @@
     name="description"
     content="Interaktive Lern-App für das G9 Gymnasium Baden-Württemberg: Geschichte J1 (Moderne, 1848, 1871, Weimar) &amp; Sport Theorie Teil 1 (Begriff, Struktur, Gesellschaft, Jugend)."
   />
-  <meta name="theme-color" content="#F5F1E8" />
+  <meta name="theme-color" content="#07090E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="LernWerk BW" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -16,12 +16,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
-<body>
+<body data-subject="geschichte">
+  <div class="ambient-glow" aria-hidden="true"></div>
+
   <header class="topbar">
     <div class="topbar-inner">
       <button type="button" id="brand-home-btn" class="brand" aria-label="Zur Startseite">
@@ -48,14 +50,21 @@
           <span class="simple-dot" aria-hidden="true"></span>
           <span id="simple-toggle-label">Einfach: Aus</span>
         </button>
-        <span class="stat-chip stat-chip--rank" id="header-rank">Einsteiger J1</span>
-        <span class="stat-chip stat-chip--xp">
-          <span class="mono" id="header-xp">0 XP</span>
-        </span>
-        <span class="stat-chip stat-chip--streak" title="Lern-Serie">
-          <span>Serie</span>
-          <span class="mono" id="header-streak">0d</span>
-        </span>
+
+        <div class="hud-status-strip" aria-label="Lernstatus">
+          <div class="hud-status-row">
+            <span class="hud-rank" id="header-rank">Einsteiger J1</span>
+            <span class="hud-sep hud-rank-sep" aria-hidden="true">·</span>
+            <span class="hud-xp mono" id="header-xp">0 XP</span>
+            <span class="hud-sep hud-streak-sep" aria-hidden="true">·</span>
+            <span class="hud-streak" title="Lern-Serie">
+              Serie <span class="mono" id="header-streak">0d</span>
+            </span>
+          </div>
+          <div class="hud-xp-track" aria-hidden="true">
+            <div class="hud-xp-fill" id="header-xp-fill" style="transform: scaleX(0);"></div>
+          </div>
+        </div>
       </div>
     </div>
 

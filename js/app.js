@@ -75,6 +75,7 @@ function applyNavConfig(navCfg) {
 
 function updateHeaderStats() {
   const xpEl = document.getElementById('header-xp');
+  const xpFillEl = document.getElementById('header-xp-fill');
   const streakEl = document.getElementById('header-streak');
   const rankEl = document.getElementById('header-rank');
   const simpleBtn = document.getElementById('btn-simple-toggle');
@@ -97,6 +98,10 @@ function updateHeaderStats() {
   }
 
   if (xpEl) xpEl.textContent = `${state.xp} XP`;
+  if (xpFillEl) {
+    const scale = Math.max(0, Math.min(1, (rank.pct || 0) / 100));
+    xpFillEl.style.transform = `scaleX(${scale})`;
+  }
   if (streakEl) streakEl.textContent = `${state.streak}d`;
   if (rankEl) rankEl.textContent = rank.title;
 
