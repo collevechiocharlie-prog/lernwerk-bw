@@ -328,17 +328,24 @@ export const SPORT_DATA = {
         simplePrompt: 'Welches Fazit holt volle Punkte?',
         options: [
           {
-            text: 'Digitale Angebote und Wearables sind eine sinnvolle, flexible Ergänzung (zeitunabhängig, sichtbare Fortschritte, Feedback in Livestreams). Da bei reinen Social-Media-Videos jedoch Korrekturen fehlen und Leistungs-/Aussehensdruck steigen können, ersetzen sie qualifizierte Trainer und soziale Gemeinschaft im Verein nicht, sondern sollten bewusst kombiniert werden.',
-            simpleText: 'Apps & Videos sind eine super flexible Ergänzung (jederzeit nutzbar, Fortschritte sichtbar). Aber weil bei Videos kein Trainer korrigiert und Druck steigen kann, ersetzen sie den Verein nicht – am besten sinnvoll kombinieren!',
+            text: 'Digitale Angebote und Wearables sind eine flexible Ergänzung, ersetzen aber wegen fehlender Trainer-Korrekturen in Videos und steigendem Leistungsdruck weder qualifizierte Trainer noch die Vereinsgemeinschaft.',
+            simpleText: 'Apps und Videos sind eine flexible Ergänzung, ersetzen aber wegen fehlender Korrekturen und möglichem Leistungsdruck weder echte Trainer noch den Verein.',
             correct: true,
             feedback: 'Top-Urteil! Du wägst sauber ab, trennst Livestreams von Videos und verknüpfst Motivation mit Vereinsstruktur.',
             simpleFeedback: 'Perfekt abgewogen! Vorteile + Nachteile + klares Urteil.'
           },
           {
-            text: 'Social Media im Sport ist komplett schlecht und sollte für Jugendliche verboten werden.',
-            simpleText: 'Social Media im Sport ist einfach nur schlecht.',
+            text: 'Da digitale Trainingsvideos auf Social Media heute fast immer direktes Live-Feedback durch Profis bieten und deutlich günstiger sind, haben sie traditionelle Sportvereine für Jugendliche inzwischen weitgehend überflüssig gemacht.',
+            simpleText: 'Weil Social-Media-Trainingsvideos heute immer direktes Profi-Feedback geben und günstiger sind, brauchen Jugendliche eigentlich keine Sportvereine mehr.',
             correct: false,
-            feedback: 'Viel zu einseitig – ignoriert Flexibilität, visuelle Demonstration und Livestreams.',
+            feedback: 'Zwei Fehler: Normale Social-Media-Videos bieten KEIN Trainer-Feedback (nur Livestreams!), und Vereine haben weiter große Bedeutung.',
+            simpleFeedback: 'Falsch! Normale Videos geben kein Trainer-Feedback, und Vereine bleiben wichtig.'
+          },
+          {
+            text: 'Social-Media-Workouts und Smartwatches erzeugen ausschließlich schädlichen Leistungsdruck und Verletzungen, weshalb Jugendliche digitale Angebote komplett meiden und nur noch starren Vereinssport betreiben sollten.',
+            simpleText: 'Apps, Smartwatches und Videos machen nur Stress und Verletzungen – deshalb sollten Jugendliche sie komplett meiden und nur noch im Verein trainieren.',
+            correct: false,
+            feedback: 'Viel zu einseitig – ignoriert Flexibilität, visuelle Demonstration, Livestreams und sichtbare Fortschritte.',
             simpleFeedback: 'Zu einseitig! Es gibt auch echte Vorteile (z. B. Flexibilität & Livestreams).'
           }
         ]
@@ -403,18 +410,25 @@ export const SPORT_DATA = {
         simplePrompt: 'Welches Fazit fasst „Sport als Spiegelbild“ am besten zusammen?',
         options: [
           {
-            text: 'Der Sport spiegelt sowohl Chancen (Gesundheitsbewusstsein, Flexibilität, Fair Play, Teamfähigkeit für den Beruf) als auch Probleme unserer Leistungsgesellschaft (Erfolgsdruck, Fixierung aufs Aussehen, Risiko von Energydrinks bis Doping). Entscheidend ist, Werte wie Fair Play und Freude an Bewegung bewusst zu schützen.',
-            simpleText: 'Sport zeigt beides: gute Trends (Gesundheit, Flexibilität, Teamfähigkeit, Fair Play) und Probleme (Leistungsdruck, Aussehensdruck, Doping-Risiko). Deshalb muss man Fair Play & Spaß aktiv schützen.',
+            text: 'Sport spiegelt Chancen (Gesundheit, Flexibilität, Fair Play, Teamfähigkeit für den Beruf) ebenso wie Risiken der Leistungsgesellschaft (Erfolgsdruck, Aussehensdruck, Doping) – Werte wie Fair Play müssen daher bewusst geschützt werden.',
+            simpleText: 'Sport zeigt gute Trends (Gesundheit, Flexibilität, Teamfähigkeit, Fair Play) und Risiken (Erfolgsdruck, Aussehensdruck, Doping). Deshalb muss man Fair Play und Spaß aktiv schützen.',
             correct: true,
-            feedback: 'Klasse! Du verbindest alle 4 Punkte des Handouts (Wechselwirkung, Leistungsstreben, Individualisierung, Digitalisierung).',
+            feedback: 'Klasse! Du verbindest alle Punkte des Handouts (Wechselwirkung, Leistungsstreben, Individualisierung, Digitalisierung).',
             simpleFeedback: 'Stark! Beide Seiten drin + klares Urteil.'
           },
           {
-            text: 'Im modernen Sport geht es nur noch um Doping und Geld.',
-            simpleText: 'Im Sport geht es heute nur noch um Geld und Doping.',
+            text: 'Da die Gesellschaft ausschließlich auf wirtschaftlichen Wettbewerb ausgerichtet ist, hat der moderne Sport seine ursprünglichen Werte wie Respekt, Gesundheit und Teamfähigkeit vollständig verloren und dreht sich nur noch um Doping und Sponsoren.',
+            simpleText: 'Weil es in unserer Gesellschaft nur noch um Wettbewerb geht, hat der Sport Werte wie Respekt, Gesundheit und Teamfähigkeit komplett verloren und dreht sich nur noch um Geld und Doping.',
             correct: false,
-            feedback: 'Zu einseitig – ignoriert Breitensport, Gesundheit, Fair Play und soziale Kompetenzen.',
+            feedback: 'Zu einseitig – ignoriert Breitensport, Gesundheit, Fair Play und die positive Rückwirkung auf Alltag & Beruf.',
             simpleFeedback: 'Zu einseitig! Gesundheit, Spaß und Fair Play spielen weiter eine große Rolle.'
+          },
+          {
+            text: 'Der Sport entwickelt sich weitgehend unabhängig von gesellschaftlichen Trends wie Individualisierung oder Digitalisierung, weil feste Sportregeln und Vereine ihn vollständig vor äußeren Einflüssen abschirmen.',
+            simpleText: 'Der Sport entwickelt sich fast unabhängig von Trends wie Individualisierung oder Digitalisierung, weil feste Regeln ihn komplett vor äußeren Einflüssen schützen.',
+            correct: false,
+            feedback: 'Falsch! Sport und Gesellschaft stehen in ständiger Wechselwirkung – Trends zeigen sich direkt im Sport.',
+            simpleFeedback: 'Falsch! Sport und Gesellschaft beeinflussen sich gegenseitig.'
           }
         ]
       }
@@ -434,9 +448,9 @@ export const SPORT_DATA = {
       question: 'Warum gibt es für diese Aussage Punktabzug?',
       simpleQuestion: 'Warum zählt harte Arbeit im Beruf NICHT als Sport?',
       options: [
-        { text: 'Sport grenzt sich ausdrücklich von zweckgebundenen Alltags- und Berufsbewegungen (z. B. Handwerk, Körperpflege) ab!', correct: true },
-        { text: 'Weil Handwerker nicht schwitzen.', correct: false },
-        { text: 'Weil Sport nur in Sporthallen stattfinden darf.', correct: false }
+        { text: 'Sport grenzt sich von zweckgebundenen Alltags- und Berufsbewegungen ab.', correct: true },
+        { text: 'Sport setzt zwingend eine Mitgliedschaft in einem gemeinnützigen Verein sowie ein offizielles Regelwerk voraus.', correct: false },
+        { text: 'Körperliche Belastungen gelten erst ab einer messbaren Herzfrequenzsteigerung in einer Sporthalle als Sport.', correct: false }
       ],
       takeaway: 'Merksatz: Körperliche Anstrengung allein ≠ Sport! Sport ist freiwillig/eigenzwecklich und grenzt sich von Alltags- & Berufsarbeit ab.',
       simpleTakeaway: 'Anstrengung allein ist kein Sport – Arbeit (Handwerk) und Alltag (Zähneputzen) zählen nicht dazu!'
@@ -450,9 +464,9 @@ export const SPORT_DATA = {
       question: 'Was stimmt an dieser Zuordnung nicht?',
       simpleQuestion: 'Warum gehören Parkour & Streetball NICHT zum engen Sportverständnis?',
       options: [
-        { text: 'Genau umgekehrt! Enges Sportverständnis = olympische, international regelorientierte Wettkampfsportarten (z. B. Leichtathletik, Ringen, Badminton). Parkour & Streetball gehören zum WEITEN Sportverständnis!', correct: true },
-        { text: 'Parkour ist überhaupt keine Bewegung.', correct: false },
-        { text: 'Das weite Sportverständnis schließt olympische Sportarten aus.', correct: false }
+        { text: 'Eng meint olympische Wettkampfsportarten mit festen Regeln; Parkour & Streetball zählen zum weiten Verständnis.', correct: true },
+        { text: 'Parkour und Streetball zählen ausschließlich zur unstrukturierten Bewegung und werden selbst vom weiten Sportverständnis ausgeschlossen.', correct: false },
+        { text: 'Das enge Sportverständnis umfasst alle modernen Trendsportarten, während das weite nur historische Sportarten aus der Antike meint.', correct: false }
       ],
       takeaway: 'Weites Sportverständnis = Enges Sportverständnis (Olympia/Wettkampf) + weitere Bewegungs- und Spielformen (Parkour, Frisbee, Streetball).',
       simpleTakeaway: 'Eng = Olympia & feste Wettkampfregeln. Weit = alles zusammen (inkl. Parkour, Streetball, Spiel & Bewegung)!'
@@ -466,9 +480,9 @@ export const SPORT_DATA = {
       question: 'Welcher entscheidende Unterschied aus dem Handout „Struktur des Sports“ wurde übersehen?',
       simpleQuestion: 'Warum ist ein Sportverein trotz Beitrag NICHT kommerziell?',
       options: [
-        { text: 'Vereine sind GEMEINNÜTZIG: Sie haben KEINE Gewinnorientierung, arbeiten überwiegend ehrenamtlich und dienen den Mitgliederinteressen!', correct: true },
-        { text: 'In Sportvereinen zahlt man niemals Geld.', correct: false },
-        { text: 'Sportvereine gehören zum staatlichen Schulsport.', correct: false }
+        { text: 'Vereine sind gemeinnützig: ohne Gewinnorientierung und überwiegend ehrenamtlich geleitet.', correct: true },
+        { text: 'Sportvereine werden vollständig vom Staat finanziert und gehören deshalb zusammen mit dem Schulsport zum staatlichen Bereich.', correct: false },
+        { text: 'Kommerzielle Anbieter verlangen grundsätzlich keine Mitgliedsbeiträge, sondern finanzieren sich ausschließlich über Spenden und Ehrenamt.', correct: false }
       ],
       takeaway: 'Kriterium für kommerziell = Gewinnorientierung + bezahltes Personal (Fitnessstudio, Skischule). Verein = gemeinnützig + Ehrenamt!',
       simpleTakeaway: 'Verein = gemeinnützig (kein Gewinn, Ehrenamt). Fitnessstudio = kommerziell (will Gewinn machen)!'
@@ -482,9 +496,9 @@ export const SPORT_DATA = {
       question: 'Wo liegt der Fehler im Vergleich zwischen Sport und Spiel?',
       simpleQuestion: 'Was ist bei Regeln im Spiel anders als im Sport?',
       options: [
-        { text: 'Im SPIEL sind Regeln gerade VERÄNDERBAR (z. B. bei Zombieball, um Chancengleichheit herzustellen). Feste, verbindliche Regelwerke kennzeichnen den Sport!', correct: true },
-        { text: 'Spiele haben überhaupt nie Regeln.', correct: false },
-        { text: 'Im Sport darf jeder seine eigenen Regeln erfinden.', correct: false }
+        { text: 'Im Spiel sind Regeln veränderbar (z. B. für Chancengleichheit), im Sport sind sie fest vorgegeben.', correct: true },
+        { text: 'Spiele besitzen grundsätzlich keinerlei Spielidee oder Regeln, während Bewegung durch sehr strenge Wettkampfregeln strukturiert ist.', correct: false },
+        { text: 'Im Sport dürfen Spieler die Regeln während des Wettkampfs beliebig ändern, im Spiel sind sie durch das IOC streng festgelegt.', correct: false }
       ],
       takeaway: 'Struktur-Skala merken: Sport (am stärksten strukturiert, feste Regeln) → Spiel (veränderbare Regeln) → Bewegung (am wenigsten strukturiert, größter Freiraum).',
       simpleTakeaway: 'Sport = feste Regeln. Spiel = man darf Regeln ändern (für Fairness/Spaß). Bewegung = fast keine Regeln!'
@@ -498,9 +512,9 @@ export const SPORT_DATA = {
       question: 'Was verwechselt diese Aussage aus dem Handout „Jugend und Sport“?',
       simpleQuestion: 'Wo gibt es direktes Trainer-Feedback – und wo NICHT?',
       options: [
-        { text: 'Direktes Feedback gibt es in LIVESTREAMS – bei normalen Social-Media-Trainingsvideos ist genau das FEHLENDE Trainer-Feedback der Hauptnachteil!', correct: true },
-        { text: 'Trainingsvideos können nicht auf dem Handy angesehen werden.', correct: false },
-        { text: 'Corona hatte keinen Einfluss auf digitale Sportangebote.', correct: false }
+        { text: 'Direktes Feedback bieten Livestreams; bei Social-Media-Videos fehlt genau dieses Trainer-Feedback.', correct: true },
+        { text: 'Social-Media-Videos können nur zu festen Trainingszeiten im Verein genutzt werden und bieten keine visuelle Demonstration von Übungen.', correct: false },
+        { text: 'Livestreams ermöglichen keinerlei Kommunikation mit anderen Teilnehmern, sondern dienen ausschließlich dem späteren Nachschauen.', correct: false }
       ],
       takeaway: 'Sauber trennen: Livestreams = direktes Feedback & Austausch · Social-Media-Videos = überall abrufbar & gute Demo, ABER kein Trainer-Feedback!',
       simpleTakeaway: 'Livestream = Trainer-Feedback möglich. Normales Video = KEIN Trainer-Feedback!'
@@ -514,9 +528,9 @@ export const SPORT_DATA = {
       question: 'Warum ist das falsch?',
       simpleQuestion: 'Ist „eigene Fortschritte spüren“ intrinsisch oder extrinsisch?',
       options: [
-        { text: 'Das Erleben merkbarer eigener Fortschritte zählt zur INTRINSISCHEN Motivation (Antrieb von innen)! Extrinsisch sind äußere Faktoren wie Belohnung, Anerkennung, Status.', correct: true },
-        { text: 'Fortschritte motivieren Jugendliche nie.', correct: false },
-        { text: 'Intrinsische Motivation bedeutet immer Geldpreise.', correct: false }
+        { text: 'Merkbare eigene Fortschritte sind intrinsisch (Antrieb von innen); extrinsisch sind Belohnung & Status.', correct: true },
+        { text: 'Das Erleben eigener Fortschritte zählt weder zur intrinsischen noch zur extrinsischen Motivation, sondern nur zum Schulsport.', correct: false },
+        { text: 'Intrinsische Motivation entsteht ausschließlich durch soziale Zugehörigkeit, Pokale und öffentliche Anerkennung von Trainern.', correct: false }
       ],
       takeaway: 'Intrinsisch (innen) = Spaß/Freude + merkbare Fortschritte. Extrinsisch (außen) = Belohnung, Anerkennung, sozialer Status.',
       simpleTakeaway: 'Spaß & eigener Fortschritt = INTRINSISCH (von innen). Lob, Pokale & Status = EXTRINSISCH (von außen)!'
@@ -530,9 +544,9 @@ export const SPORT_DATA = {
       question: 'Welcher wichtige Hinweis steht direkt unter der Grafik im Handout „Jugend und Sport“?',
       simpleQuestion: 'Was darf man bei der SINUS-Jugendstudie 2020 NICHT vergessen?',
       options: [
-        { text: '„Angaben sind statistische Durchschnittswerte“ – sie zeigen Tendenzen, keine Gesetze für Einzelne! Außerdem liegen „Draußen sein / Sport“, „Sporthalle“ & „Fitnessstudio“ bei BEIDEN Geschlechtern ganz oben.', correct: true },
-        { text: 'Die Studie hat nur Erwachsene über 60 befragt.', correct: false },
-        { text: 'Die Schriftgröße in der Grafik hat keine Bedeutung.', correct: false }
+        { text: 'Es sind statistische Durchschnittswerte – außerdem teilen sich beide Geschlechter wichtige Sport-Orte.', correct: true },
+        { text: 'Die Schriftgröße der Begriffe hat keinerlei Bedeutung für die Wichtigkeit, weshalb man keine Tendenzen ablesen kann.', correct: false },
+        { text: 'Die Studie hat ausschließlich jugendliche Leistungssportler in olympischen Vereinen befragt und keinen Freizeitsport erfasst.', correct: false }
       ],
       takeaway: 'Bei Studien-Auswertungen immer schreiben: „Im statistischen Durchschnitt zeigt sich die Tendenz …“ – und die großen Gemeinsamkeiten beider Geschlechter zuerst nennen!',
       simpleTakeaway: 'Immer sagen „im Durchschnitt“ – niemals „alle Jungs / alle Mädchen“! Und viele Top-Orte teilen sich beide.'
@@ -546,9 +560,9 @@ export const SPORT_DATA = {
       question: 'Wie lautet die korrekte Zuordnung aus dem Handout „Struktur des Sports“?',
       simpleQuestion: 'Wohin gehören Hochschulsport und IOC richtig?',
       options: [
-        { text: 'Hochschulsport zählt zum STAATLICH organisierten Sport; das IOC (Internationales Olympisches Komitee) ist die höchste internationale Institution des Wettkampfsports!', correct: true },
-        { text: 'Das IOC organisiert nur den deutschen Schulsport.', correct: false },
-        { text: 'Hochschulsport ist nicht organisierter Sport.', correct: false }
+        { text: 'Hochschulsport ist staatlich organisiert; das IOC ist die höchste internationale Institution (Olympia).', correct: true },
+        { text: 'Hochschulsport zählt zum nicht organisierten Freizeitsport, und das IOC ist der nationale Dachverband für deutsche Fitnessstudios.', correct: false },
+        { text: 'Hochschulsport gehört zu den gemeinnützigen Vereinen, während das IOC ausschließlich den verbindlichen Schulsport in Deutschland regelt.', correct: false }
       ],
       takeaway: 'Staatlich = Schulsport + Hochschulsport. Wettkampfsport-Pyramide: Verein → regionale/nationale Verbände → IOC (Olympische Spiele).',
       simpleTakeaway: 'Uni-Sport = staatlich! IOC = höchste internationale Organisation (Olympia).'
@@ -556,7 +570,7 @@ export const SPORT_DATA = {
   ],
 
   /* ============================================================
-     4. THEORIE-SPRINT (22 mögliche Klausurfragen aus allen 5 Handouts)
+     4. THEORIE-SPRINT (22 mögliche Klausurfragen – ausgewogene Länge!)
      ============================================================ */
   sprintQuestions: [
     {
@@ -566,10 +580,10 @@ export const SPORT_DATA = {
       question: 'Auf welches lateinische Wort geht „Sport“ (über das Englische) zurück – und was bedeutet es?',
       simpleQuestion: 'Woher kommt das Wort „Sport“ und was bedeutet es?',
       options: [
-        '„disportare“ = sich zerstreuen bzw. sich vergnügen',
-        '„sportare“ = schwere Lasten tragen',
-        '„competere“ = immer gewinnen müssen',
-        '„movere“ = nur schnell laufen'
+        '„disportare“ – sich zerstreuen / vergnügen',
+        '„sportare“ – körperliche Lasten tragen',
+        '„competere“ – im Wettkampf siegen wollen',
+        '„exertare“ – den Körper gezielt abhärten'
       ],
       answer: 0,
       explanation: '„Sport“ stammt aus dem Englischen ← lat. „disportare“ (sich zerstreuen/vergnügen) und verbreitete sich im 19. Jh. im Deutschen.',
@@ -581,7 +595,12 @@ export const SPORT_DATA = {
       category: 'Herkunft',
       question: 'Wo und wann entstand der moderne, leistungsorientierte Sport („höher, schneller, weiter“)?',
       simpleQuestion: 'Wo und wann entstand der moderne Leistungssport?',
-      options: ['Im 19. Jahrhundert in England', 'Im 16. Jahrhundert in Frankreich', 'Erst nach 1950 in den USA', 'Im Mittelalter in Deutschland'],
+      options: [
+        'Im 19. Jahrhundert in England',
+        'Im 18. Jahrhundert in Frankreich',
+        'Im 17. Jahrhundert in Deutschland',
+        'Im 20. Jahrhundert in den USA'
+      ],
       answer: 0,
       explanation: 'Im 19. Jh. in England (z. B. Fußball, Boxen, Olympische Spiele) mit international gültigem Regelwerk.',
       simpleExplanation: '19. Jahrhundert in England (Fußball, Boxen, feste Regeln)!'
@@ -593,10 +612,10 @@ export const SPORT_DATA = {
       question: 'Was kennzeichnet den Sport als Abiturfach ab der Einführungsphase?',
       simpleQuestion: 'Was ist typisch für Sport als Abiturfach?',
       options: [
-        'Praxis-Theorie-Verbund: Verbindung von praktischen Fertigkeiten und sportwissenschaftlichen Erkenntnissen',
-        'Es gibt nur praktische Prüfungen ohne Theorie',
-        'Es werden nur Spiele ohne Regeln gemacht',
-        'Man darf keine Vereinserfahrung haben'
+        'Praxis-Theorie-Verbund aus praktischen Fertigkeiten und Sportwissenschaft',
+        'Reine Praxisprüfung in zwei Mannschafts- und einer Individualsportart',
+        'Ausschließlich theoretische Klausuren zu Trainings- und Bewegungslehre',
+        'Verbindliche Mitgliedschaft in einem olympischen Landesleistungszentrum'
       ],
       answer: 0,
       explanation: 'Handout „Was ist Sport?“: Praktische UND theoretische Prüfung im Praxis-Theorie-Verbund.',
@@ -609,10 +628,10 @@ export const SPORT_DATA = {
       question: 'Was gehört laut Handout zentral zu „Wettkampf und Fair Play“?',
       simpleQuestion: 'Was bedeutet „Fair Play“ im Sport?',
       options: [
-        'Regelbefolgung, Anerkennung und Respekt gegenüber anderen Sportlern',
-        'Gewinnen um jeden Preis mit jedem Mittel',
-        'Verzicht auf jegliche Regeln im Wettkampf',
-        'Nur gegen schwächere Gegner antreten'
+        'Regelbefolgung, Anerkennung und Respekt gegenüber anderen',
+        'Verzicht auf jede Art von Leistungsvergleich und Wertung',
+        'Flexibles Anpassen aller Wettkampfregeln während des Spiels',
+        'Konsequente Leistungssteigerung mit erlaubten Alltagsmitteln'
       ],
       answer: 0,
       explanation: 'Einzel- oder Mannschaftswettkämpfe nach festgelegten Regeln + Regelbefolgung, Anerkennung und Respekt.',
@@ -625,10 +644,10 @@ export const SPORT_DATA = {
       question: 'Welche Aussage zum engen und weiten Sportverständnis ist richtig?',
       simpleQuestion: 'Wie hängen enges und weites Sportverständnis zusammen?',
       options: [
-        'Das weite Sportverständnis schließt das enge ein und umfasst zusätzlich Bewegung, Spiel und Trendsport (z. B. Parkour, Streetball).',
-        'Das enge Sportverständnis ist größer als das weite.',
-        'Olympische Sportarten gehören nicht zum weiten Sportverständnis.',
-        'Es gibt eine einzige, weltweit einheitliche Definition von Sport.'
+        'Das weite Verständnis schließt das enge ein und umfasst zudem Spiel, Bewegung und Trendsport.',
+        'Das enge Verständnis schließt das weite ein und ergänzt es um olympische Regelwerke und Verbände.',
+        'Das weite Verständnis gilt nur für unorganisierten Freizeitsport und schließt Olympia-Sportarten aus.',
+        'Beide Begriffe beschreiben eine weltweit einheitliche, verbindliche Definition des Sports.'
       ],
       answer: 0,
       explanation: 'Merksatz: Es gibt KEINE einheitliche Definition. Weit = Eng (Olympia/Wettkampf) + Spiel, Bewegung & Trendsport!',
@@ -640,7 +659,12 @@ export const SPORT_DATA = {
       category: 'Bewegung, Spiel, Sport',
       question: 'Welche Form körperlicher Betätigung ist am WENIGSTEN strukturiert und bietet den größten Freiraum?',
       simpleQuestion: 'Was hat die wenigsten Regeln und den größten Freiraum?',
-      options: ['Bewegung', 'Sport (im engen Sinn)', 'Olympischer Wettkampf', 'Ligabetrieb im Verband'],
+      options: [
+        'Bewegung',
+        'Spiel',
+        'Breitensport',
+        'Sport (eng)'
+      ],
       answer: 0,
       explanation: 'Bewegung ist am wenigsten strukturiert (z. B. Waldlauf als Sinneserfahrung); Sport ist am stärksten strukturiert.',
       simpleExplanation: 'Bewegung = am wenigsten Regeln, größter Freiraum!'
@@ -652,10 +676,10 @@ export const SPORT_DATA = {
       question: 'Wozu dienten körperliche Übungen bereits in der Antike?',
       simpleQuestion: 'Warum machten Menschen schon in der Antike körperliche Übungen?',
       options: [
-        'Für Gesundheit, Kriegshandwerk, Selbstverteidigung und als Wettkampf',
-        'Ausschließlich für Social-Media-Videos',
-        'Nur für den Schulsport in Gymnasien',
-        'Nur für kommerzielle Fitnessstudios'
+        'Gesundheit, Kriegshandwerk, Selbstverteidigung und Wettkampf',
+        'Individualisierung, Stressabbau, Fitnessstudios und Vereinsleben',
+        'Verbindlicher Schulsport, Hochschulsport und Breitensport',
+        'Vermarktung von Großveranstaltungen und Sponsorenwerbung'
       ],
       answer: 0,
       explanation: 'Handout „Bewegung, Spiel und Sport“: Gesundheit, Kriegshandwerk, Selbstverteidigung und Wettkampf.',
@@ -667,7 +691,12 @@ export const SPORT_DATA = {
       category: 'Sportwissenschaft',
       question: 'Welches Themenfeld der Sportwissenschaft untersucht Ausdauer, Kraft, Schnelligkeit, Koordination & Belastungsmerkmale?',
       simpleQuestion: 'Welches Themenfeld behandelt Ausdauer, Kraft, Schnelligkeit & Trainingsplanung?',
-      options: ['Trainingswissenschaft', 'Sportbiologie', 'Bewegungswissenschaft', 'Sport als Teil unseres Lebens'],
+      options: [
+        'Trainingswissenschaft',
+        'Sportbiologie',
+        'Bewegungswissenschaft',
+        'Sport als Teil unseres Lebens'
+      ],
       answer: 0,
       explanation: 'Trainingswissenschaft = Trainingswirkungen, Planung, Belastungsmerkmale, konditionelle & koordinative Fähigkeiten.',
       simpleExplanation: 'Trainingswissenschaft!'
@@ -679,10 +708,10 @@ export const SPORT_DATA = {
       question: 'Aus welchen 4 Bereichen besteht die Struktur des Sports in Deutschland?',
       simpleQuestion: 'Welche 4 Bereiche hat der Sport in Deutschland?',
       options: [
-        'Staatlich, gemeinnützig, kommerziell (alle organisiert) + nicht organisierter Freizeitsport',
-        'Schule, Olympia, Social Media und Doping',
-        'Nur Sportvereine und Fitnessstudios',
-        'Leistungssport, Profifußball, Skischule und Parkour'
+        'Staatlich, gemeinnützig, kommerziell + nicht organisierter Sport',
+        'Schulsport, Leistungssport, Breitensport + Spitzensport',
+        'Vereine, Verbände, das IOC + olympische Wettkämpfe',
+        'Bewegung, Spiel, Trendsport + professioneller Vereinssport'
       ],
       answer: 0,
       explanation: '3× Organisiert (Staat, Gemeinnützig, Kommerziell) + 1× Nicht organisiert (Freizeitsport).',
@@ -695,10 +724,10 @@ export const SPORT_DATA = {
       question: 'Welche Aufgaben übernehmen regionale und nationale Sportverbände?',
       simpleQuestion: 'Was sind die Aufgaben von Sportverbänden?',
       options: [
-        'Organisation des Ligabetriebs/von Wettkämpfen sowie Ausbildung von Trainern und Schiedsrichtern',
-        'Verkauf von Fitnessstudio-Abos mit Gewinnabsicht',
-        'Verbindlichen Sportunterricht an Schulen erteilen',
-        'Verbot von nicht organisiertem Freizeitsport'
+        'Ligabetrieb/Wettkämpfe sowie Trainer- und Schiedsrichterausbildung',
+        'Verbindlicher Sportunterricht an Schulen sowie Hochschulsportkurse',
+        'Betrieb gewinnorientierter Fitnessstudios und professioneller Skischulen',
+        'Entwicklung von Wearables, Smartwatches und digitalen Fitness-Apps'
       ],
       answer: 0,
       explanation: 'Verbände organisieren Wettkämpfe nach Interesse/Leistungsvermögen, den Ligabetrieb sowie Trainer- & Schiri-Ausbildung.',
@@ -711,10 +740,10 @@ export const SPORT_DATA = {
       question: 'Was unterscheidet kommerzielle Anbieter (z. B. Fitnessstudio) am klarsten von Sportvereinen?',
       simpleQuestion: 'Hauptunterschied zwischen Fitnessstudio und Sportverein?',
       options: [
-        'Gewinnorientierung & bezahltes Fachpersonal statt Gemeinnützigkeit & überwiegend ehrenamtlicher Leitung',
-        'Im Fitnessstudio bewegt man sich nicht',
-        'Vereine bieten niemals Gesundheitskurse an',
-        'Kommerzielle Anbieter gehören dem Staat'
+        'Gewinnorientierung und bezahltes Personal statt Gemeinnützigkeit & Ehrenamt',
+        'Verbindliche Teilnahme für alle Jugendlichen statt freiwilliger Mitgliedschaft',
+        'Organisation nationaler Ligen und Schiedsrichter statt individueller Kurse',
+        'Verzicht auf qualifiziertes Personal zugunsten rein ehrenamtlicher Leitung'
       ],
       answer: 0,
       explanation: 'Vereine = gemeinnützig, ehrenamtlich, keine Gewinnorientierung. Kommerzielle Anbieter = Gewinnerzielung + ausgebildetes Personal.',
@@ -727,10 +756,10 @@ export const SPORT_DATA = {
       question: 'Was bedeutet die „Wechselwirkung zwischen Sport und Gesellschaft“?',
       simpleQuestion: 'Was heißt „Wechselwirkung“ zwischen Sport und Gesellschaft?',
       options: [
-        'Gesellschaftliche Trends spiegeln sich im Sport – und im Sport gelernte Kompetenzen/Werte (Teamfähigkeit, Fairplay) wirken zurück in Alltag & Beruf.',
-        'Nur der Sport verändert die Gesellschaft, umgekehrt nicht.',
-        'Gesellschaft und Sport haben nichts miteinander zu tun.',
-        'Sport findet nur in der Schule statt.'
+        'Gesellschaftliche Trends zeigen sich im Sport, und Werte aus dem Sport wirken in Alltag & Beruf zurück.',
+        'Ausschließlich gesellschaftliche Trends verändern den Sport, während der Sport den Alltag kaum beeinflusst.',
+        'Im Sport erworbene Kompetenzen bleiben streng auf Wettkämpfe begrenzt und lassen sich nicht übertragen.',
+        'Gesellschaft und Sport entwickeln sich getrennt, solange staatliche Verbände die Regeln vorgeben.'
       ],
       answer: 0,
       explanation: 'Es wirkt in BEIDE Richtungen! Trends → Sport UND Kompetenzen/Werte aus dem Sport → Alltag & Beruf.',
@@ -743,10 +772,10 @@ export const SPORT_DATA = {
       question: 'Welche Gefahr entsteht durch permanenten Leistungs- und Erfolgsdruck (Trainer, Medien, Sponsoren, Zuschauer)?',
       simpleQuestion: 'Wozu kann zu hoher Leistungsdruck im Sport führen?',
       options: [
-        'Wachsendes Risiko, zu leistungssteigernden Mitteln zu greifen – von Kaffee & Energydrinks bis hin zu Doping',
-        'Alle Sportler hören sofort mit jeder Bewegung auf',
-        'Es werden keine Smartwatches mehr benutzt',
-        'Wettkämpfe werden komplett abgeschafft'
+        'Steigendes Risiko für leistungssteigernde Mittel (von Kaffee/Energydrinks bis Doping)',
+        'Vollständige Rückkehr aller Jugendlichen zu unverbindlichen Straßenspielen',
+        'Abschaffung von Herzfrequenzmessung und digitaler Leistungserfassung im Training',
+        'Sinkende Bedeutung von Medien, Sponsoren und Zuschauern bei Großveranstaltungen'
       ],
       answer: 0,
       explanation: 'Handout „Spiegelbild“: Erfolgsdruck erzeugt ein Kontinuum riskanten Verhaltens von Alltagsmitteln (Kaffee, Energydrinks) bis Doping.',
@@ -759,10 +788,10 @@ export const SPORT_DATA = {
       question: 'Welche neuen Ziele rücken durch den Trend zur „Individualisierung“ im Sport in den Vordergrund?',
       simpleQuestion: 'Was ist bei „Individualisierung“ im Sport wichtiger als reiner Wettkampf?',
       options: [
-        'Gesundheit, Stressabbau und äußeres Erscheinungsbild (bei flexiblen, selbstbestimmten Aktivitäten)',
-        'Ausschließlich olympische Goldmedaillen',
-        'Strenge Vereins- und Pflichtzeiten',
-        'Kriegshandwerk und Selbstverteidigung'
+        'Gesundheit, Stressabbau und äußeres Erscheinungsbild',
+        'Feste Vereinszeiten, Ligabetrieb und Meisterschaftstitel',
+        'Ehrenamtliche Vereinsleitung und Schiedsrichterausbildung',
+        'Internationale olympische Normen und Rekordjagd'
       ],
       answer: 0,
       explanation: 'Statt starrem Verein/Wettkampf gewinnen flexible Aktivitäten (Joggen, Radfahren, Fitnessstudio) für Gesundheit, Stressabbau & Aussehen an Bedeutung.',
@@ -775,10 +804,10 @@ export const SPORT_DATA = {
       question: 'Wie zeigt sich „Digitalisierung“ konkret im heutigen Training?',
       simpleQuestion: 'Woran erkennt man Digitalisierung im Sport?',
       options: [
-        'Wearables (z. B. Smartwatches für Herzfrequenz & Schrittzahl) und Fitness-Apps zur Leistungserfassung',
-        'Verzicht auf jegliche Technik im Sport',
-        'Nur durch gedruckte Zeitungen',
-        'Abschaffung von Herzfrequenzmessungen'
+        'Wearables (Smartwatches für Puls/Schritte) und Fitness-Apps',
+        'Ehrenamtliche Vereinsvorstände und feste Hallenzeiten',
+        'Ausbau von Bolzplätzen und öffentlichen Skateparks',
+        'Verzicht auf Trainingsplanung zugunsten reiner Sinneserfahrung'
       ],
       answer: 0,
       explanation: 'Technologisierung des Trainings durch Wearables, Smartwatches und spezialisierte Fitness-Apps.',
@@ -791,10 +820,10 @@ export const SPORT_DATA = {
       question: 'Wodurch unterscheidet sich Breitensport vom Leistungssport?',
       simpleQuestion: 'Breitensport vs. Leistungssport – was ist der Unterschied?',
       options: [
-        'Breitensport: Fokus auf Gesundheit, Fitness, Spaß & Gemeinschaft (mit oder ohne Wettkampf); Leistungssport: intensiv, maximale Leistung, professionelle Förderung',
-        'Breitensport ist immer verboten für Jugendliche',
-        'Im Breitensport gibt es niemals Wettkämpfe',
-        'Leistungssport ist nicht organisiert'
+        'Breitensport: Gesundheit, Spaß & Gemeinschaft (mit/ohne Wettkampf); Leistungssport: maximale Leistung & Profi-Förderung',
+        'Breitensport: ausschließlich nicht organisiert ohne Vereine; Leistungssport: ausschließlich im Schulsport angesiedelt',
+        'Breitensport: streng wettkampfungebunden ohne jede Regel; Leistungssport: immer gewinnorientiert in Fitnessstudios',
+        'Breitensport: nur für Kinder bis zur 10. Klasse gedacht; Leistungssport: nur für Erwachsene ab 18 Jahren erlaubt'
       ],
       answer: 0,
       explanation: 'Handout „Jugend und Sport“: Breitensport hat 2 Varianten (wettkampfgebunden und -ungebunden); Leistungssport zielt auf maximale Leistung (Landes-/Bundes-/Olympiaebene).',
@@ -807,10 +836,10 @@ export const SPORT_DATA = {
       question: 'Welche Ziele verfolgt der verbindliche Schulsport (mind. 1.–10. Klasse)?',
       simpleQuestion: 'Warum gibt es verbindlichen Schulsport?',
       options: [
-        'Motorische, gesundheitliche und soziale Entwicklung fördern sowie Motivation für Bewegung im Alltag wecken',
-        'Nur Olympia-Sieger ausbilden',
-        'Gewinn für die Schule erwirtschaften',
-        'Freizeitsport ersetzen'
+        'Motorische, gesundheitliche & soziale Entwicklung sowie Alltagsmotivation',
+        'Gezielte Selektion einzelner Talente für internationale Olympia-Kader',
+        'Wirtschaftliche Einnahmen durch kommerzielle Sportkurse am Nachmittag',
+        'Vollständiger Ersatz für Vereine und nicht organisierten Freizeitsport'
       ],
       answer: 0,
       explanation: 'Schulsport fördert Persönlichkeit, Sportkultur, motorische/gesundheitliche/soziale Entwicklung und Alltagsmotivation.',
@@ -822,7 +851,12 @@ export const SPORT_DATA = {
       category: 'Jugend & Sport',
       question: 'Wodurch erhielten digitale Sportangebote bei Jugendlichen einen besonders starken Schub?',
       simpleQuestion: 'Was hat digitale Sportangebote in den letzten Jahren stark gepusht?',
-      options: ['Speziell durch die Corona-Pandemie', 'Durch das Verbot von Joggen im Park', 'Durch die Abschaffung des Schulsports', 'Durch den Wiener Kongress'],
+      options: [
+        'Speziell durch die Corona-Pandemie',
+        'Durch die Abschaffung des Schulsports',
+        'Durch ein gesetzliches Vereinsverbot',
+        'Durch die Gründung des IOC im 19. Jh.'
+      ],
       answer: 0,
       explanation: 'Handout „Jugend und Sport“: Starke Zunahme digitaler Sportangebote (Livestreams, Trainingsvideos), speziell durch Corona.',
       simpleExplanation: 'Besonders durch die Corona-Zeit!'
@@ -834,10 +868,10 @@ export const SPORT_DATA = {
       question: 'Was ist der zentrale Vorteil und Nachteil von Social-Media-Trainingsvideos (z. B. YouTube/TikTok)?',
       simpleQuestion: 'Vorteil & Nachteil von Social-Media-Trainingsvideos?',
       options: [
-        'Vorteil: visuelle Demonstration & überall ansehbar · Nachteil: kein Feedback eines Trainers möglich',
-        'Vorteil: direktes Trainer-Feedback · Nachteil: nur im Verein nutzbar',
-        'Sie haben nur Nachteile und keine Vorteile',
-        'Man braucht dafür immer eine Vereinsmitgliedschaft'
+        'Vorteil: visuelle Demo & überall nutzbar · Nachteil: kein Trainer-Feedback',
+        'Vorteil: direktes Trainer-Feedback · Nachteil: nur zu festen Zeiten nutzbar',
+        'Vorteil: persönliche Korrektur live · Nachteil: keine visuelle Demonstration',
+        'Vorteil: feste Vereinsstruktur · Nachteil: nur in Sporthallen abrufbar'
       ],
       answer: 0,
       explanation: 'Im Gegensatz zu Livestreams fehlt bei aufgezeichneten Videos die direkte Korrektur durch einen Trainer.',
@@ -850,10 +884,10 @@ export const SPORT_DATA = {
       question: 'Welche zwei Beispiele gehören zur INTRINSISCHEN Motivation von Jugendlichen?',
       simpleQuestion: 'Was sind die 2 Beispiele für intrinsische Motivation (von innen)?',
       options: [
-        'Freude & Spaß an Bewegung + Erleben von merkbaren Fortschritten',
-        'Belohnung & Anerkennung + sozialer Status',
-        'Geldpreise + Sponsorenverträge',
-        'Zwang durch Noten + Angst vor Strafe'
+        'Freude & Spaß an Bewegung + Erleben merkbarer Fortschritte',
+        'Belohnung & Anerkennung + soziale Zugehörigkeit & Status',
+        'Pokale & Medaillen + öffentliches Lob durch Trainer & Eltern',
+        'Gute Sportnoten + Druck durch Sponsoren und soziale Medien'
       ],
       answer: 0,
       explanation: 'Intrinsisch = Antrieb von innen (Spaß/Freude + merkbare Fortschritte).',
@@ -866,10 +900,10 @@ export const SPORT_DATA = {
       question: 'Welche Bewegungsorte sind laut SINUS-Jugendstudie 2020 für Jungen UND Mädchen gleichermaßen am wichtigsten?',
       simpleQuestion: 'Wo bewegen sich laut SINUS-Studie 2020 Jungen UND Mädchen am häufigsten?',
       options: [
-        'Sporthalle / Sportplatz, Natur, Schwimmbad, Fitnessstudio sowie Straße & Nachbarschaft',
-        'Ausschließlich der Skatepark',
-        'Ausschließlich der Reitplatz',
-        'Nur professionelle Skischulen'
+        'Sporthalle/Sportplatz, Natur, Schwimmbad, Fitnessstudio & Nachbarschaft',
+        'Skatepark, Skipiste, Kampfsportstudio sowie professionelle Soccerhallen',
+        'Reitplatz, Tanzstudio, eigenes Zimmer sowie kommerzielle Skischulen',
+        'Ausschließlich schulische AGs und olympische Leistungszentren im Verein'
       ],
       answer: 0,
       explanation: 'In der Mitte der Studie (Jungen & Mädchen) stehen Outdoor- & Indoor-Orte wie Sporthalle/Sportplatz, Natur, Schwimmbad und Fitnessstudio.',
@@ -882,10 +916,10 @@ export const SPORT_DATA = {
       question: 'Welcher langfristige Trend zeigt sich im Fazit zum Jugendsport über die letzten Jahrzehnte?',
       simpleQuestion: 'Was wird im Jugendsport seit Jahrzehnten immer wichtiger?',
       options: [
-        'Nicht organisierter Sport und digitale Bewegungsangebote nehmen immer mehr an Bedeutung zu.',
-        'Jugendliche treiben nur noch Sport im Verein.',
-        'Schulsport wurde in Deutschland abgeschafft.',
-        'Extrinsische Motivation existiert nicht mehr.'
+        'Nicht organisierter Sport und digitale Bewegungsangebote gewinnen an Bedeutung.',
+        'Jugendliche nutzen fast ausschließlich noch starre Wettkampfangebote im Verein.',
+        'Staatlicher Schulsport und Breitensport verlieren vollständig ihre Gesundheitseffekte.',
+        'Extrinsische Motivation durch Status hat intrinsische Freude komplett abgelöst.'
       ],
       answer: 0,
       explanation: 'Fazit „Jugend und Sport“: Vereine bleiben wichtig, aber nicht organisierter Sport und digitale Angebote wachsen stetig.',

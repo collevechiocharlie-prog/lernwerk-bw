@@ -407,11 +407,12 @@ export function renderSportSort(container, ctx) {
 function getArenaSession(ero) {
   if (!arenaSessions[ero.id]) {
     arenaSessions[ero.id] = {
-      remaining: [...ero.cards],
+      remaining: shuffle(ero.cards),
       pro: [],
       contra: [],
       trap: [],
       lastFeedback: null,
+      fazitOptions: shuffle(ero.fazitQuiz.options),
       fazitSolved: false,
       fazitFeedback: null,
       fazitChoice: null
@@ -509,7 +510,7 @@ export function renderSportArena(container, ctx) {
                 <h3 style="margin-top:10px;">Finale: Wähle das beste Fazit</h3>
                 <p style="font-size:0.9rem; color:var(--ink-secondary); margin:6px 0 14px;">${t(ero.fazitQuiz.prompt, ero.fazitQuiz.simplePrompt)}</p>
                 <div class="choice-list">
-                  ${ero.fazitQuiz.options
+                  ${s.fazitOptions
                     .map((opt, idx) => {
                       let cls = 'choice-btn';
                       if (s.fazitChoice !== null) {
@@ -579,7 +580,7 @@ export function renderSportArena(container, ctx) {
   container.querySelectorAll('[data-fazit-idx]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.fazitIdx);
-      const opt = ero.fazitQuiz.options[idx];
+      const opt = s.fazitOptions[idx];
       s.fazitChoice = idx;
       const fb = t(opt.feedback, opt.simpleFeedback);
       if (opt.correct) {
@@ -596,11 +597,17 @@ export function renderSportArena(container, ctx) {
 }
 
 /* ---------- 4. SPORT FEHLER-RADAR ---------- */
+const radarShuffled = {};
+
 export function renderSportRadar(container, ctx) {
   const { state, t, awardXP, showToast } = ctx;
   const items = SPORT_DATA.mistakeRadar;
   if (radarIdx >= items.length) radarIdx = 0;
   const item = items[radarIdx];
+  if (!radarShuffled[item.id]) {
+    radarShuffled[item.id] = shuffle(item.options);
+  }
+  const shuffledOpts = radarShuffled[item.id];
   const masteredCount = items.filter((m) => state.completedMissions.includes(`sport:radar:${m.id}`)).length;
 
   function rerender() {
@@ -649,7 +656,7 @@ export function renderSportRadar(container, ctx) {
         <p style="font-weight:600; margin:0 0 12px;">${t(item.question, item.simpleQuestion)}</p>
 
         <div class="choice-list">
-          ${item.options
+          ${shuffledOpts
             .map((opt, idx) => {
               let cls = 'choice-btn';
               if (radarChoice !== null) {
@@ -664,8 +671,8 @@ export function renderSportRadar(container, ctx) {
         ${
           radarChoice !== null
             ? `
-              <div class="feedback-box ${item.options[radarChoice].correct ? 'is-success' : 'is-error'}">
-                <strong>${item.options[radarChoice].correct ? 'Falle erkannt!' : 'Merksatz:'}</strong>
+              <div class="feedback-box ${shuffledOpts[radarChoice].correct ? 'is-success' : 'is-error'}">
+                <strong>${shuffledOpts[radarChoice].correct ? 'Falle erkannt!' : 'Merksatz:'}</strong>
                 ${t(item.takeaway, item.simpleTakeaway)}
               </div>
               <div style="margin-top:16px;">
@@ -692,7 +699,7 @@ export function renderSportRadar(container, ctx) {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.sropt);
       radarChoice = idx;
-      if (item.options[idx].correct) {
+      if (shuffledOpts[idx].correct) {
         const xp = awardXP(25, `sport:radar:${item.id}`);
         if (xp > 0) showToast(`Sport-Falle entschärft! +${xp} XP`);
       }
@@ -711,6 +718,16 @@ export function renderSportRadar(container, ctx) {
 }
 
 /* ---------- 5. SPORT THEORIE-SPRINT ---------- */
+function withShuffledOptions(q) {
+  const tagged = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+  const mixed = shuffle(tagged);
+  return {
+    ...q,
+    options: mixed.map((o) => o.text),
+    answer: mixed.findIndex((o) => o.isCorrect)
+  };
+}
+
 export function renderSportSprint(container, ctx, forceQuickStart = false) {
   const { t, awardXP, showToast } = ctx;
 
@@ -722,7 +739,7 @@ export function renderSportSprint(container, ctx, forceQuickStart = false) {
   function startQuiz(useTimer, maxQ = null) {
     stopSportTimer();
     sprintTimed = useTimer;
-    const mixed = shuffle(getPool());
+    const mixed = shuffle(getPool()).map(withShuffledOptions);
     sprintDeck = maxQ ? mixed.slice(0, maxQ) : mixed;
     sprintIdx = 0;
     sprintScore = 0;
