@@ -1,12 +1,12 @@
-const CACHE_NAME = 'lernwerk-bw-v5';
+const CACHE_NAME = 'lernwerk-bw-v6';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './favicon.svg',
   './manifest.webmanifest',
-  './css/styles.css?v=5',
-  './js/app.js?v=5',
+  './css/styles.css?v=6',
+  './js/app.js?v=6',
   './js/state.js',
   './js/data/registry.js',
   './js/data/geschichte.js',

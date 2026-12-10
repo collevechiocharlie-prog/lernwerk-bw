@@ -1,11 +1,16 @@
 export const SPORT_DATA = {
   subjectId: 'sport',
   handouts: [
-    { id: 'h1', title: 'Was ist Sport?', detail: 'Merkmale, Fair Play, Schulsport/Abi & 5 Themenfelder' },
-    { id: 'h2', title: 'Bewegung, Spiel & Sport', detail: 'disportare, enges/weites Verständnis & Abgrenzung' },
-    { id: 'h3', title: 'Struktur des Sports', detail: 'Staatlich, gemeinnützig (IOC/Vereine), kommerziell, frei' },
-    { id: 'h4', title: 'Spiegelbild der Gesellschaft', detail: 'Wechselwirkung, Leistungsdruck/Doping, Individualisierung, Digitalisierung' },
-    { id: 'h5', title: 'Jugend & Sport', detail: 'Leistungs-/Schul-/Breitensport, Social Media, Motivation & SINUS-Studie' }
+    { id: 'h1', part: 'teil1', partLabel: 'Teil 1', title: 'Was ist Sport?', detail: 'Merkmale, Fair Play, Schulsport/Abi & 5 Themenfelder' },
+    { id: 'h2', part: 'teil1', partLabel: 'Teil 1', title: 'Bewegung, Spiel & Sport', detail: 'disportare, enges/weites Verständnis & Abgrenzung' },
+    { id: 'h3', part: 'teil1', partLabel: 'Teil 1', title: 'Struktur des Sports', detail: 'Staatlich, gemeinnützig (IOC/Vereine), kommerziell, frei' },
+    { id: 'h4', part: 'teil1', partLabel: 'Teil 1', title: 'Spiegelbild der Gesellschaft', detail: 'Wechselwirkung, Leistungsdruck/Doping, Individualisierung, Digitalisierung' },
+    { id: 'h5', part: 'teil1', partLabel: 'Teil 1', title: 'Jugend & Sport', detail: 'Leistungs-/Schul-/Breitensport, Social Media, Motivation & SINUS-Studie' },
+    { id: 'h6', part: 'teil2', partLabel: 'Teil 2', title: 'Aktiver & passiver Bewegungsapparat', detail: 'Antagonismus, Skelett (>200 Knochen), Gelenkaufbau, Menisken, Schleimbeutel & Feinbau' },
+    { id: 'h7', part: 'teil2', partLabel: 'Teil 2', title: 'Arbeitsweisen, Kontraktion & Faszien', detail: 'Isometrisch, konzentrisch, exzentrisch, DVZ (Sprungwurf), Kollagen/Elastin & Faszienrolle' },
+    { id: 'h8', part: 'teil2', partLabel: 'Teil 2', title: 'Atmung & Herz-Kreislaufsystem', detail: 'Diffusion, Bauch-/Brustatmung, Systole/Diastole, Lungen-/Körperkreislauf, HF & Kühlung' },
+    { id: 'h9', part: 'teil2', partLabel: 'Teil 2', title: 'Sportverletzungen', detail: '50/25/25 %-Verteilung, Kontusion, Distorsion, Luxation, Fraktur & Distension/Ruptur' },
+    { id: 'h10', part: 'teil2', partLabel: 'Teil 2', title: 'Prävention & Kopfbälle beim Fußball', detail: '48,0 % eigenes Verhalten, Gleichgewicht/Aufwärmen, Verantwortung & UEFA/DFB-Regeln' }
   ],
 
   /* ============================================================
@@ -591,6 +596,332 @@ export const SPORT_DATA = {
           simpleExplanation: 'Wearable / Fitness-App! Fortschritt motiviert, Tracking kann aber auch Druck machen.'
         }
       ]
+    },
+    {
+      id: 'ba_aktiv_passiv',
+      part: 'teil2',
+      topic: 'anatomie',
+      shortTab: 'Aktiver vs. Passiver BA',
+      tag: 'Teil 2 · Handout 6 · Bewegungsapparat',
+      title: 'Aktiver vs. Passiver Bewegungsapparat',
+      desc: 'Ordne alle Strukturen sauber dem aktiven (eigenständig bewegend) oder passiven Bewegungsapparat (Stützapparat) zu.',
+      simpleDesc: 'Bewegt es sich selbst (Aktiv) oder stützt & schützt es (Passiv)?',
+      categories: [
+        { id: 'aktiv', label: 'Aktiver BA', color: 'prussian' },
+        { id: 'passiv', label: 'Passiver BA (Stützapparat)', color: 'ochre' }
+      ],
+      cards: [
+        {
+          id: 'ba1',
+          text: 'Skelettmuskulatur (rund 400 Muskeln, etwa 40–65 % der Körpermasse).',
+          simpleText: 'Alle ca. 400 Muskeln am Skelett (40–65 % vom Körpergewicht).',
+          category: 'aktiv',
+          explanation: 'Die Skelettmuskulatur führt durch Kontraktion (Verkürzung) eigenständige Bewegungen aus → aktiver Bewegungsapparat.',
+          simpleExplanation: 'Aktiver BA! Muskeln ziehen sich selbst zusammen und bewegen uns.'
+        },
+        {
+          id: 'ba2',
+          text: 'Sehnen: feste, kaum dehnbare Bindegewebsstränge, die Kraft vom Muskel auf Knochen übertragen.',
+          simpleText: 'Sehnen verbinden Muskel und Knochen und übertragen die Kraft.',
+          category: 'aktiv',
+          explanation: 'Sehnen gehören als Hilfs- und Anhangsorgane der Muskulatur direkt zum aktiven Bewegungsapparat.',
+          simpleExplanation: 'Aktiver BA! Sehnen gehören als Helfer direkt zum Muskel.'
+        },
+        {
+          id: 'ba3',
+          text: 'Schleimbeutel: flüssigkeitsgefüllte Bindegewebssäckchen als Puffer an Sehnenansätzen.',
+          simpleText: 'Schleimbeutel polstern zwischen Knochen und Sehnen.',
+          category: 'aktiv',
+          explanation: 'Schleimbeutel (mit Sehnenscheiden und Faszien) zählen zu den Hilfsorganen des aktiven Bewegungsapparats.',
+          simpleExplanation: 'Aktiver BA! Schleimbeutel schützen die Sehnen vor Reibung.'
+        },
+        {
+          id: 'ba4',
+          text: 'Bindegewebshüllen (Faszien) und Sehnenscheiden rund um Muskelfaserbündel.',
+          simpleText: 'Faszien und Sehnenscheiden umhüllen Muskeln und Sehnen.',
+          category: 'aktiv',
+          explanation: 'Bindegewebshüllen (Faszien) und Sehnenscheiden gehören als muskuläre Anhangsorgane zum aktiven BA.',
+          simpleExplanation: 'Aktiver BA! Faszien und Sehnenscheiden helfen den Muskeln und Sehnen.'
+        },
+        {
+          id: 'ba5',
+          text: 'Skelett mit über 200 Knochen (10–15 % der Körpermasse) zum Schutz innerer Organe.',
+          simpleText: 'Über 200 Knochen (10–15 % vom Gewicht) schützen innere Organe.',
+          category: 'passiv',
+          explanation: 'Knochen können sich nicht eigenständig bewegen → passiver Bewegungsapparat (Stützapparat).',
+          simpleExplanation: 'Passiver BA! Knochen stützen uns, bewegen sich aber nicht allein.'
+        },
+        {
+          id: 'ba6',
+          text: 'Gelenkknorpel: glatte, gefäßlose Schicht auf den Gelenkflächen zur Reibungsminimierung.',
+          simpleText: 'Gelenkknorpel macht die Gelenkflächen glatt.',
+          category: 'passiv',
+          explanation: 'Gelenke und Knorpel bilden zusammen mit Knochen und Bändern den passiven Stützapparat.',
+          simpleExplanation: 'Passiver BA! Knorpel und Gelenke stützen die Bewegung.'
+        },
+        {
+          id: 'ba7',
+          text: 'Gelenkbänder zur Stabilisierung des Gelenks, Führung der Bewegung und Begrenzung des Radius.',
+          simpleText: 'Bänder halten das Gelenk stabil und führen die Bewegung.',
+          category: 'passiv',
+          explanation: 'Gelenkbänder gehören zum passiven Bewegungsapparat (im Gegensatz zu Sehnen beim aktiven BA!).',
+          simpleExplanation: 'Passiver BA! Bänder stabilisieren Gelenke (Sehnen = aktiv!).'
+        },
+        {
+          id: 'ba8',
+          text: 'Menisken (scheiben-/ringförmige Knorpelscheiben) und Bandscheiben als Stoßdämpfer.',
+          simpleText: 'Menisken und Bandscheiben federn Stöße im Gelenk und Rücken ab.',
+          category: 'passiv',
+          explanation: 'Knorpelscheiben wie Menisken und Bandscheiben gehören zum passiven Bewegungsapparat.',
+          simpleExplanation: 'Passiver BA! Knorpelscheiben dämpfen Stöße passiv ab.'
+        }
+      ]
+    },
+    {
+      id: 'kontraktionsformen',
+      part: 'teil2',
+      topic: 'anatomie',
+      shortTab: 'Kontraktionsformen',
+      tag: 'Teil 2 · Handout 7 · Muskeln & DVZ',
+      title: 'Isometrisch, Konzentrisch oder Exzentrisch?',
+      desc: 'Erkenne die Muskelarbeitsweise anhand von Spannung, Längenänderung und konkreten Sport-Beispielen.',
+      simpleDesc: 'Hält der Muskel (Isometrisch), zieht er hoch (Konzentrisch) oder bremst er ab (Exzentrisch)?',
+      categories: [
+        { id: 'isometrisch', label: 'Isometrisch (statisch)', color: 'ochre' },
+        { id: 'konzentrisch', label: 'Konzentrisch (überwindend)', color: 'prussian' },
+        { id: 'exzentrisch', label: 'Exzentrisch (nachgebend)', color: 'sage' }
+      ],
+      cards: [
+        {
+          id: 'kf1',
+          text: 'Eine schwere Kugel ruhig und auf derselben Höhe vor dem Körper halten.',
+          simpleText: 'Eine Kugel komplett still auf einer Höhe halten.',
+          category: 'isometrisch',
+          explanation: 'Isometrisch (statisch): Der Muskel entwickelt Spannung, seine Länge bleibt annähernd gleich, der Gelenkwinkel verändert sich nicht sichtbar.',
+          simpleExplanation: 'Isometrisch! Spannung ist da, aber der Muskel wird weder kürzer noch länger.'
+        },
+        {
+          id: 'kf2',
+          text: 'Im Unterarmstütz (Plank) oder beim Wandsitz die Rumpf- bzw. Beinposition stabil halten.',
+          simpleText: 'Plank oder Wandsitz ruhig halten ohne Wackeln.',
+          category: 'isometrisch',
+          explanation: 'Transfer-Beispiel für statische Haltearbeit: hohe Muskelspannung bei unverändertem Gelenkwinkel.',
+          simpleExplanation: 'Isometrisch! Halten ohne sichtbare Bewegung im Gelenk.'
+        },
+        {
+          id: 'kf3',
+          text: 'Die Kugel durch aktives Beugen des Ellenbogens nach oben anheben.',
+          simpleText: 'Den Arm beugen und die Kugel nach oben heben.',
+          category: 'konzentrisch',
+          explanation: 'Konzentrisch (dynamisch-überwindend): Der Muskel verkürzt sich, Ansatz und Ursprung nähern sich an und überwinden den Widerstand.',
+          simpleExplanation: 'Konzentrisch! Der Muskel verkürzt sich und hebt das Gewicht.'
+        },
+        {
+          id: 'kf4',
+          text: 'Absprungphase beim Basketball-Sprungwurf: Der Quadrizeps verkürzt sich beim Strecken des Knies.',
+          simpleText: 'Basketball-Sprungwurf: Beim Absprung streckt sich das Knie kraftvoll.',
+          category: 'konzentrisch',
+          explanation: 'Im Dehnungs-Verkürzungs-Zyklus (DVZ) ist der Absprung die konzentrische Phase, um den Körper nach oben zu beschleunigen.',
+          simpleExplanation: 'Konzentrisch! Beim Absprung zieht sich der Oberschenkelmuskel kräftig zusammen.'
+        },
+        {
+          id: 'kf5',
+          text: 'Hochziehen an der Klimmzugstange bis das Kinn über der Stange ist.',
+          simpleText: 'Sich beim Klimmzug aktiv nach oben zur Stange ziehen.',
+          category: 'konzentrisch',
+          explanation: 'Überwindende Arbeit: Die Muskelkraft ist größer als das Körpergewicht, der Muskel verkürzt sich.',
+          simpleExplanation: 'Konzentrisch! Man überwindet das eigene Gewicht nach oben.'
+        },
+        {
+          id: 'kf6',
+          text: 'Die Kugel mit dem gebeugten Arm langsam und kontrolliert wieder absenken.',
+          simpleText: 'Die Kugel ganz langsam und kontrolliert nach unten lassen.',
+          category: 'exzentrisch',
+          explanation: 'Exzentrisch (dynamisch-nachgebend): Der Muskel bleibt aktiv, wird aber länger und bremst die Bewegung kontrolliert ab.',
+          simpleExplanation: 'Exzentrisch! Der Muskel bremst das Gewicht aktiv ab und wird länger.'
+        },
+        {
+          id: 'kf7',
+          text: 'Ausholen vor dem Basketballsprung: Beim Beugen von Knie und Hüfte dehnt sich der aktive Quadrizeps.',
+          simpleText: 'Basketball-Sprungwurf: Beim In-die-Knie-Gehen spannt und dehnt sich der Oberschenkel.',
+          category: 'exzentrisch',
+          explanation: 'Erste Phase des DVZ beim Sprungwurf: Die Oberschenkelvorderseite wird unter Spannung länger (überwiegend exzentrisch).',
+          simpleExplanation: 'Exzentrisch! Beim Ausholen wird der angespannte Muskel abgebremst und gedehnt.'
+        },
+        {
+          id: 'kf8',
+          text: 'Kontrolliertes Abfedern bei der Landung nach einem hohen Sprung.',
+          simpleText: 'Nach einem Sprung weich in den Knien landen und abfedern.',
+          category: 'exzentrisch',
+          explanation: 'Typische abbremsende Arbeit: Die Beinstrecker arbeiten aktiv nachgebend, um die Landekraft sicher aufzufangen.',
+          simpleExplanation: 'Exzentrisch! Muskeln federn die Landung aktiv ab und werden dabei länger.'
+        }
+      ]
+    },
+    {
+      id: 'kreislauf_atmung',
+      part: 'teil2',
+      topic: 'kreislauf',
+      shortTab: 'Atmung & Kreislauf',
+      tag: 'Teil 2 · Handout 8 · Atem- & Herzsystem',
+      title: 'Atemmechanik & doppelter Blutkreislauf',
+      desc: 'Ordne die Vorgänge sauber Bauchatmung, Brustatmung, Lungenkreislauf und Körperkreislauf zu.',
+      simpleDesc: 'Gehört das zur Bauchatmung, Brustatmung, zum Lungen- oder Körperkreislauf?',
+      categories: [
+        { id: 'bauch', label: 'Bauchatmung', color: 'sage' },
+        { id: 'brust', label: 'Brustatmung', color: 'ochre' },
+        { id: 'lunge', label: 'Lungenkreislauf', color: 'prussian' },
+        { id: 'koerper', label: 'Körperkreislauf', color: 'crimson' }
+      ],
+      cards: [
+        {
+          id: 'ka1',
+          text: 'Beim Einatmen zieht sich das Zwerchfell zusammen, senkt und flacht sich ab → Lunge dehnt sich aus.',
+          simpleText: 'Einatmen: Das Zwerchfell zieht sich zusammen und geht nach unten.',
+          category: 'bauch',
+          explanation: 'Bauchatmung (Einatmen): Durch das Absenken des Zwerchfells vergrößert sich der Brustraum nach unten.',
+          simpleExplanation: 'Bauchatmung! Zwerchfell = der Muskel für die Bauchatmung.'
+        },
+        {
+          id: 'ka2',
+          text: 'Beim Ausatmen entspannt sich das Zwerchfell und wölbt sich wieder kuppelförmig nach oben.',
+          simpleText: 'Ausatmen: Das Zwerchfell entspannt sich und wölbt sich nach oben.',
+          category: 'bauch',
+          explanation: 'Bauchatmung (Ausatmen): Der Brustraum verkleinert sich und die Luft strömt aus.',
+          simpleExplanation: 'Bauchatmung! Wenn sich das Zwerchfell entspannt, atmen wir aus.'
+        },
+        {
+          id: 'ka3',
+          text: 'Die Zwischenrippenmuskeln kontrahieren und heben die Rippen an → Luft strömt in die Lunge.',
+          simpleText: 'Einatmen: Muskeln zwischen den Rippen heben den Brustkorb an.',
+          category: 'brust',
+          explanation: 'Brustatmung (Einatmen): Das Anheben der Rippen erweitert den Brustraum.',
+          simpleExplanation: 'Brustatmung! Die Zwischenrippenmuskeln heben die Rippen.'
+        },
+        {
+          id: 'ka4',
+          text: 'Die Zwischenrippenmuskeln entspannen sich, die Rippen senken sich ab und Luft strömt aus.',
+          simpleText: 'Ausatmen: Rippen sinken wieder ab, weil die Zwischenrippenmuskeln lockern.',
+          category: 'brust',
+          explanation: 'Brustatmung (Ausatmen): Durch das Absenken der Rippen wird der Brustraum kleiner.',
+          simpleExplanation: 'Brustatmung! Rippen senken sich → Ausatmen.'
+        },
+        {
+          id: 'ka5',
+          text: 'Sauerstoffarmes Blut gelangt aus der rechten Herzhälfte über die Lungenarterie zur Lunge.',
+          simpleText: 'Blut ohne viel O₂ fließt von rechts über die Lungenarterie zur Lunge.',
+          category: 'lunge',
+          explanation: 'Start des Lungenkreislaufs! Wichtig: Auch wenn sie LungenARTERIE heißt (führt vom Herzen weg), transportiert sie O₂-armes Blut.',
+          simpleExplanation: 'Lungenkreislauf! Rechts raus über die Lungenarterie zur Lunge.'
+        },
+        {
+          id: 'ka6',
+          text: 'Das Blut gibt in der Lunge CO₂ ab, nimmt O₂ auf und fließt über Lungenvenen zur linken Herzhälfte zurück.',
+          simpleText: 'Blut holt in der Lunge frischen O₂ und fließt über Lungenvenen nach links.',
+          category: 'lunge',
+          explanation: 'Rückweg im Lungenkreislauf: Lungenvenen transportieren sauerstoffreiches Blut zum Herzen hin (linke Hälfte).',
+          simpleExplanation: 'Lungenkreislauf! Mit frischem Sauerstoff zurück zur linken Herzhälfte.'
+        },
+        {
+          id: 'ka7',
+          text: 'Sauerstoffreiches Blut wird aus der linken Herzhälfte in den Körper gepumpt und versorgt Muskeln mit O₂.',
+          simpleText: 'Frisches Blut mit viel O₂ wird von links zu allen Muskeln gepumpt.',
+          category: 'koerper',
+          explanation: 'Start des Körperkreislaufs: Die linke Herzhälfte versorgt alle Organe und arbeitende Muskulatur mit Sauerstoff & Nährstoffen.',
+          simpleExplanation: 'Körperkreislauf! Links raus zu den Muskeln mit Sauerstoff.'
+        },
+        {
+          id: 'ka8',
+          text: 'Das Blut nimmt in den Zellen CO₂ sowie Abfallstoffe auf und kehrt über Körpervenen zur rechten Herzhälfte zurück.',
+          simpleText: 'Blut sammelt CO₂ ein und fließt über Venen zur rechten Herzhälfte zurück.',
+          category: 'koerper',
+          explanation: 'Rückweg des Körperkreislaufs zur rechten Herzhälfte, bevor der Lungenkreislauf erneut beginnt.',
+          simpleExplanation: 'Körperkreislauf! Verbrauchtes Blut mit CO₂ kommt rechts wieder an.'
+        }
+      ]
+    },
+    {
+      id: 'verletzungen_check',
+      part: 'teil2',
+      topic: 'verletzungen',
+      shortTab: 'Sportverletzungen',
+      tag: 'Teil 2 · Handout 9 · Falldiagnostik',
+      title: 'Die 5 akuten Sportverletzungen erkennen',
+      desc: 'Ordne typische Verletzungsmuster und Sportunfälle den exakten Fachbegriffen zu.',
+      simpleDesc: 'Welche Sportverletzung passt zu diesem Unfall und diesen Symptomen?',
+      categories: [
+        { id: 'kontusion', label: 'Prellung (Kontusion)', color: 'ochre' },
+        { id: 'distorsion', label: 'Verstauchung (Distorsion)', color: 'prussian' },
+        { id: 'luxation', label: 'Verrenkung (Luxation)', color: 'crimson' },
+        { id: 'fraktur', label: 'Knochenbruch (Fraktur)', color: 'crimson' },
+        { id: 'distension', label: 'Zerrung/Riss (Distension/Ruptur)', color: 'sage' }
+      ],
+      cards: [
+        {
+          id: 'sv1',
+          text: 'Ein harter Schuss trifft direkt das Schienbein: Gewebe wird gegen Knochen gedrückt, Blut tritt zwischen Knochen und Knochenhaut.',
+          simpleText: 'Ball knallt hart ans Schienbein: Es schwillt an und wird blau unter der Haut.',
+          category: 'kontusion',
+          explanation: 'Kontusion (Prellung): Direkte Gewalteinwirkung drückt Gewebe gegen den Knochen; kleine Blutgefäße reißen → Bluterguss.',
+          simpleExplanation: 'Prellung (Kontusion)! Schlag gegen Knochen → Bluterguss und Schwellung.'
+        },
+        {
+          id: 'sv2',
+          text: 'Beim Zweikampf trifft ein Knie den Oberschenkel („Pferdekuss“): schmerzhafte Schwellung und Blaufärbung durch Gefäßrisse.',
+          simpleText: 'Gegner-Knie in den Oberschenkel (Pferdekuss): blauer Fleck und Schmerz.',
+          category: 'kontusion',
+          explanation: 'Klassische Muskelprellung (Kontusion) durch stumpfe direkte Gewalteinwirkung ohne Gelenkschaden.',
+          simpleExplanation: 'Prellung (Kontusion)! Stumpfer Schlag auf Muskel → Bluterguss.'
+        },
+        {
+          id: 'sv3',
+          text: 'Nach dem Rebound umgeknickt: Gelenkflächen wurden übermäßig auseinandergezogen, der Gelenkkopf sprang heraus und sofort wieder zurück.',
+          simpleText: 'Fuß umgeknickt: Gelenkkopf sprang kurz raus und wieder rein, Bänder überdehnt.',
+          category: 'distorsion',
+          explanation: 'Distorsion (Verstauchung): Der Kapselbandapparat wird überdehnt, der Gelenkkopf springt aber wieder in die Pfanne zurück.',
+          simpleExplanation: 'Verstauchung (Distorsion)! Gelenk springt raus und selbst wieder zurück.'
+        },
+        {
+          id: 'sv4',
+          text: 'Sturz auf die Schulter beim Handball: Der Gelenkkopf wird dauerhaft aus der Pfanne gedrückt, keine Verbindung mehr, deutliche Fehlstellung.',
+          simpleText: 'Schulter „ausgekugelt“: Knochen sind getrennt, Gelenk steht schief und bewegt sich nicht.',
+          category: 'luxation',
+          explanation: 'Luxation (Verrenkung): Zwischen den Knochenenden besteht keine Verbindung mehr; Gelenkbeweglichkeit ist nicht mehr gegeben.',
+          simpleExplanation: 'Verrenkung (Luxation)! Gelenkkopf bleibt draußen und Gelenk ist blockiert.'
+        },
+        {
+          id: 'sv5',
+          text: 'Schwerer Skisturz: Belastung überschreitet Knochenfestigkeit, unnatürliche Stellung, tastbare Abweichung & Reibegeräusche bei intakter Haut.',
+          simpleText: 'Nach schwerem Sturz steht der Knochen schief und reibt – Haut bleibt aber ganz.',
+          category: 'fraktur',
+          explanation: 'Geschlossener Knochenbruch (Fraktur): Unnatürliche Knochenstellung und Reibegeräusche, während die Haut unverletzt bleibt.',
+          simpleExplanation: 'Knochenbruch (Fraktur, geschlossen)! Haut ganz, Knochen gebrochen.'
+        },
+        {
+          id: 'sv6',
+          text: 'Schwerer Radsturz: Gebrochene Knochenenden verletzen und durchstoßen die Haut nach außen.',
+          simpleText: 'Schwerer Sturz: Gebrochener Knochen durchstößt die Haut.',
+          category: 'fraktur',
+          explanation: 'Offener Knochenbruch (Fraktur): Die Festigkeit und Elastizität des Knochens werden überschritten; Enden durchstoßen die Haut.',
+          simpleExplanation: 'Offener Knochenbruch (Fraktur)! Knochenende verletzt die Haut.'
+        },
+        {
+          id: 'sv7',
+          text: 'Abrupter, ruckartiger Antritt im 100m-Sprint führt zu Überdehnung und feinsten Einrissen in den Muskelfaserstrukturen.',
+          simpleText: 'Ruckartiger Sprint-Start: Plötzlich sticht es im Muskel durch feine Faserrisse.',
+          category: 'distension',
+          explanation: 'Distension/Ruptur (Zerrung/Riss): Abrupte kurze Überdehnung verursacht feinste Einrisse, Schwellung und gestörte Muskelfunktion.',
+          simpleExplanation: 'Zerrung oder Riss (Distension/Ruptur)! Durch ruckartige Überdehnung.'
+        },
+        {
+          id: 'sv8',
+          text: 'Plötzlicher Richtungswechsel ohne Aufwärmen: Starke Schmerzen, Bewegungseinschränkung und gestörte Muskelfunktion durch Fasereinrisse.',
+          simpleText: 'Ohne Aufwärmen voll losgerannt: starke Schmerzen und Muskel arbeitet nicht richtig.',
+          category: 'distension',
+          explanation: 'Schwere Zerrung / Riss der Faserstrukturen mit deutlicher Bewegungseinschränkung und Funktionsstörung.',
+          simpleExplanation: 'Schwere Zerrung/Riss (Distension/Ruptur)! Faserstrukturen sind eingerissen.'
+        }
+      ]
     }
   ],
 
@@ -1127,6 +1458,188 @@ export const SPORT_DATA = {
           }
         ]
       }
+    },
+    {
+      id: 'kopfball_jugend',
+      part: 'teil2',
+      topic: 'verletzungen',
+      vp: 12,
+      shortTab: 'Kopfbälle im Jugendfußball',
+      question: 'Sollten Kopfbälle im Kinder- und frühen Jugendfußball stark eingeschränkt werden? Erörtere Risiken, Studienlage und Maßnahmen von UEFA & DFB.',
+      simpleQuestion: 'Kopfbälle bei Kindern im Fußball einschränken – was spricht dafür, was für gezieltes Üben?',
+      sideLabels: {
+        pro: 'Risiken / Einschränken',
+        contra: 'Gezielt schützen & schulen',
+        trap: 'Typische Klausur-Falle'
+      },
+      cards: [
+        {
+          id: 'kb1',
+          text: 'Wiederholte Kopfballstöße können durch Gehirnerschütterungen Mikroverletzungen am Nervengewebe begünstigen.',
+          simpleText: 'Viele Stöße gegen den Kopf können winzige Schäden an Nerven verursachen.',
+          category: 'pro',
+          explanation: 'Wichtiges Risiko-Argument (Handout 10): Wiederholte Stöße belasten durch Erschütterungen das Nervengewebe.',
+          simpleExplanation: 'Risiko-Argument! Viele Stöße können dem Nervengewebe schaden.'
+        },
+        {
+          id: 'kb2',
+          text: 'Kinder sind durch noch nicht voll ausgereifte Knochen und schwächere Nackenmuskulatur besonders gefährdet.',
+          simpleText: 'Kinderknochen sind noch nicht ganz fest und die Nackenmuskeln noch schwach.',
+          category: 'pro',
+          explanation: 'Anatomischer Grund für besonderen Schutz im Kinder- und frühen Jugendalter.',
+          simpleExplanation: 'Risiko-Argument! Kinder sind anatomisch noch empfindlicher als Erwachsene.'
+        },
+        {
+          id: 'kb3',
+          text: 'Kurzfristig sind vorübergehende kognitive Einbußen und Erregungsleitungsstörungen belegt (meist nach 24 h reversibel).',
+          simpleText: 'Kurz nach Kopfbällen kann das Denken kurz gestört sein (meist nach 24 Stunden weg).',
+          category: 'pro',
+          explanation: 'Empirischer Befund aus dem Handout zur Studienlage (kurzfristige Folgen belegt, meist innerhalb 24 h rückläufig).',
+          simpleExplanation: 'Risiko-Argument! Kurzfristige Störungen nach Stößen sind wissenschaftlich belegt.'
+        },
+        {
+          id: 'kb4',
+          text: 'UEFA & DFB empfehlen altersgerechte Ballgrößen, reduzierten Balldruck und gezielte Kräftigung der Nackenmuskulatur.',
+          simpleText: 'UEFA & DFB raten zu kleineren, weicheren Bällen und Nacken-Training.',
+          category: 'contra',
+          explanation: 'Konstruktive Schutzmaßnahme: Belastung reduzieren und Nacken aktiv stärken, während Kopfballanzahl minimiert wird.',
+          simpleExplanation: 'Schutz & Schulung! Passende Bälle und starke Nackenmuskeln senken das Risiko.'
+        },
+        {
+          id: 'kb5',
+          text: 'Im Kindertraining empfiehlt der DFB Luftballons zur angstfreien Technikschulung ohne harten Aufprall.',
+          simpleText: 'Für Kinder empfiehlt der DFB Luftballons zum sicheren Üben ohne Angst.',
+          category: 'contra',
+          explanation: 'Praxistipp des DFB: Saubere Bewegungstechnik früh ohne Verletzungsrisiko vermitteln.',
+          simpleExplanation: 'Schutz & Schulung! Mit Luftballons lernt man Technik komplett risikofrei.'
+        },
+        {
+          id: 'kb6',
+          text: '„Die Studienlage beweist bereits eindeutig, dass Kopfbälle im Jugendalter keinerlei Langzeitfolgen haben.“',
+          simpleText: '„Studien beweisen sicher, dass Kopfbälle überhaupt keine Spätfolgen haben.“',
+          category: 'trap',
+          explanation: 'Klausur-Falle! Laut Handout sind Langzeitfolgen bislang UNZUREICHEND erforscht – genau deshalb greift das Vorsorgeprinzip.',
+          simpleExplanation: 'Falle! Ob es Langzeitfolgen gibt, ist bisher noch NICHT genau genug erforscht.'
+        }
+      ],
+      fazitQuiz: {
+        prompt: 'Welches Fazit fasst Risiken, Studienlage und Verbandsempfehlungen optimal zusammen?',
+        simplePrompt: 'Welches Fazit passt am besten zu den Fakten von UEFA & DFB?',
+        options: [
+          {
+            text: 'Altersgerechte Schutzregeln (leichter Ball, Luftballons im Kindertraining, Nackenkräftigung) verbinden sichere Entwicklung mit Techniklernen.',
+            simpleText: 'Kleinere Bälle, wenig Kopfbälle, Luftballons und Nackentraining schützen Kinder optimal.',
+            correct: true,
+            feedback: 'Perfekt abgewogen! Risiko ernst nehmen (unzureichende Langzeitstudien) + konkrete UEFA/DFB-Schutzmaßnahmen nutzen.',
+            simpleFeedback: 'Volltreffer! Weniger Belastung, passende Bälle und Luftballons im Kindertraining.'
+          },
+          {
+            text: 'Ein sofortiges lebenslanges Verbot aller Kopfbälle in jedem Alter ist nötig, da Langzeitschäden bereits für einzelne Bälle sicher bewiesen sind.',
+            simpleText: 'Kopfbälle sollten komplett in jedem Alter verboten werden, weil Langzeitfolgen feststehen.',
+            correct: false,
+            feedback: 'Zu extrem und sachlich ungenau: Langzeitfolgen sind noch unzureichend erforscht; empfohlen wird Minimierung im Kinder-/Jugendalter.',
+            simpleFeedback: 'Nicht ganz: Die Langzeitfolgen sind noch gar nicht sicher erforscht.'
+          },
+          {
+            text: 'Besondere Schutzmaßnahmen bei Kindern sind überflüssig, weil Nackenmuskulatur und Schädelknochen schon im Grundschulalter voll belastbar bleiben.',
+            simpleText: 'Kinder brauchen keine Extra-Regeln, weil Knochen und Nacken bei ihnen schon stark genug sind.',
+            correct: false,
+            feedback: 'Falsch! Gerade Kinder sind wegen noch nicht ausgereifter Knochen und schwächerer Nackenmuskeln besonders gefährdet.',
+            simpleFeedback: 'Falsch! Kinder sind wegen weicherer Knochen und schwachem Nacken besonders gefährdet.'
+          }
+        ]
+      }
+    },
+    {
+      id: 'faszienrolle_praevention',
+      part: 'teil2',
+      topic: 'anatomie',
+      vp: 10,
+      shortTab: 'Faszienrolle & Prävention',
+      question: 'Kann die Faszienrolle allein ein vielseitiges Aufwärmen und Verletzungsprävention ersetzen? Diskutiere Nutzen, Risiken und wirksame Schutzmaßnahmen.',
+      simpleQuestion: 'Reicht eine Faszienrolle vor dem Sport, oder braucht man Aufwärmen und richtiges Training?',
+      sideLabels: {
+        pro: 'Sinnvolle Ergänzung',
+        contra: 'Kein Ersatz / Risiken',
+        trap: 'Mythos / Falle'
+      },
+      cards: [
+        {
+          id: 'fr1',
+          text: 'Faszienrollen kann die Beweglichkeit kurzfristig verbessern und das vielseitige Training sinnvoll ergänzen.',
+          simpleText: 'Die Faszienrolle kann kurzzeitig beweglicher machen – als Extra zum Training.',
+          category: 'pro',
+          explanation: 'Belegter Nutzen aus Handout 7: kurzfristige Beweglichkeitsverbesserung als ergänzende Maßnahme.',
+          simpleExplanation: 'Ergänzung! Sie lockert kurzfristig als Zusatz zum normalen Training.'
+        },
+        {
+          id: 'fr2',
+          text: 'Faszien umhüllen Muskeln, ermöglichen das Gleiten zwischen Gewebeschichten und enthalten viele Sinnesrezeptoren.',
+          simpleText: 'Faszien schützen Muskeln, lassen Schichten gleiten und melden Reize über Rezeptoren.',
+          category: 'pro',
+          explanation: 'Aufbau & Funktion (Handout 7): Durch Kollagen, Elastin und Rezeptoren unterstützen Faszien Form, Halt und Wahrnehmung.',
+          simpleExplanation: 'Ergänzung! Faszien haben Sinnesrezeptoren und helfen beim Gleiten.'
+        },
+        {
+          id: 'fr3',
+          text: 'Die Faszienrolle ist kein Ersatz für vielseitiges Aufwärmen, konditionelles Training und Balancegeräte für die Koordination.',
+          simpleText: 'Die Rolle ersetzt niemals echtes Aufwärmen, Kondition oder Gleichgewichtstraining.',
+          category: 'contra',
+          explanation: 'Prävention (Handout 7 & 10): Eigenes Verhalten und fehlende Fähigkeiten sind 48,0 % der Ursachen – nur Training & Aufwärmen schützen umfassend.',
+          simpleExplanation: 'Kein Ersatz! Aufwärmen, Kraft und Koordination bleiben unverzichtbar.'
+        },
+        {
+          id: 'fr4',
+          text: 'Die Wirkung ist individuell verschieden, und zu starker Druck kann Schmerzen sowie Gewebereizungen auslösen.',
+          simpleText: 'Die Rolle wirkt bei jedem anders – zu fester Druck kann Schmerzen und Reizungen machen.',
+          category: 'contra',
+          explanation: 'Wichtige Risiko-Einschränkung aus Handout 7: Dosierung beachten und nicht mit Gewalt rollen.',
+          simpleExplanation: 'Risiko! Zu viel Druck reizt das Gewebe.'
+        },
+        {
+          id: 'fr5',
+          text: '„Faszienrollen löst wissenschaftlich gesichert Verklebungen, weshalb man kräftig über verletzte Stellen rollen sollte.“',
+          simpleText: '„Die Rolle löst sicher alle Verklebungen – auch bei Schmerzen soll man fest draufdrücken.“',
+          category: 'trap',
+          explanation: 'Doppelte Falle! „Verklebungen lösen“ ist wissenschaftlich nicht ausreichend gesichert, und man darf NIE über verletzte/stark schmerzende Stellen rollen.',
+          simpleExplanation: 'Falle! „Verklebungen lösen“ ist nicht bewiesen – und nie über Verletzungen rollen!'
+        },
+        {
+          id: 'fr6',
+          text: '„Fast die Hälfte aller Sportverletzungen passiert nur durch fiese Gegenspieler – eigenes Training hilft da kaum.“',
+          simpleText: '„Die meisten Verletzungen passieren durch andere Spieler, Training hilft kaum.“',
+          category: 'trap',
+          explanation: 'Statistik-Falle (Handout 10): Fehlverhalten anderer = 13,3 %, aber eigenes Verhalten & fehlende Fähigkeiten = 48,0 %!',
+          simpleExplanation: 'Falle! 48,0 % liegen am eigenen Verhalten/Fähigkeiten – andere sind nur 13,3 %.'
+        }
+      ],
+      fazitQuiz: {
+        prompt: 'Welches Fazit trifft die Bewertung von Faszienrolle und Verletzungsprävention genau?',
+        simplePrompt: 'Welcher Schlusssatz stimmt laut den Handouts?',
+        options: [
+          {
+            text: 'Die Faszienrolle kann Beweglichkeit kurzfristig fördern, ersetzt aber niemals Aufwärmen, Kondition und Koordination.',
+            simpleText: 'Die Rolle kann kurz lockern, ersetzt aber niemals echtes Aufwärmen und gutes Training.',
+            correct: true,
+            feedback: 'Exakt auf den Punkt: sinnvolle Ergänzung mit klaren Grenzen, während Aufwärmen & vielseitiges Training die Basis bleiben.',
+            simpleFeedback: 'Richtig! Ergänzung ja, Ersatz für Aufwärmen und Training nein.'
+          },
+          {
+            text: 'Regelmäßiges Faszienrollen ersetzt komplettes Aufwärmen und Gleichgewichtstraining, weil alle Verklebungen sicher gelöst werden.',
+            simpleText: 'Wenn man regelmäßig die Faszienrolle nutzt, spart man sich das Aufwärmen vor dem Sport.',
+            correct: false,
+            feedback: 'Gleich zwei Irrtümer: Verklebungslösung ist nicht gesichert, und die Rolle ersetzt kein Aufwärmen.',
+            simpleFeedback: 'Falsch! Ohne Aufwärmen und Training drohen erst recht Verletzungen.'
+          },
+          {
+            text: 'Je stärker und schmerzhafter man direkt über gereizte Stellen rollt, desto wirksamer beugt die Rolle jeder Sportverletzung vor.',
+            simpleText: 'Besonders feste über stark schmerzende Stellen zu rollen schützt am besten vor Unfällen.',
+            correct: false,
+            feedback: 'Gefährlicher Fehler! Nie mit Gewalt über verletzte oder stark schmerzende Stellen rollen – das verstärkt Reizungen.',
+            simpleFeedback: 'Falsch! Starkes Drücken über Schmerzstellen reizt das Gewebe noch mehr.'
+          }
+        ]
+      }
     }
   ],
 
@@ -1373,6 +1886,142 @@ export const SPORT_DATA = {
       ],
       takeaway: 'Bewegungswissenschaft = Technik, Bewegungsabläufe, Messverfahren & Lernen. Teamdynamik, Motive & Vermarktung = Soziale, psychologische & ökonomische Grundlagen.',
       simpleTakeaway: 'Bewegungswissenschaft = Technik & Bewegungsabläufe! Team & Geld = Soz./Psych./Ökon. Grundlagen.'
+    },
+    {
+      id: 'sm16',
+      part: 'teil2',
+      topic: 'anatomie',
+      badge: 'Anatomie-Falle · Muskelantagonismus',
+      title: 'Behaupten, ein Muskel strecke sich selbst aktiv',
+      snippet: '„Nach dem Anspannen streckt sich der Bizeps durch eigene Muskelkraft einfach selbst wieder in die Ausgangslage zurück.“',
+      question: 'Was stimmt am Gegenspielerprinzip (Muskelantagonismus) wirklich?',
+      simpleQuestion: 'Warum kann ein Muskel sich nicht ganz allein wieder strecken?',
+      options: [
+        { text: 'Ein Muskel kann sich nur aktiv zusammenziehen, aber nie selbständig wieder strecken.', correct: true },
+        { text: 'Agonist und Antagonist ziehen immer gleichzeitig gleich stark, um Knochen fest zu halten.', correct: false },
+        { text: 'Ein Muskel streckt sich beim Entspannen durch eigenen Innendruck ohne Gegenspieler zurück.', correct: false }
+      ],
+      takeaway: 'Gegenspielerprinzip: 2 Muskeln arbeiten gegeneinander. Agonist = Spieler (zieht zusammen), Antagonist = Gegenspieler (lässt Bewegung zu + führt Gegenbewegung aus).',
+      simpleTakeaway: 'Muskeln können NUR ziehen (kontrahieren), nie schieben – deshalb braucht es Spieler & Gegenspieler!'
+    },
+    {
+      id: 'sm17',
+      part: 'teil2',
+      topic: 'anatomie',
+      badge: 'Gelenk-Falle · Knorpel & Sehnen',
+      title: 'Durchbluteten Knorpel oder Bänder beim aktiven BA nennen',
+      snippet: '„Der Gelenkknorpel wird direkt von vielen Blutkapillaren versorgt, und Bänder gehören zum aktiven Bewegungsapparat.“',
+      question: 'Wie wird der Gelenkknorpel in Wirklichkeit versorgt?',
+      simpleQuestion: 'Wie bekommt der Knorpel im Gelenk seine Nährstoffe?',
+      options: [
+        { text: 'Knorpel ist gefäßlos und wird durch Gelenkflüssigkeit aus der inneren Kapselschicht ernährt.', correct: true },
+        { text: 'Gelenkknorpel wird direkt durch dichte Blutgefäße im Knochen sowie über feste Sehnen ernährt.', correct: false },
+        { text: 'Bänder zählen zum aktiven Bewegungsapparat und pumpen aktiv Blut in den gefäßreichen Knorpel.', correct: false }
+      ],
+      takeaway: 'Knorpel ist gefäßlos & nicht durchblutet! Die innere Gelenkkapsel sondert Gelenkflüssigkeit ab (Schmierung + Ernährung). Bänder = passiver BA, Sehnen = aktiver BA!',
+      simpleTakeaway: 'Knorpel hat KEINE Blutgefäße – die Gelenkflüssigkeit (aus der Kapsel) ernährt ihn!'
+    },
+    {
+      id: 'sm18',
+      part: 'teil2',
+      topic: 'anatomie',
+      badge: 'Kontraktions-Falle · Exzentrisch',
+      title: 'Exzentrische Arbeit mit passiver Entspannung verwechseln',
+      snippet: '„Beim langsamen Absenken einer Kugel schaltet der Muskel ab und arbeitet gar nicht mehr aktiv.“',
+      question: 'Was passiert bei exzentrischer Muskelarbeit tatsächlich?',
+      simpleQuestion: 'Was macht der Muskel, wenn er exzentrisch arbeitet?',
+      options: [
+        { text: 'Der Muskel bleibt aktiv unter Spannung, wird länger und bremst eine Bewegung kontrolliert.', correct: true },
+        { text: 'Der Muskel schaltet komplett ab, entspannt sich passiv und speichert gar keine Zugspannung.', correct: false },
+        { text: 'Ansatz und Ursprung nähern sich unter Verkürzung an, sodass der Gelenkwinkel konstant bleibt.', correct: false }
+      ],
+      takeaway: 'Exzentrisch = dynamisch-NACHGEBEND unter aktiver Spannung (Bremse beim Absenken / Ausholen beim Sprungwurf). Konzentrisch = verkürzen; isometrisch = Länge gleich.',
+      simpleTakeaway: 'Exzentrisch = aktiv bremsen, während der Muskel länger wird (nicht einfach abschalten!).'
+    },
+    {
+      id: 'sm19',
+      part: 'teil2',
+      topic: 'kreislauf',
+      badge: 'Kreislauf-Falle · Blutgefäße',
+      title: '„Arterien führen immer sauerstoffreiches Blut“',
+      snippet: '„Aus der rechten Herzhälfte fließt sauerstoffreiches Blut durch die Lungenarterie zur Lunge.“',
+      question: 'Welche Regel unterscheidet Arterien und Venen wirklich korrekt?',
+      simpleQuestion: 'Was definiert eine Arterie und was eine Vene?',
+      options: [
+        { text: 'Arterien führen vom Herzen weg; die Lungenarterie leitet daher sauerstoffarmes Blut zur Lunge.', correct: true },
+        { text: 'Arterien führen ausschließlich sauerstoffreiches Blut, während Venen nur im Körperkreislauf vorkommen.', correct: false },
+        { text: 'Venen führen grundsätzlich vom Herzen weg in die Muskulatur und versorgen diese mit frischem Sauerstoff.', correct: false }
+      ],
+      takeaway: 'Merke: Arterien = VOM Herzen weg, Venen = ZUM Herzen hin! Im Lungenkreislauf führt die Lungenarterie sauerstoffarmes Blut zur Lunge; Lungenvenen bringen O₂-reiches Blut zurück.',
+      simpleTakeaway: 'Arterie = weg vom Herzen, Vene = hin zum Herzen (egal ob viel oder wenig O₂!).'
+    },
+    {
+      id: 'sm20',
+      part: 'teil2',
+      topic: 'kreislauf',
+      badge: 'Herz-Falle · Systole vs. Diastole',
+      title: 'Anspannungs- und Entspannungsphase des Herzens vertauscht',
+      snippet: '„In der Diastole zieht sich das Herz kräftig zusammen und pumpt das Blut in den Körperkreislauf.“',
+      question: 'Wie arbeiten Systole und Diastole der Druck-Saug-Pumpe zusammen?',
+      simpleQuestion: 'Was ist Systole und was ist Diastole?',
+      options: [
+        { text: 'Systole bedeutet Anspannung mit Blutauswurf, Diastole Entspannung mit Füllung des Herzens.', correct: true },
+        { text: 'In der Systole erschlafft das Herz zur Füllung, in der Diastole pumpt es Blut in die Gefäße.', correct: false },
+        { text: 'Systole beschreibt nur den Lungenkreislauf, Diastole dagegen ausschließlich den Körperkreislauf.', correct: false }
+      ],
+      takeaway: 'Eselsbrücke: „S“ wie „Schieben / Spannung“ → Systole (Anspannungsphase, Blut wird ausgepumpt). Diastole = Entspannungsphase (Herz füllt sich).',
+      simpleTakeaway: 'Systole = anspannen & rauspumpen. Diastole = entspannen & vollaufen lassen!'
+    },
+    {
+      id: 'sm21',
+      part: 'teil2',
+      topic: 'verletzungen',
+      badge: 'Verletzungs-Falle · Gelenkschäden',
+      title: 'Verstauchung (Distorsion) und Verrenkung (Luxation) gleichsetzen',
+      snippet: '„Wenn der Gelenkkopf beim Unfall aus der Pfanne gedrückt wird und ausgekugelt bleibt, spricht man von einer Distorsion.“',
+      question: 'Woran unterscheidest du Distorsion und Luxation sicher?',
+      simpleQuestion: 'Was ist der Unterschied zwischen Verstauchung und Verrenkung?',
+      options: [
+        { text: 'Bei einer Distorsion springt der Gelenkkopf zurück; bei einer Luxation bleibt er ausgerenkt.', correct: true },
+        { text: 'Bei einer Distorsion brechen stets die Gelenkpfanne und der Knochen, bei Luxation nur die Haut.', correct: false },
+        { text: 'Eine Luxation heilt durch schnelles Zurückspringen allein, während Distorsion immer unbeweglich macht.', correct: false }
+      ],
+      takeaway: 'Distorsion (Verstauchung) = Kopf springt raus & ZURÜCK (Kapsel/Band überdehnt). Luxation (Verrenkung) = Kopf bleibt DRAUSSEN → keine Verbindung, Fehlstellung, unbeweglich.',
+      simpleTakeaway: 'Verstauchung = springt wieder rein. Verrenkung = bleibt ausgekugelt & blockiert!'
+    },
+    {
+      id: 'sm22',
+      part: 'teil2',
+      topic: 'verletzungen',
+      badge: 'Präventions-Falle · Unfallursachen',
+      title: 'Fremde Spieler oder Pech für Hauptursache halten',
+      snippet: '„Fast alle Sportverletzungen entstehen durch Fouls anderer Sportler (über 50 %) – eigenes Training hat kaum Einfluss.“',
+      question: 'Was zeigt die Ursachenstatistik im Handout Prävention wirklich?',
+      simpleQuestion: 'Was ist mit Abstand der größte Grund für Sportverletzungen?',
+      options: [
+        { text: 'Eigenes Verhalten und fehlende Fähigkeiten machen mit 48,0 % die Hauptursache aus.', correct: true },
+        { text: 'Fehlverhalten anderer Sportler liegt mit fast 60 % klar vor allen anderen Unfallgründen.', correct: false },
+        { text: 'Wetterbedingungen und fehlerhafte Sportgeräte verursachen über drei Viertel aller Unfälle.', correct: false }
+      ],
+      takeaway: 'Genaue Zahlen (Handout 10): Eigenes Verhalten & fehlende Fähigkeiten 48,0 % · Wettkampf 19,8 % · Fehlverhalten anderer 13,3 % · äußere Umstände 11,6 % · weitere 7,3 %.',
+      simpleTakeaway: 'Fast die Hälfte (48,0 %) liegt an uns selbst! Gegner sind nur 13,3 %.'
+    },
+    {
+      id: 'sm23',
+      part: 'teil2',
+      topic: 'anatomie',
+      badge: 'Faszien-Falle · Rolle & Aufwärmen',
+      title: 'Faszienrolle als Wundermittel & Aufwärm-Ersatz darstellen',
+      snippet: '„Faszienrollen löst wissenschaftlich bewiesen alle Verklebungen, ersetzt das Aufwärmen und hilft besonders stark bei Schmerzen.“',
+      question: 'Welche Einschätzung zur Faszienrolle entspricht den Fakten im Handout?',
+      simpleQuestion: 'Was stimmt bei der Faszienrolle wirklich?',
+      options: [
+        { text: 'Das Lösen von Verklebungen ist nicht gesichert; über verletzte Stellen darf man nicht rollen.', correct: true },
+        { text: 'Kräftiges Rollen direkt über akute Schmerzstellen ersetzt das Aufwärmen fast vollständig.', correct: false },
+        { text: 'Jede Anwendung löst nachweislich alle Verklebungen und wirkt bei allen Menschen identisch gut.', correct: false }
+      ],
+      takeaway: 'Handout 7: Kurzfristig beweglicher ja, aber Wirkung individuell, „Verklebungen lösen“ nicht gesichert, nie mit Gewalt über verletzte Stellen rollen, KEIN Aufwärm-Ersatz!',
+      simpleTakeaway: 'Kein Aufwärm-Ersatz! „Verklebungen lösen“ ist nicht bewiesen – und nie über Verletzungen rollen.'
     }
   ],
 
@@ -2019,6 +2668,448 @@ export const SPORT_DATA = {
       answer: 0,
       explanation: 'Livestreams verbinden räumliche Flexibilität mit direkter Korrektur durch Trainer und Austausch in der Gruppe.',
       simpleExplanation: 'Direktes Feedback vom Trainer und Austausch mit den anderen live!'
+    },
+    {
+      id: 'sq41',
+      part: 'teil2',
+      topic: 'anatomie',
+      category: 'Muskelantagonismus',
+      question: 'Warum arbeiten beim „Gegenspielerprinzip“ (Muskelantagonismus) immer zwei Muskeln bzw. Muskelgruppen zusammen?',
+      simpleQuestion: 'Warum braucht jede Bewegung einen Spieler (Agonist) und einen Gegenspieler (Antagonist)?',
+      options: [
+        'Weil ein Muskel sich nur aktiv zusammenziehen, aber nie selbständig wieder strecken kann',
+        'Weil jeder Muskel zur Hälfte aus passiven Knochenzellen und zur Hälfte aus Bändern besteht',
+        'Weil sich ohne Gegenspieler beide Knochenenden sofort durch Überdehnung vollständig auflösen',
+        'Weil jeweils nur der größere Muskel kontrahieren kann, während kleine Muskeln ganz passiv sind'
+      ],
+      answer: 0,
+      explanation: 'Ein Muskel kann nur ziehen (kontrahieren), nicht aktiv strecken. Deshalb übernimmt der Agonist die Bewegung und der Antagonist entspannt bzw. führt die Gegenbewegung aus.',
+      simpleExplanation: 'Muskeln können sich nur zusammenziehen – für den Rückweg braucht man den Gegenspieler.'
+    },
+    {
+      id: 'sq42',
+      part: 'teil2',
+      topic: 'anatomie',
+      category: 'Muskelantagonismus (Transfer)',
+      question: 'Beim Armbeugen (Bizeps-Curl) verkürzt sich der Bizeps aktiv, während der Trizeps nachgibt. Welche Rollenverteilung liegt hier vor?',
+      simpleQuestion: 'Wenn du den Arm beugst: Wer ist Agonist und wer ist Antagonist?',
+      options: [
+        'Der Bizeps arbeitet als Agonist (Spieler), der Trizeps entspannt als Antagonist.',
+        'Der Trizeps zieht sich als Agonist zusammen, während der Bizeps das Gelenk streckt.',
+        'Beide Muskeln agieren isometrisch als passiver Stützapparat ohne sichtbare Beugung.',
+        'Der Bizeps drückt aktiv den Unterarm nach unten, sobald der Trizeps die Sehne spannt.'
+      ],
+      answer: 0,
+      explanation: 'Agonist = der Muskel, der die Bewegung durch aktives Zusammenziehen ausführt (hier Bizeps); Antagonist = der Muskel, der durch Entspannen die Bewegung zulässt (Trizeps).',
+      simpleExplanation: 'Beim Armbeugen zieht der Bizeps (Agonist), der Trizeps lässt locker (Antagonist).'
+    },
+    {
+      id: 'sq43',
+      part: 'teil2',
+      topic: 'anatomie',
+      category: 'Bewegungsapparat',
+      question: 'Welchen Anteil an der Körpermasse machen Skelett (über 200 Knochen) und Skelettmuskulatur (rund 400 Muskeln) ungefähr aus?',
+      simpleQuestion: 'Wie viel Prozent vom Körpergewicht sind Knochen und wie viel Muskeln?',
+      options: [
+        'Knochen ca. 10–15 %, Skelettmuskulatur ca. 40–65 %',
+        'Knochen ca. 40–65 %, Skelettmuskulatur ca. 10–15 %',
+        'Knochen ca. 30–35 %, Skelettmuskulatur ca. 20–25 %',
+        'Knochen ca. 5–8 %, Skelettmuskulatur ca. 75–85 %'
+      ],
+      answer: 0,
+      explanation: 'Handout 6: Passiver BA (>200 Knochen) = 10–15 % der Körpermasse; aktiver BA (~400 Skelettmuskeln) = 40–65 % der Körpermasse.',
+      simpleExplanation: 'Knochen ca. 10–15 % und Muskeln ca. 40–65 % der Körpermasse!'
+    },
+    {
+      id: 'sq44',
+      part: 'teil2',
+      topic: 'anatomie',
+      category: 'Gelenkaufbau',
+      question: 'Wie wird der gefäßlose und nicht durchblutete Gelenkknorpel ernährt – und welche Struktur produziert diesen Stoff?',
+      simpleQuestion: 'Woher bekommt der Knorpel im Gelenk seine Nährstoffe?',
+      options: [
+        'Durch die Gelenkflüssigkeit aus der inneren Schicht der Gelenkkapsel',
+        'Über feine Blutgefäße direkt aus den angrenzenden Gelenkbändern',
+        'Über elastische Sehnenscheiden entlang der äußeren Knochenhaut',
+        'Durch direkte Sauerstoffdiffusion aus der umliegenden Skelettmuskulatur'
+      ],
+      answer: 0,
+      explanation: 'Handout 6 (Hüftgelenk): Die innere Schicht der Gelenkkapsel sondert Gelenkflüssigkeit ab; sie schmiert die Gelenkfläche und ernährt den gefäßlosen Knorpel.',
+      simpleExplanation: 'Die innere Gelenkkapsel bildet Gelenkflüssigkeit – die schmiert und ernährt den Knorpel.'
+    },
+    {
+      id: 'sq45',
+      part: 'teil2',
+      topic: 'anatomie',
+      category: 'Gelenk-Hilfsstrukturen',
+      question: 'Welche konkrete Aufgabe erfüllen Menisken und welche erfüllen Schleimbeutel im Bewegungsapparat?',
+      simpleQuestion: 'Wofür sind Menisken und wofür sind Schleimbeutel da?',
+      options: [
+        'Menisken federn Stöße zum Knorpelschutz ab; Schleimbeutel puffern zwischen Knochen & Sehnen.',
+        'Menisken verbinden Knochen aktiv mit Muskeln; Schleimbeutel bestimmen den Bewegungsradius.',
+        'Menisken sondern direkt Sauerstoff im Blut ab; Schleimbeutel speichern elastische Faszienkraft.',
+        'Menisken umhüllen parallel verlaufende Muskelfasern; Schleimbeutel ersetzen den Gelenkknorpel.'
+      ],
+      answer: 0,
+      explanation: 'Menisken = scheiben-/ringförmige Knorpelscheiben als Stoßdämpfer (schonen Knorpel); Schleimbeutel = flüssigkeitsgefüllte Säckchen, minimieren Reibung zwischen Knochen & Sehnenansätzen.',
+      simpleExplanation: 'Menisken federn Stöße ab; Schleimbeutel polstern zwischen Knochen und Sehnen.'
+    },
+    {
+      id: 'sq46',
+      part: 'teil2',
+      topic: 'anatomie',
+      category: 'Feinbau Skelettmuskel',
+      question: 'Welche Aussage zum Feinbau und zur Klassifizierung eines Skelettmuskels trifft laut Handout genau zu?',
+      simpleQuestion: 'Wie ist ein Skelettmuskel aufgebaut und wie teilt man Muskeln ein?',
+      options: [
+        'Faserbündel enthalten Fasern, Faszien & Blutgefäße; Muskeln sind ein-/mehrbauchig oder mehrköpfig.',
+        'Faserbündel bestehen ausschließlich aus festen Gelenkbändern und sind grundsätzlich stets zweiköpfig.',
+        'Muskeln schließen über stark dehnbare Sehnen an Knochen an und besitzen keine eigenen Blutgefäße.',
+        'Ein einzelnes Faserbündel endet bereits in der Mitte des Muskels ohne umhüllende Bindegewebsschicht.'
+      ],
+      answer: 0,
+      explanation: 'Handout 6: Muskelfaserbündel (ganze Länge) aus parallelen Fasern, von Faszien umhüllt, kleine Blutgefäße, kaum dehnbare Sehnen. Klassifizierung: einbauchig, mehrbauchig, mehrköpfig.',
+      simpleExplanation: 'Faserbündel (mit Fasern, Faszien, Blutgefäßen) + kaum dehnbare Sehnen; ein-/mehrbauchig/mehrköpfig.'
+    },
+    {
+      id: 'sq47',
+      part: 'teil2',
+      topic: 'anatomie',
+      category: 'Kontraktionsformen',
+      question: 'Beim Krafttraining hältst du eine Kugel ruhig auf Schulterhöhe, beugst dann den Arm nach oben und senkst sie langsam ab. In welcher Reihenfolge arbeiten die Muskeln?',
+      simpleQuestion: 'Erst Kugel ruhig halten, dann heben, dann langsam senken – welche Reihenfolge?',
+      options: [
+        'Isometrisch → Konzentrisch → Exzentrisch',
+        'Konzentrisch → Exzentrisch → Isometrisch',
+        'Exzentrisch → Isometrisch → Konzentrisch',
+        'Isometrisch → Exzentrisch → Konzentrisch'
+      ],
+      answer: 0,
+      explanation: 'Ruhig halten (Länge bleibt gleich) = isometrisch; Anheben (Verkürzung) = konzentrisch; langsames Abbremsen nach unten (Verlängerung unter Spannung) = exzentrisch.',
+      simpleExplanation: 'Halten = isometrisch · Heben = konzentrisch · langsam Senken = exzentrisch!'
+    },
+    {
+      id: 'sq48',
+      part: 'teil2',
+      topic: 'anatomie',
+      category: 'Dehnungs-Verkürzungs-Zyklus',
+      question: 'Warum sollte der Übergang zwischen exzentrischem Ausholen und konzentrischem Absprung beim Basketball-Sprungwurf möglichst kurz sein?',
+      simpleQuestion: 'Warum muss der Umkehrpunkt beim Sprungwurf (DVZ) schön kurz sein?',
+      options: [
+        'Damit die gespeicherte elastische Energie im Dehnungs-Verkürzungs-Zyklus genutzt wird',
+        'Damit sich der Quadrizeps am tiefsten Punkt vollständig entspannen und lockern kann',
+        'Damit zwischen den Muskelfasern möglichst viel Gelenkflüssigkeit gebildet werden kann',
+        'Damit sich die Ansatz- und Ursprungspunkte erst nach der Landung einander annähern'
+      ],
+      answer: 0,
+      explanation: 'Handout 7 (DVZ): Schnelle Dehnung (exzentrisch) → kurzer Übergang → Verkürzung (konzentrisch). Ein kurzer Übergang verhindert den Verlust der gespeicherten elastischen Energie.',
+      simpleExplanation: 'Sonst verpufft die gespeicherte Feder-Energie (Dehnungs-Verkürzungs-Zyklus)!'
+    },
+    {
+      id: 'sq49',
+      part: 'teil2',
+      topic: 'anatomie',
+      category: 'Faszien Aufbau',
+      question: 'Welche beiden Hauptfasertypen bilden zusammen mit der Grundsubstanz Faszien – und wofür sorgt jeder Typ?',
+      simpleQuestion: 'Welche zwei Fasern stecken in Faszien und was machen sie?',
+      options: [
+        'Kollagen sorgt vor allem für Zugfestigkeit; Elastin für Verformung und Rückstellung.',
+        'Elastin verleiht starre Knochenhärte; Kollagen verhindert jedes Gleiten zwischen Schichten.',
+        'Kollagen leitet Sauerstoff durch Gelenke; Elastin blockiert sämtliche Sinnesrezeptoren.',
+        'Faszien bestehen ausschließlich aus reinen Muskelfasern ohne zusätzliche Bindegewebsanteile.'
+      ],
+      answer: 0,
+      explanation: 'Handout 7: Kollagen = Zugfestigkeit; Elastin = elastische Verformung & Rückstellung. Faszien geben Form/Halt, ermöglichen Gleiten & enthalten Sinnesrezeptoren.',
+      simpleExplanation: 'Kollagen = reißfest (Zugfestigkeit) · Elastin = dehnbar & federt zurück!'
+    },
+    {
+      id: 'sq50',
+      part: 'teil2',
+      topic: 'anatomie',
+      category: 'Faszienrolle',
+      question: 'Welche Aussage zur Wirkung und sicheren Anwendung der Faszienrolle entspricht exakt dem Handout?',
+      simpleQuestion: 'Was bringt die Faszienrolle wirklich – und worauf musst du achten?',
+      options: [
+        'Sie kann kurzfristig Beweglichkeit fördern, ersetzt aber niemals Aufwärmen oder Training.',
+        'Sie löst wissenschaftlich bewiesen jede Verklebung und spart vielseitiges Aufwärmen komplett ein.',
+        'Starkes Rollen über akut verletzte Regionen beschleunigt die Durchblutung ohne Schmerzrisiko.',
+        'Ihre Wirkung bleibt unabhängig von Anwendung und Trainingszustand bei allen Personen gleich stark.'
+      ],
+      answer: 0,
+      explanation: 'Handout 7: Kurzfristig beweglicher ja, aber Wirkung individuell, „Verklebungen lösen“ nicht gesichert, nicht über verletzte Stellen rollen, nur Ergänzung!',
+      simpleExplanation: 'Sie macht kurz beweglicher, ersetzt aber kein Aufwärmen – und nie über Verletzungen rollen!'
+    },
+    {
+      id: 'sq51',
+      part: 'teil2',
+      topic: 'kreislauf',
+      category: 'Atmung & Gasaustausch',
+      question: 'In welcher Reihenfolge strömt die Atemluft – und wie gelangt der Sauerstoff in das Blut?',
+      simpleQuestion: 'Welchen Weg nimmt die Luft – und wie kommt der Sauerstoff ins Blut?',
+      options: [
+        'Nase/Mund → Luftröhre → 2 Hauptbronchien → Lungenbläschen (Diffusion ins Kapillarnetz)',
+        'Nase/Mund → zwei Hauptbronchien → Luftröhre → Herzscheidewand (aktive Pumpe ins Blut)',
+        'Luftröhre → Lungenarterie → Lungenbläschen → linke Herzkammer (Osmose ins Gewebe)',
+        'Nase/Mund → Speiseröhre → feine Verzweigungen → Brustbein (Filterung durch Schleimbeutel)'
+      ],
+      answer: 0,
+      explanation: 'Handout 8: Nase/Mund → Luftröhre → zwei Hauptbronchien → feine Verzweigungen → traubenförmige Lungenbläschen → Gasaustausch durch Diffusion ins Kapillarnetz.',
+      simpleExplanation: 'Nase/Mund → Luftröhre → Hauptbronchien → Lungenbläschen → per Diffusion ins Blut!'
+    },
+    {
+      id: 'sq52',
+      part: 'teil2',
+      topic: 'kreislauf',
+      category: 'Atemmechanik',
+      question: 'Was passiert bei der Bauchatmung während des Einatmens im Vergleich zur Brustatmung?',
+      simpleQuestion: 'Wie funktioniert die Bauchatmung beim Einatmen im Unterschied zur Brustatmung?',
+      options: [
+        'Bauchatmung: Zwerchfell kontrahiert & flacht ab · Brustatmung: Zwischenrippenmuskeln heben Rippen',
+        'Bauchatmung: Zwerchfell wölbt sich hoch · Brustatmung: Zwischenrippenmuskeln senken die Rippen ab',
+        'Bauchatmung: Rippen heben sich passiv an · Brustatmung: Zwerchfell zieht sich kraftvoll nach unten',
+        'Bauchatmung: Luft strömt beim Entspannen ein · Brustatmung: Brustraum verkleinert sich beim Einatmen'
+      ],
+      answer: 0,
+      explanation: 'Bei beiden Atemformen vergrößert sich beim Einatmen der Brustraum: Bauchatmung über Kontraktion/Senken des Zwerchfells, Brustatmung über Anheben der Rippen durch Zwischenrippenmuskeln.',
+      simpleExplanation: 'Bauchatmung: Zwerchfell zieht nach unten. Brustatmung: Rippen gehen hoch!'
+    },
+    {
+      id: 'sq53',
+      part: 'teil2',
+      topic: 'kreislauf',
+      category: 'Aufbau des Herzens',
+      question: 'Wie ist das menschliche Herz aufgebaut und nach welchem physikalischen Prinzip arbeitet es?',
+      simpleQuestion: 'Wie ist das Herz aufgebaut und wie pumpt es das Blut?',
+      options: [
+        'Hohlmuskel mit Herzscheidewand (2 Hälften mit je Vorhof & Kammer), arbeitet als Druck-Saug-Pumpe',
+        'Knöcherne Kammer ohne Trennwand, die ausschließlich durch Bauchatmung passiv Blut bewegt',
+        'Dreikammeriger Bindegewebssack mit gemeinsamer Vorkammer, der Blut nur über Schwerkraft verteilt',
+        'Elastischer Faszienring ohne Muskelanteil, der das Blut über feine Sehnen in den Körper zieht'
+      ],
+      answer: 0,
+      explanation: 'Handout 8: Hohlmuskel, durch Herzscheidewand in rechte & linke Hälfte (je Vorhof + Herzkammer) geteilt; arbeitet als Druck-Saug-Pumpe.',
+      simpleExplanation: 'Hohlmuskel mit Trennwand, 2 Hälften (je Vorhof + Kammer) – funktioniert wie eine Druck-Saug-Pumpe!'
+    },
+    {
+      id: 'sq54',
+      part: 'teil2',
+      topic: 'kreislauf',
+      category: 'Herzphasen',
+      question: 'Was unterscheidet die Systole von der Diastole während eines Herzschlags?',
+      simpleQuestion: 'Was macht das Herz in der Systole und was in der Diastole?',
+      options: [
+        'Systole: Anspannungsphase (pumpt Blut aus) · Diastole: Entspannungsphase (füllt sich)',
+        'Systole: Entspannungsphase (füllt sich) · Diastole: Anspannungsphase (pumpt Blut aus)',
+        'Systole: Austausch von O₂ in der Lunge · Diastole: Wärmeabgabe über die Körperhaut',
+        'Systole: Ruhepuls von 60 Schlägen · Diastole: Anstieg der Frequenz auf das Dreifache'
+      ],
+      answer: 0,
+      explanation: 'Handout 8: In der Systole (Anspannungsphase) pumpt das Herz Blut aus, in der Diastole (Entspannungsphase) füllt es sich wieder mit Blut.',
+      simpleExplanation: 'Systole = anspannen & Blut rauspumpen · Diastole = entspannen & füllen!'
+    },
+    {
+      id: 'sq55',
+      part: 'teil2',
+      topic: 'kreislauf',
+      category: 'Blutgefäße (Klausur-Klassiker)',
+      question: 'Welche Aussage zur Unterscheidung von Arterien und Venen stimmt für BEIDE Blutkreisläufe?',
+      simpleQuestion: 'Arterie oder Vene – was stimmt wirklich immer?',
+      options: [
+        'Arterien führen vom Herzen weg (auch die Lungenarterie mit O₂-armem Blut); Venen zum Herzen hin.',
+        'Arterien leiten grundsätzlich immer sauerstoffreiches Blut durch den Körper und die Lunge zurück.',
+        'Venen transportieren ausschließlich Abfallstoffe vom Herzen weg direkt in die arbeitende Muskulatur.',
+        'Im Lungenkreislauf führen alle Venen von der rechten Herzhälfte weg direkt zu den Lungenbläschen.'
+      ],
+      answer: 0,
+      explanation: 'Die Definition richtet sich nach der Flussrichtung: Arterien = vom Herzen weg, Venen = zum Herzen hin! Daher hat die Lungenarterie sauerstoffarmes, die Lungenvene sauerstoffreiches Blut.',
+      simpleExplanation: 'Arterie = weg vom Herzen, Vene = hin zum Herzen (immer – auch im Lungenkreislauf!).'
+    },
+    {
+      id: 'sq56',
+      part: 'teil2',
+      topic: 'kreislauf',
+      category: 'Lungen- & Körperkreislauf',
+      question: 'Welchen exakten Weg nimmt ein Blutteilchen, nachdem es in den Lungenbläschen frischen Sauerstoff aufgenommen hat?',
+      simpleQuestion: 'Wohin fließt das frische Blut aus der Lunge zuerst, bevor es in die Muskeln kommt?',
+      options: [
+        'Über Lungenvenen in die linke Herzhälfte und von dort in den Körperkreislauf',
+        'Über die Lungenarterie in die rechte Herzhälfte und direkt zurück in den Körper',
+        'Über Körpervenen direkt in die arbeitenden Muskeln ohne erneute Herzpassage',
+        'Über die Luftröhre direkt in den passiven Bewegungsapparat und Gelenkknorpel'
+      ],
+      answer: 0,
+      explanation: 'Lungenkreislauf-Rückweg: Lunge → Lungenvenen → linke Herzhälfte → Körperkreislauf zu Organen und Muskeln.',
+      simpleExplanation: 'Aus der Lunge über Lungenvenen in die linke Herzhälfte → ab in die Muskeln!'
+    },
+    {
+      id: 'sq57',
+      part: 'teil2',
+      topic: 'kreislauf',
+      category: 'Herzfrequenz & Anpassung',
+      question: 'Wie verändert sich die Herzfrequenz bei sportlicher Belastung – und welchen Zweck erfüllt das Zusammenspiel von Atmung und Kreislauf?',
+      simpleQuestion: 'Wie hoch steigt der Puls beim Sport ungefähr – und warum atmen wir schneller?',
+      options: [
+        'Anstieg von ca. 60–80/min auf bis zu 3-fach, um Muskeln schneller mit O₂ & Energie zu versorgen',
+        'Abfall unter 40 Schläge/min, damit der Gelenkknorpel langsamer und energiesparender ernährt wird',
+        'Konstant bei 60–80 Schlägen/min, während nur die Bauchatmung den gesamten CO₂-Ausstoß regelt',
+        'Verdoppelung nur im Körperkreislauf, während der Lungenkreislauf bei Belastung kurz pausiert'
+      ],
+      answer: 0,
+      explanation: 'Handout 8: Ruhe-HF ca. 60–80 Schläge/min, Anstieg bei Sport bis aufs Dreifache, damit arbeitende Muskeln schnell mit O₂ und Nährstoffen versorgt und CO₂ abtransportiert werden.',
+      simpleExplanation: 'Puls (Ruhe 60–80/min) steigt bis aufs 3-Fache → mehr O₂ und Energie für die Muskeln!'
+    },
+    {
+      id: 'sq58',
+      part: 'teil2',
+      topic: 'kreislauf',
+      category: 'Wärmeaustausch',
+      question: 'Welche Rolle übernimmt das Blut neben dem Sauerstofftransport beim Thema Wärmeaustausch während des Sports?',
+      simpleQuestion: 'Wie hilft das Blut dem Körper, beim Sport nicht zu überhitzen?',
+      options: [
+        'Es verteilt Wärme gleichmäßig und leitet überschüssige Muskelwärme zur Kühlung an die Haut.',
+        'Es leitet zusätzliche Muskelwärme in das Knochenmark, um die Gelenkflüssigkeit zu erwärmen.',
+        'Es speichert Wärme in der rechten Herzkammer und stoppt jede Abgabe über die Körperoberfläche.',
+        'Es verlagert bei Hitze das gesamte Blut in die Faszien, sodass weniger Sauerstoff verbraucht wird.'
+      ],
+      answer: 0,
+      explanation: 'Handout 8: Blut verteilt Wärme gleichmäßig, hält die Körpertemperatur konstant und transportiert zusätzliche Muskelwärme zur Haut zur Kühlung.',
+      simpleExplanation: 'Das Blut bringt extra Muskelwärme zur Haut – dort wird der Körper gekühlt.'
+    },
+    {
+      id: 'sq59',
+      part: 'teil2',
+      topic: 'verletzungen',
+      category: 'Verletzungsstatistik & Auslöser',
+      question: 'Wie verteilen sich Sportverletzungen ungefähr auf die Körperregionen – und was ist das Grundmerkmal akuter Sportverletzungen?',
+      simpleQuestion: 'Welche Körperteile trifft es am häufigsten und wie entstehen akute Verletzungen?',
+      options: [
+        '50 % Beine, 25 % Arme, 25 % Rest; ausgelöst durch einmalige äußere Gewalteinwirkung',
+        '50 % Kopf, 30 % Rücken, 20 % Beine; verursacht ausschließlich durch jahrelange Abnutzung',
+        '75 % Arme, 15 % Beine, 10 % Rest; ausgelöst nur durch unzureichendes Faszientraining',
+        '60 % Hände, 20 % Schulter, 20 % Knie; entstehen ganz ohne erkennbare äußere Einwirkung'
+      ],
+      answer: 0,
+      explanation: 'Handout 9: 50 % Beine, 25 % Arme, 25 % Rest · einmalige äußere Gewalteinwirkung (Ursachen u. a. Fehleinschätzung, Technik, Müdigkeit, Ausrüstung, Klima).',
+      simpleExplanation: '50 % Beine, 25 % Arme, 25 % Rest – durch eine einmalige äußere Gewalteinwirkung.'
+    },
+    {
+      id: 'sq60',
+      part: 'teil2',
+      topic: 'verletzungen',
+      category: 'Prellung (Kontusion)',
+      question: 'Was geschieht im Gewebe bei einer Prellung (Kontusion) – und welche Besonderheit tritt bei einer Knochenprellung auf?',
+      simpleQuestion: 'Was passiert genau bei einer Prellung (Kontusion)?',
+      options: [
+        'Gewebe wird gegen Knochen gedrückt (Gefäßrisse/Bluterguss); beim Knochen Blut unter Knochenhaut.',
+        'Der Gelenkkopf rutscht komplett aus der Gelenkpfanne heraus und bleibt dort dauerhaft fixiert.',
+        'Abrupte Muskelüberdehnung zerreißt tiefere Muskelfasern ganz ohne äußere Gewalteinwirkung.',
+        'Gebrochene Knochenenden durchstoßen durch plötzliche Sturzbelastung die unverletzte Körperhaut.'
+      ],
+      answer: 0,
+      explanation: 'Handout 9 (Kontusion): Direkte Gewalteinwirkung, kleine Gefäßrisse → Bluterguss (schmerzhafte Schwellung/Blaufärbung); bei Knochen: Blut zwischen Knochen und Knochenhaut.',
+      simpleExplanation: 'Gewebe wird auf Knochen gedrückt → Bluterguss (bei Knochen: Blut zwischen Knochen & Knochenhaut).'
+    },
+    {
+      id: 'sq61',
+      part: 'teil2',
+      topic: 'verletzungen',
+      category: 'Distorsion vs. Luxation',
+      question: 'Welches Verletzungsbild passt zu folgendem Fall: Sturz beim Handball, Gelenkkopf bleibt dauerhaft aus der Pfanne gedrückt, Gelenk ist unbeweglich?',
+      simpleQuestion: 'Gelenkkopf bleibt ausgekugelt, Fehlstellung & nicht mehr bewegbar – welche Verletzung ist das?',
+      options: [
+        'Verrenkung (Luxation) – oft mit Begleitverletzungen von Gelenkkapsel oder Bändern',
+        'Verstauchung (Distorsion) – Gelenkkopf springt sofort wieder in seine normale Position',
+        'Muskelzerrung (Distension) – rein muskuläre Störung ohne jegliche Gelenkbeteiligung',
+        'Prellung (Kontusion) – Blut tritt lediglich zwischen Knochen und Knochenhaut aus'
+      ],
+      answer: 0,
+      explanation: 'Handout 9: Bei Luxation besteht keine Verbindung mehr zwischen den Knochenenden, starke Schmerzen, Fehlstellung und aufgehobene Gelenkbeweglichkeit.',
+      simpleExplanation: 'Verrenkung (Luxation)! Der Gelenkkopf bleibt draußen und blockiert das Gelenk.'
+    },
+    {
+      id: 'sq62',
+      part: 'teil2',
+      topic: 'verletzungen',
+      category: 'Knochenbruch (Fraktur)',
+      question: 'Wie unterscheidet man einen geschlossenen von einem offenen Knochenbruch – und welche typischen Frakturzeichen nennt das Handout?',
+      simpleQuestion: 'Offener vs. geschlossener Bruch – und woran erkennt man einen Knochenbruch?',
+      options: [
+        'Offen: Knochen durchstößt Haut; Zeichen: unnatürliche Stellung, Abweichung & Reibegeräusche.',
+        'Offen: Gelenk springt zurück; Zeichen: leichtes Jucken der Haut ohne sichtbare Schwellung.',
+        'Geschlossen: Knochenende ragt heraus; Zeichen: normale Gelenkbeweglichkeit ohne Schmerzen.',
+        'Geschlossen: nur Faszien reißen ab; Zeichen: verstärkte Elastizität und leises Knacken beim Dehnen.'
+      ],
+      answer: 0,
+      explanation: 'Handout 9: Geschlossen (Haut bleibt unverletzt) vs. offen (Knochenenden durchstoßen Haut); Zeichen: unnatürliche Stellung, tastbare Knochenabweichungen, Reibegeräusche, starke Schmerzen.',
+      simpleExplanation: 'Offen = Knochen durchstößt Haut! Typisch: Fehlstellung, Abweichung tastbar, Reibegeräusche.'
+    },
+    {
+      id: 'sq63',
+      part: 'teil2',
+      topic: 'verletzungen',
+      category: 'Zerrungen & Risse',
+      question: 'Wie entstehen Zerrungen bzw. Risse (Distension / Ruptur) und wie äußert sich speziell eine Muskelzerrung?',
+      simpleQuestion: 'Wie passiert eine Zerrung/Riss und woran merkt man sie?',
+      options: [
+        'Durch abrupte kurze Überdehnung (ruckartige Bewegung) → feinste Einrisse, Funktionsstörung & Schwellung',
+        'Durch langsames isometrisches Halten im Training → erhöhte Belastbarkeit und schmerzfreie Dehnung',
+        'Durch direkten Schlag auf den Schienbeinknochen → Gelenkkopf springt aus der Hüftpfanne heraus',
+        'Durch zu langes Aufwärmen vor dem Wettkampf → übermäßige Bildung von Gelenkflüssigkeit im Spalt'
+      ],
+      answer: 0,
+      explanation: 'Handout 9: Abrupte, kurze Überdehnung (plötzliche ruckartige Bewegung) → feinste Einrisse in Faserstrukturen; bei Muskelzerrung gestörte Muskelfunktion & Schwellung.',
+      simpleExplanation: 'Plötzliche ruckartige Überdehnung → feine Faserrisse, Schwellung & gestörte Muskelfunktion!'
+    },
+    {
+      id: 'sq64',
+      part: 'teil2',
+      topic: 'verletzungen',
+      category: 'Ursachenstatistik Prävention',
+      question: 'Welche Rangfolge nennt Handout 10 bei den Hauptursachen für Sportverletzungen exakt?',
+      simpleQuestion: 'Welche Unfallursachen stehen in der Statistik ganz oben?',
+      options: [
+        'Eigenes Verhalten/Fähigkeiten (48,0 %), Wettkampf (19,8 %), Fehlverhalten anderer (13,3 %)',
+        'Fehlverhalten anderer (48,0 %), äußere Umstände (31,5 %), eigenes Verhalten (13,3 %)',
+        'Mängel an Sportgeräten (48,0 %), Wetter (19,8 %), Wettkampfsituationen (13,3 %)',
+        'Wettkampfsituationen (52,0 %), fehlendes Faszienrollen (24,5 %), eigenes Verhalten (11,6 %)'
+      ],
+      answer: 0,
+      explanation: 'Handout 10: Eigenes Verhalten & fehlende Fähigkeiten 48,0 % · Wettkampfsituationen 19,8 % · Fehlverhalten anderer 13,3 % · äußere Umstände 11,6 % · weitere Gründe 7,3 %.',
+      simpleExplanation: 'Platz 1: Eigenes Verhalten/Fähigkeiten (48,0 %) · Platz 2: Wettkampf (19,8 %) · Platz 3: Andere (13,3 %).'
+    },
+    {
+      id: 'sq65',
+      part: 'teil2',
+      topic: 'verletzungen',
+      category: 'Prävention & Verantwortung',
+      question: 'Welche Maßnahmen schützen praktisch vor Verletzungen – und wie verteilt sich dabei die Verantwortung nach Alter?',
+      simpleQuestion: 'Wie beugt man Verletzungen am besten vor – und wer trägt die Verantwortung?',
+      options: [
+        'Kondition, Balancegeräte, Aufwärmen, Limit beachten; bei Kindern haften Trainer, später Eigenverantwortung.',
+        'Ausschließlich häufiges Faszienrollen mit starkem Druck; ab der Grundschule volle Eigenverantwortung.',
+        'Vollständiger Verzicht auf koordinatives Training; nur der Hallenwart trägt bei Wettkämpfen Verantwortung.',
+        'Nur strengeres Regelwerk im Erwachsenenalter, während Aufwärmen bei Jugendlichen keinen Schutzeffekt hat.'
+      ],
+      answer: 0,
+      explanation: 'Handout 10: Kondition, Koordination (Balancegeräte), Aufwärmen, Limit kennen + Geräte/Fair Play. Bei Kindern Hauptverantwortung bei Trainern/Lehrkräften, später wachsende Eigenverantwortung.',
+      simpleExplanation: 'Kondition, Gleichgewicht, Aufwärmen & eigenes Limit + sichere Halle. Bei Kindern: Trainer/Lehrer!'
+    },
+    {
+      id: 'sq66',
+      part: 'teil2',
+      topic: 'verletzungen',
+      category: 'Kopfbälle beim Fußball',
+      question: 'Was zeigen Studien zu Kopfbällen beim Fußball – und was empfiehlt der DFB speziell fürs Kindertraining?',
+      simpleQuestion: 'Was sagt die Wissenschaft zu Kopfbällen und was rät der DFB für Kinder?',
+      options: [
+        'Kurzfristige Einbußen meist in 24 h reversibel, Langzeitfolgen unklar; DFB rät zu Luftballons & Nackentraining.',
+        'Langzeitschäden sind schon nach einem Kopfball sicher nachgewiesen; DFB verbietet jedes Kopfballtraining.',
+        'Kopfballstöße stärken Kinderknochen ohne jedes Risiko; UEFA empfiehlt maximalen Balldruck ab U8.',
+        'Kinder sind wegen besonders dicker Nackenmuskeln kaum betroffen und brauchen nur normale Erwachsenenbälle.'
+      ],
+      answer: 0,
+      explanation: 'Handout 10: Kurzfristige kognitive Einbußen/Erregungsleitungsstörungen meist nach 24 h reversibel, Langzeitfolgen unzureichend erforscht; UEFA/DFB: passende Ballgröße/Druck, wenig Kopfbälle, Nacken stärken, Luftballons.',
+      simpleExplanation: 'Kurzfristige Folgen meist nach 24 h weg, Langzeit unklar. DFB: kleinere/weichere Bälle, Luftballons & Nackentraining!'
     }
   ],
 
@@ -2248,6 +3339,126 @@ export const SPORT_DATA = {
         'Verallgemeinern („Alle Jungen spielen Fußball, Mädchen machen keinen Sport“ → sofort Punktabzug!)',
         'Die Mitte der Grafik (Gemeinsamkeiten beider Geschlechter!) übersehen',
         'Nicht erwähnen, dass größere Begriffe höhere Wichtigkeit bedeuten'
+      ]
+    },
+    {
+      id: 'bewegungsanalyse',
+      part: 'teil2',
+      operator: 'Bewegungsanalyse (Anatomie)',
+      title: 'Bewegungsapparat, Kontraktion, DVZ & Herz-Kreislauf erklären',
+      definition: 'Eine sportliche Bewegung anatomisch und physiologisch zerlegen: aktive/passive Strukturen, Muskelantagonismus, Kontraktionsformen und Anpassung von Atmung & Herz-Kreislauf.',
+      simpleDefinition: 'Schritt für Schritt zeigen, welche Muskeln, Gelenke und Kreislauf-Prozesse bei einer Bewegung ablaufen.',
+      vpHint: 'Teil 2 Klassiker (8–12 VP)',
+      steps: [
+        {
+          num: '1',
+          name: 'Aktiver vs. Passiver BA & Antagonismus benennen',
+          mustHave: [
+            'Passiver BA (Stützapparat: >200 Knochen / 10–15 %, Gelenke, Knorpel, Bänder, Menisken/Bandscheiben) vs. aktiver BA (~400 Muskeln / 40–65 %, Sehnen, Faszien, Sehnenscheiden, Schleimbeutel)',
+            'Muskelantagonismus (Gegenspielerprinzip) erklären: Muskel kann nur kontrahieren, nie selbständig strecken → Agonist (Spieler) vs. Antagonist (Gegenspieler)'
+          ],
+          simpleMustHave: [
+            'Passiv (Knochen/Bänder/Knorpel) vs. Aktiv (Muskeln/Sehnen/Faszien/Schleimbeutel) unterscheiden',
+            'Gegenspielerprinzip: Agonist zieht, Antagonist lässt locker + macht Gegenbewegung'
+          ]
+        },
+        {
+          num: '2',
+          name: 'Kontraktionsformen & DVZ auf Bewegung anwenden',
+          mustHave: [
+            'Isometrisch (statisch: Spannung, gleiche Länge), Konzentrisch (überwindend: Verkürzung, Ansatz & Ursprung nähern sich), Exzentrisch (nachgebend: aktiv länger & bremsend)',
+            'Dehnungs-Verkürzungs-Zyklus (z. B. Basketball-Sprungwurf): exzentrisches Ausholen → kurzer Übergang (elastische Energie!) → konzentrischer Absprung'
+          ],
+          simpleMustHave: [
+            'Isometrisch = halten · Konzentrisch = heben/springen · Exzentrisch = bremsen/ausholen',
+            'Beim Sprungwurf (DVZ): kurzer Übergang speichert elastische Energie!'
+          ]
+        },
+        {
+          num: '3',
+          name: 'Atmung, Herz-Kreislauf & Thermoregulation verknüpfen',
+          mustHave: [
+            'Atemweg + Diffusion in den Lungenbläschen (O₂ rein, CO₂ raus); Bauchatmung (Zwerchfell) & Brustatmung (Zwischenrippenmuskeln)',
+            'Doppelter Kreislauf: Lungenkreislauf (rechts → Lungenarterie → Lunge → Lungenvenen → links) & Körperkreislauf (links → Muskeln → Venen → rechts); Systole (auspumpen) / Diastole (füllen)',
+            'Belastungsanpassung: Atem- & Herzfrequenz steigen (von ca. 60–80/min bis aufs Dreifache), Blut transportiert extra Muskelwärme zur Kühlung zur Haut'
+          ],
+          simpleMustHave: [
+            'O₂ geht in Lungenbläschen per Diffusion ins Blut; Arterie = weg vom Herzen, Vene = hin zum Herzen',
+            'Systole pumpt aus, Diastole füllt; Puls steigt bis 3× und Blut kühlt über die Haut'
+          ]
+        }
+      ],
+      phrases: [
+        {
+          label: 'Dehnungs-Verkürzungs-Zyklus',
+          text: 'Beim Basketball-Sprungwurf arbeitet die Oberschenkelvorderseite zunächst exzentrisch-bremsend unter Spannung, bevor nach einem möglichst kurzen Umkehrpunkt die konzentrische Verkürzung des Quadrizeps folgt und gespeicherte elastische Energie den Absprung verstärkt.',
+          simpleText: 'Beim Ausholen arbeitet der Oberschenkel exzentrisch unter Spannung; danach folgt nach kurzem Übergang der konzentrische Absprung mit extra Federkraft.'
+        },
+        {
+          label: 'Blutfluss Lunge & Körper',
+          text: 'In der Systole pumpt das Herz sauerstoffarmes Blut aus der rechten Herzhälfte über die Lungenarterie zur Lunge, wo durch Diffusion CO₂ abgegeben und O₂ aufgenommen wird; über Lungenvenen gelangt es links zurück in den Körperkreislauf.',
+          simpleText: 'In der Systole pumpt die rechte Herzhälfte O₂-armes Blut über die Lungenarterie zur Lunge; über Lungenvenen kommt es O₂-reich links zurück in den Körper.'
+        }
+      ],
+      killers: [
+        'Behaupten, ein Muskel könne sich selbst aktiv strecken (immer Antagonismus nennen!)',
+        'Arterien pauschal als „sauerstoffreich“ definieren (Lungenarterie führt O₂-armes Blut vom Herzen weg!)',
+        'Sehnen (aktiver BA) und Bänder (passiver BA) oder Systole und Diastole verwechseln'
+      ]
+    },
+    {
+      id: 'verletzung_praevention',
+      part: 'teil2',
+      operator: 'Fallanalyse (Verletzung & Prävention)',
+      title: 'Sportverletzung diagnostizieren & Prävention ableiten',
+      definition: 'Anhand von Unfallhergang und Symptomen die akute Verletzung präzise bestimmen, Ursachen analysieren und passende sportpraktische sowie organisatorische Präventionsmaßnahmen begründen.',
+      simpleDefinition: 'Verletzung genau benennen, erklären was im Körper passiert ist – und zeigen, wie man sie verhindert.',
+      vpHint: 'Typische Klausur-Anwendung (6–10 VP)',
+      steps: [
+        {
+          num: '1',
+          name: 'Verletzungsart exakt abgrenzen & Mechanismus nennen',
+          mustHave: [
+            'Prellung/Kontusion (direkter Schlag, Gefäßrisse/Bluterguss; am Knochen unter Knochenhaut)',
+            'Verstauchung/Distorsion (Kopf springt raus & zurück, Kapsel/Band überdehnt) vs. Verrenkung/Luxation (Kopf bleibt draußen, Fehlstellung, unbeweglich)',
+            'Knochenbruch/Fraktur (geschlossen vs. offen; Fehlstellung, Abweichung, Reibegeräusche) vs. Zerrung/Riss (Distension/Ruptur durch abrupte kurze Überdehnung)'
+          ],
+          simpleMustHave: [
+            'Kontusion = Schlag + blauer Fleck · Distorsion = springt zurück · Luxation = bleibt ausgekugelt',
+            'Fraktur = Knochenbruch (offen/geschlossen) · Distension/Ruptur = Faserriss durch ruckartige Überdehnung'
+          ]
+        },
+        {
+          num: '2',
+          name: 'Ursachen, Prävention & Verantwortung konkret benennen',
+          mustHave: [
+            'Statistik einordnen: 48,0 % eigenes Verhalten & fehlende Fähigkeiten (vs. 19,8 % Wettkampf, 13,3 % andere, 11,6 % äußere Umstände)',
+            'Sportpraktisch: Konditionstraining (Belastbarkeit), Koordination/Balancegeräte (Sturzschutz), gründliches Aufwärmen, eigenes Limit kennen',
+            'Rahmen & Alter: Fair Play, sichere/gewartete Geräte, freie Hallenböden; bei Kindern Hauptverantwortung bei Trainern/Lehrern, später wachsende Eigenverantwortung',
+            'Bei Kopfball-Fällen: Studienlage (24 h reversibel, Langzeit unzureichend erforscht) + UEFA/DFB (Ballgröße/Druck, Nacken stärken, Luftballons)'
+          ],
+          simpleMustHave: [
+            '48,0 % liegt an uns selbst! Schutz: Aufwärmen, Kondition, Gleichgewicht (Balancegeräte), Limit kennen',
+            'Bei Kindern tragen Trainer/Lehrer Hauptverantwortung · Kopfbälle: passende Bälle, Nackentraining, Luftballons'
+          ]
+        }
+      ],
+      phrases: [
+        {
+          label: 'Abgrenzung Gelenkverletzung',
+          text: 'Da der Gelenkkopf beim Umknicken nur kurz aus der Gelenkpfanne heraussprang und sofort zurückglitt, liegt eine Verstauchung (Distorsion) mit Kapsel-Band-Überdehnung vor – bei bleibender Fehlstellung und Blockade wäre es eine Verrenkung (Luxation).',
+          simpleText: 'Weil das Gelenk sofort zurückgesprungen ist, ist es eine Verstauchung (Distorsion). Bleibt es ausgekugelt und blockiert, wäre es eine Verrenkung (Luxation).'
+        },
+        {
+          label: 'Präventions-Fazit',
+          text: 'Weil 48,0 % aller Sportverletzungen auf eigenes Verhalten und fehlende Fähigkeiten zurückgehen, schützen konditionelles und koordinatives Training sowie gründliches Aufwärmen am wirksamsten – während Trainer und Lehrkräfte bei Kindern die Hauptverantwortung tragen.',
+          simpleText: 'Da 48,0 % der Unfälle am eigenen Verhalten und Fähigkeiten liegen, helfen Aufwärmen, Kondition und Gleichgewicht am meisten – bei Kindern achten Trainer/Lehrer besonders darauf.'
+        }
+      ],
+      killers: [
+        'Verstauchung (springt zurück) und Verrenkung (bleibt draußen) verwechseln',
+        'Fehlverhalten anderer (13,3 %) fälschlich als größte Verletzungsursache nennen statt eigenes Verhalten (48,0 %)',
+        'Beim Thema Faszienrolle behaupten, sie könne Aufwärmen & Gleichgewichtstraining ersetzen'
       ]
     }
   ]

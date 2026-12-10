@@ -1,4 +1,5 @@
 import { SPORT_DATA } from '../data/sport.js';
+import { SUBJECTS } from '../data/registry.js';
 import { getRank } from '../state.js';
 import { shuffle } from '../utils/shuffle.js';
 import { preserveFocus } from '../utils/focus.js';
@@ -8,7 +9,7 @@ import { createSprintController } from '../components/sprintEngine.js';
 import { createGuideController } from '../components/guideEngine.js';
 
 /* ==========================================================================
-   SPORT THEORIE · TEIL 1 (Home, Sortier-Labor, Arena, Radar, Sprint, Tipps)
+   SPORT THEORIE · TEIL 1 & 2 (Home, Sortier-Labor, Arena, Radar, Sprint, Tipps)
    ========================================================================== */
 
 let activeSortId = 'begriff_vergleich';
@@ -17,9 +18,13 @@ const sortSessions = {};
 let activeArenaId = 'digital_jugendsport';
 const arenaStore = createArenaSessionStore();
 
+function matchesPart(item, partFilter) {
+  return !partFilter || partFilter === 'all' || (item.part || 'teil1') === partFilter;
+}
+
 const radarCtrl = createRadarController({
   subjectId: 'sport',
-  eyebrow: 'Typische Punktabzüge in Sport Theorie',
+  eyebrow: 'Typische Punktabzüge in Sport Theorie (Teil 1 & 2)',
   title: 'Fehler-Radar (Sport)',
   leadNormal: (n) =>
     `Diese ${n} klassischen Denkfehler kosten in Sport-Theorie-Klausuren am häufigsten Punkte.`,
@@ -28,28 +33,42 @@ const radarCtrl = createRadarController({
   badgeTagClass: 'tag-prussian',
   missionPrefix: 'sport:radar',
   toastSolved: 'Sport-Falle entschärft!',
-  getItems: () => SPORT_DATA.mistakeRadar
+  getItems: (state) => {
+    const part = state.sportPartFilter || 'all';
+    const filtered = SPORT_DATA.mistakeRadar.filter((m) => matchesPart(m, part));
+    return filtered.length ? filtered : SPORT_DATA.mistakeRadar;
+  }
 });
 
 const sprintCtrl = createSprintController({
   subjectId: 'sport',
-  eyebrow: 'Sport Theorie · Teil 1 Prüfungsfragen',
+  eyebrow: 'Sport Theorie · Teil 1 & 2 Prüfungsfragen',
   title: 'Theorie-Sprint',
   leadNormal: (n) =>
-    `${n} mögliche Klausurfragen aus allen ${SPORT_DATA.handouts.length} Handouts – entspannt, in der Bus-Runde oder als 60-Sekunden-Sprint.`,
-  leadSimple: (n) => `${n} kurze Sport-Fragen – perfekt für unterwegs im Bus!`,
+    `${n} mögliche Klausurfragen aus allen ${SPORT_DATA.handouts.length} Handouts (Teil 1 & 2) – entspannt, in der Bus-Runde oder als 60-Sekunden-Sprint.`,
+  leadSimple: (n) => `${n} kurze Sport-Fragen (Teil 1 & 2) – perfekt für unterwegs im Bus!`,
   menuHintNormal: (n) =>
     `Trainiere ${n} gefilterte Klausurfragen oder starte eine kompakte 8-Fragen-Bus-Runde.`,
   menuHintSimple: 'Kurz-Runde (8 Fragen) ist perfekt für den Bus!',
   pools: [
-    { id: 'all', label: `Alle ${SPORT_DATA.handouts.length} Handouts` },
-    { id: 'grundlagen', label: 'Begriff, Spiel & Struktur' },
-    { id: 'gesellschaft', label: 'Gesellschaft, Jugend & Motivation' }
+    { id: 'all', label: 'Alle (Mix)' },
+    { id: 'teil1', label: 'Teil 1: Sport & Gesellschaft' },
+    { id: 'anatomie', label: 'Teil 2: Bewegungsapparat & Muskeln' },
+    { id: 'kreislauf', label: 'Teil 2: Atmung & Kreislauf' },
+    { id: 'verletzungen', label: 'Teil 2: Verletzungen & Prävention' }
   ],
   getAllQuestions: () => SPORT_DATA.sprintQuestions,
-  filterPool: (all, _state, poolId) =>
-    poolId === 'all' ? all : all.filter((q) => q.topic === poolId),
-  getTagClass: () => 'tag-prussian'
+  filterPool: (all, state, poolId) => {
+    if (poolId === 'all') {
+      const filtered = all.filter((q) => matchesPart(q, state.sportPartFilter || 'all'));
+      return filtered.length ? filtered : all;
+    }
+    if (poolId === 'teil1') {
+      return all.filter((q) => (q.part || 'teil1') === 'teil1');
+    }
+    return all.filter((q) => q.topic === poolId);
+  },
+  getTagClass: (q) => (q.part === 'teil2' ? 'tag-sage' : 'tag-prussian')
 });
 
 const guideCtrl = createGuideController({
@@ -58,8 +77,8 @@ const guideCtrl = createGuideController({
   eyebrow: 'Sport Theorie · Operatoren & Schreib-Spickzettel',
   title: 'Schreib-Guide: Sport Theorie',
   leadNormal:
-    'So beantwortest du typische Sport-Theorie-Aufgaben (Definieren, Strukturieren, Erörtern & SINUS-Studie auswerten) auf vollem Oberstufen-Niveau.',
-  leadSimple: 'Kurze Checklisten & fertige Satzanfänge für deine Sport-Theorie-Klausur.',
+    'So beantwortest du typische Sport-Theorie-Aufgaben (Definieren, Strukturieren, Erörtern, Studien, Bewegungs- & Fallanalyse) auf vollem Oberstufen-Niveau.',
+  leadSimple: 'Kurze Checklisten & fertige Satzanfänge für Teil 1 & 2 deiner Klausur.',
   tabLabel: (g) => g.operator,
   tagClass: 'tag-prussian',
   defLabelNormal: 'Worum es geht:',
@@ -105,8 +124,10 @@ const SPORT_MODE_ICONS = {
 
 /* ---------- 1. SPORT HOME HUB ---------- */
 export function renderSportHome(container, ctx) {
-  const { state, t, navigate, toggleSimpleMode, startQuickMix } = ctx;
+  const { state, t, navigate, setSportPartFilter, toggleSimpleMode, startQuickMix } = ctx;
   const rank = getRank(state.xp);
+  const partFilter = state.sportPartFilter || 'all';
+  const sportSubject = SUBJECTS.find((s) => s.id === 'sport') || SUBJECTS[1];
 
   const validMissionKeys = [
     ...SPORT_DATA.sortGames.map((g) => `sport:sort:${g.id}`),
@@ -124,6 +145,20 @@ export function renderSportHome(container, ctx) {
   ).length;
   const bestSprint = state.sprintBestScores?.sport || 0;
 
+  const visibleHandouts = SPORT_DATA.handouts.filter((h) => matchesPart(h, partFilter));
+
+  const partPills = (sportSubject.parts || [])
+    .map(
+      (p) => `
+      <button
+        type="button"
+        id="sport-part-${p.id}"
+        class="filter-pill ${partFilter === p.id ? 'is-active' : ''}"
+        data-sport-part="${p.id}"
+      >${p.label}</button>`
+    )
+    .join('');
+
   const modes = [
     {
       id: 'quellen',
@@ -132,8 +167,8 @@ export function renderSportHome(container, ctx) {
       tagClass: 'tag-prussian',
       title: 'Sortier-Labor',
       desc: t(
-        'Ordne Sport/Spiel/Bewegung, die 4 Struktur-Bereiche, Intrinsisch vs. Extrinsisch, 5 Themenfelder, Leistungs-/Breiten-/Schulsport, SINUS-Studie & Digitales zu.',
-        `${SPORT_DATA.sortGames.length} abwechslungsreiche Zuordnungs-Spiele zu allen Themen aus Teil 1!`
+        'Grundbegriffe, Struktur, Motivation & SINUS (Teil 1) plus Aktiver/Passiver BA, Kontraktion, Atmung/Kreislauf & Verletzungen (Teil 2).',
+        `${SPORT_DATA.sortGames.length} Zuordnungs-Spiele zu Teil 1 & Teil 2 (Muskeln, Kreislauf & Verletzungen)!`
       ),
       cta: 'Labor starten →',
       done: SPORT_DATA.sortGames.filter((g) => state.completedMissions.includes(`sport:sort:${g.id}`)).length,
@@ -146,8 +181,8 @@ export function renderSportHome(container, ctx) {
       tagClass: 'tag-sage',
       title: 'Erörterungs-Arena',
       desc: t(
-        'Sortiere Pro/Contra-Argumente zu Digitalisierung, Sport & Gesellschaft, Verein vs. Fitnessstudio, Leistungssport und verbindlichem Schulsport.',
-        'Argumente auf die Waage legen + das beste Fazit für die Klausur wählen!'
+        'Digitalisierung, Gesellschaft, Verein & Schulsport (Teil 1) plus Kopfbälle im Jugendfußball & Faszienrolle/Prävention (Teil 2).',
+        'Argumente abwägen zu Teil 1 & Teil 2 (u. a. Kopfbälle & Faszienrolle) + bestes Fazit wählen!'
       ),
       cta: 'Arena starten →',
       done: SPORT_DATA.eroerterungen.filter((e) => state.completedMissions.includes(`sport:ero:${e.id}`)).length,
@@ -160,8 +195,8 @@ export function renderSportHome(container, ctx) {
       tagClass: 'tag-ochre',
       title: 'Fehler-Radar (Sport)',
       desc: t(
-        `Vermeide die ${SPORT_DATA.mistakeRadar.length} häufigsten Punktabzüge (Alltag ≠ Sport, Eng vs. Weit, Verein ≠ kommerziell, Livestream vs. Video, SINUS-Studie).`,
-        `${SPORT_DATA.mistakeRadar.length} typische Fallen, bei denen man in Sport-Theorie schnell Punkte verliert.`
+        `Vermeide die ${SPORT_DATA.mistakeRadar.length} häufigsten Punktabzüge – von eng/weit & SINUS bis Antagonismus, Lungenarterie, Distorsion vs. Luxation & 48-%-Statistik.`,
+        `${SPORT_DATA.mistakeRadar.length} typische Sport-Fallen aus Teil 1 & 2, die oft Punkte kosten.`
       ),
       cta: 'Fallen aufdecken →',
       done: SPORT_DATA.mistakeRadar.filter((m) => state.completedMissions.includes(`sport:radar:${m.id}`)).length,
@@ -172,10 +207,10 @@ export function renderSportHome(container, ctx) {
       iconTone: 'accent',
       tag: `${SPORT_DATA.sprintQuestions.length} Fragen · Rekord ${bestSprint}`,
       tagClass: 'tag-accent',
-      title: 'Theorie-Sprint (Teil 1)',
+      title: 'Theorie-Sprint (Teil 1 & 2)',
       desc: t(
-        `${SPORT_DATA.sprintQuestions.length} mögliche Klausurfragen aus allen ${SPORT_DATA.handouts.length} Handouts (disportare, 4 Bereiche, Wechselwirkung, Doping-Risiko, Motivation & SINUS-Studie).`,
-        `${SPORT_DATA.sprintQuestions.length} kurze Fragen aus allen ${SPORT_DATA.handouts.length} Handouts – inkl. 8-Fragen-Bus-Runde!`
+        `${SPORT_DATA.sprintQuestions.length} mögliche Klausurfragen aus allen ${SPORT_DATA.handouts.length} Handouts – mit eigenen Filtern für Bewegungsapparat, Atmung/Kreislauf & Verletzungen.`,
+        `${SPORT_DATA.sprintQuestions.length} kurze Fragen aus allen ${SPORT_DATA.handouts.length} Handouts – perfekt für den Bus!`
       ),
       cta: 'Sprint starten →',
       done: masteredSprint,
@@ -188,8 +223,8 @@ export function renderSportHome(container, ctx) {
       tagClass: 'tag-neutral',
       title: 'Schreib-Tipps (Sport)',
       desc: t(
-        'Baupläne & Satzbausteine für Definieren/Abgrenzen, Strukturieren, Erörtern und Studien-Auswertung (SINUS-Jugendstudie).',
-        'Kurze Checklisten & fertige Sätze für deine Sport-Theorie-Klausur.'
+        'Baupläne & Satzbausteine für Definieren, Strukturieren, Erörtern, Studien-Auswertung sowie Bewegungs- & Verletzungsanalyse.',
+        'Kurze Checklisten & fertige Sätze für alle Klausur-Aufgaben in Teil 1 & 2.'
       ),
       cta: 'Spickzettel öffnen →',
       done: null,
@@ -199,14 +234,18 @@ export function renderSportHome(container, ctx) {
 
   container.innerHTML = `
     <div class="view-enter">
+      <div class="filter-bar" role="group" aria-label="Sport Teil-Filter">
+        ${partPills}
+      </div>
+
       <section class="hero-banner">
         <div>
-          <div class="eyebrow">Weiter lernen · Sport Theorie · Teil 1 (${SPORT_DATA.handouts.length} Handouts)</div>
-          <h1>${t('Sport als Teil unseres Lebens.', 'Sport Theorie Teil 1 – kurz & klar.')}</h1>
+          <div class="eyebrow">Weiter lernen · Sport Theorie · Teil 1 &amp; 2 (${SPORT_DATA.handouts.length} Handouts)</div>
+          <h1>${t('Gesellschaft, Körper & Training im Griff.', 'Sport Theorie Teil 1 & 2 – kurz & klar.')}</h1>
           <p class="lead">
             ${t(
-              `Alle ${SPORT_DATA.handouts.length} Handouts aus Teil 1 (Was ist Sport?, Bewegung/Spiel/Sport, Struktur, Spiegelbild der Gesellschaft & Jugend und Sport) als interaktive Prüfungs-Drills.`,
-              `Alle ${SPORT_DATA.handouts.length} Handouts aus Teil 1 in kurzen Spielen & Bus-Runden. Teil 2 kommt einfach dazu!`
+              `Alle ${SPORT_DATA.handouts.length} Handouts komplett vereint: Grundlagen & Gesellschaft (Teil 1) sowie Bewegungsapparat, Muskeln/Faszien, Atmung/Herz-Kreislauf & Verletzungen/Prävention (Teil 2).`,
+              `Alle ${SPORT_DATA.handouts.length} Handouts (Teil 1 & Teil 2) in kurzen Spielen, Fehler-Fallen & Bus-Runden!`
             )}
           </p>
           <div class="hero-actions">
@@ -229,7 +268,7 @@ export function renderSportHome(container, ctx) {
           </div>
 
           <div class="progress-row">
-            <span>Sport Teil 1 Fortschritt</span>
+            <span>Sport Fortschritt (Teil 1 &amp; 2)</span>
             <span class="mono">${doneCount}/${totalMissions} (${masteryPct}%)</span>
           </div>
           <div class="progress-bar">
@@ -237,12 +276,12 @@ export function renderSportHome(container, ctx) {
           </div>
 
           <div class="exam-list">
-            ${SPORT_DATA.handouts
+            ${visibleHandouts
               .map(
                 (h) => `
                 <div class="exam-chip">
                   <strong>${h.title}</strong>
-                  <span>Teil 1</span>
+                  <span>${h.partLabel || 'Teil 1'}</span>
                 </div>`
               )
               .join('')}
@@ -252,11 +291,11 @@ export function renderSportHome(container, ctx) {
 
       <div class="page-header" style="margin-bottom: 14px;">
         <div>
-          <h2>Trainingsmodule · Sport Theorie Teil 1</h2>
+          <h2>Trainingsmodule · Sport Theorie Teil 1 &amp; 2</h2>
           <p class="lead" style="margin-top: 4px; font-size: 0.9rem;">
             ${t(
-              'Ohne Altklausur perfekt vorbereitet: Alle Aufgaben orientieren sich an typischen BW-Oberstufen-Operatoren.',
-              'Einfach ein Modul antippen – jedes Feedback erklärt dir sofort die richtige Lösung.'
+              'Alle Handouts in prüfungsnahe Aufgaben übersetzt – filtere oben bei Bedarf gezielt nach Teil 1 oder Teil 2.',
+              'Einfach ein Modul antippen – oder oben nur Teil 1 bzw. Teil 2 auswählen!'
             )}
           </p>
         </div>
@@ -292,10 +331,10 @@ export function renderSportHome(container, ctx) {
 
       <section class="paper-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
         <div>
-          <div class="eyebrow" style="color: var(--prussian);">Bereit für Teil 2</div>
-          <h3>Sport Theorie Teil 2 folgt bald</h3>
+          <div class="eyebrow" style="color: var(--prussian);">Teil 1 &amp; 2 komplett geladen</div>
+          <h3>Alle ${SPORT_DATA.handouts.length} Sport-Theorie-Handouts aktiv</h3>
           <p class="lead" style="font-size: 0.88rem; margin-top: 4px;">
-            Sobald du die Handouts für <strong>Teil 2</strong> hochlädst, hängen wir sie direkt hier an!
+            Enthält Grundlagen &amp; Gesellschaft (Teil 1) sowie Bewegungsapparat, Muskeln/Faszien, Atmung/Herz-Kreislauf &amp; Sportverletzungen/Prävention (Teil 2).
           </p>
         </div>
         <button type="button" id="btn-sport-reset" class="btn btn-secondary btn-sm">
@@ -305,6 +344,9 @@ export function renderSportHome(container, ctx) {
     </div>
   `;
 
+  container.querySelectorAll('[data-sport-part]').forEach((btn) => {
+    btn.addEventListener('click', () => setSportPartFilter(btn.dataset.sportPart));
+  });
   container.querySelectorAll('[data-nav]').forEach((btn) => {
     btn.addEventListener('click', () => navigate(btn.dataset.nav));
   });
@@ -313,7 +355,7 @@ export function renderSportHome(container, ctx) {
   container.querySelector('#btn-sport-reset').addEventListener('click', () => ctx.onReset());
 }
 
-/* ---------- 2. SORTIER-LABOR (4 Klassifikations-Spiele) ---------- */
+/* ---------- 2. SORTIER-LABOR (Klassifikations-Spiele Teil 1 & 2) ---------- */
 function getSortSession(game) {
   if (!sortSessions[game.id]) {
     sortSessions[game.id] = {
@@ -327,7 +369,13 @@ function getSortSession(game) {
 
 export function renderSportSort(container, ctx) {
   const { state, t, awardXP, showToast } = ctx;
-  const games = SPORT_DATA.sortGames;
+  const partFilter = state.sportPartFilter || 'all';
+  const filteredGames = SPORT_DATA.sortGames.filter((g) => matchesPart(g, partFilter));
+  const games = filteredGames.length ? filteredGames : SPORT_DATA.sortGames;
+
+  if (!games.some((g) => g.id === activeSortId)) {
+    activeSortId = games[0].id;
+  }
   const game = games.find((g) => g.id === activeSortId) || games[0];
   const session = getSortSession(game);
   const currentCard = session.remaining[0];
@@ -344,7 +392,7 @@ export function renderSportSort(container, ctx) {
           <h1>Sortier-Labor</h1>
           <p class="lead">
             ${t(
-              `Trainiere die ${games.length} wichtigsten Klassifikationen aus Teil 1 – genau solche Zuordnungen kommen fast immer in Sport-Theorie-Klausuren dran.`,
+              `Trainiere ${games.length} Klassifikationen & Falldiagnosen (Teil 1 & 2) – genau solche Zuordnungen kommen häufig in Klausuren dran.`,
               'Tippe bei jeder Karte einfach auf die passende Kategorie!'
             )}
           </p>
@@ -481,7 +529,13 @@ export function renderSportSort(container, ctx) {
 /* ---------- 3. SPORT ERÖRTERUNGS-ARENA ---------- */
 export function renderSportArena(container, ctx) {
   const { state, t } = ctx;
-  const list = SPORT_DATA.eroerterungen;
+  const partFilter = state.sportPartFilter || 'all';
+  const filteredList = SPORT_DATA.eroerterungen.filter((e) => matchesPart(e, partFilter));
+  const list = filteredList.length ? filteredList : SPORT_DATA.eroerterungen;
+
+  if (!list.some((e) => e.id === activeArenaId)) {
+    activeArenaId = list[0].id;
+  }
   const ero = list.find((e) => e.id === activeArenaId) || list[0];
 
   const rerender = (preferredSelector = null) => {
@@ -496,7 +550,7 @@ export function renderSportArena(container, ctx) {
           <h1>Erörterungs-Arena (Sport)</h1>
           <p class="lead">
             ${t(
-              `Trainiere ${list.length} mögliche Klausur-Hauptaufgaben rund um Digitalisierung, Gesellschaft, Vereinsstruktur, Leistungssport und Schulsport.`,
+              `Trainiere ${list.length} mögliche Klausur-Hauptaufgaben rund um Digitalisierung, Gesellschaft, Vereinsstruktur, Kopfbälle & Prävention.`,
               'Sortiere Chancen, Risiken und Fallen auf die Waage – und wähle am Ende das beste Fazit!'
             )}
           </p>

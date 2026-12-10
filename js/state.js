@@ -4,6 +4,7 @@ function createDefaultState() {
   return {
     subject: 'geschichte',
     examFilter: 'all',
+    sportPartFilter: 'all',
     activeTab: 'home',
     simpleMode: false,
     xp: 0,

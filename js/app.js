@@ -142,7 +142,7 @@ function setSubject(subjectId) {
   state.activeTab = 'home';
   saveState(state);
   history.pushState(null, '', `#${subjectId}/home`);
-  showToast(subjectId === 'sport' ? 'Gewechselt zu Sport Theorie (Teil 1)' : 'Gewechselt zu Geschichte (J1)');
+  showToast(subjectId === 'sport' ? 'Gewechselt zu Sport Theorie (Teil 1 & 2)' : 'Gewechselt zu Geschichte (J1)');
   renderCurrentView();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -185,6 +185,12 @@ function finishSprintRun(subjectId, score, total) {
 
 function setExamFilter(examId) {
   state.examFilter = examId;
+  saveState(state);
+  renderCurrentView();
+}
+
+function setSportPartFilter(partId) {
+  state.sportPartFilter = partId;
   saveState(state);
   renderCurrentView();
 }
@@ -234,6 +240,7 @@ async function renderCurrentView(options = {}) {
       t: (normal, simple) => (state.simpleMode && simple ? simple : normal),
       navigate,
       setExamFilter,
+      setSportPartFilter,
       setSubject,
       toggleSimpleMode,
       awardXP,

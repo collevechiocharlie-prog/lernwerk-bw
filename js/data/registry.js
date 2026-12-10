@@ -18,15 +18,22 @@ export const SUBJECTS = [
     id: 'sport',
     name: 'Sport Theorie',
     shortName: 'Sport',
-    level: 'J1 · Teil 1 (5 Handouts)',
-    subtitle: 'Sport Theorie · Teil 1',
+    level: 'J1 · Teil 1 & 2 (10 Handouts)',
+    subtitle: 'Sport Theorie · Teil 1 & 2',
     curriculum: 'Bildungsplan BW',
     accent: 'prussian',
     status: 'active',
+    parts: [
+      { id: 'all', label: 'Alle Teile (10 Handouts)', short: 'Alle' },
+      { id: 'teil1', label: 'Teil 1 · Sport & Gesellschaft (5)', short: 'Teil 1' },
+      { id: 'teil2', label: 'Teil 2 · Sportbiologie & Verletzungen (5)', short: 'Teil 2' }
+    ],
     topics: [
-      { id: 'all', label: 'Alle Themen (Teil 1)' },
-      { id: 'grundlagen', label: 'Begriff, Spiel, Bewegung & Struktur' },
-      { id: 'gesellschaft', label: 'Gesellschaft, Jugend & Motivation' }
+      { id: 'all', label: 'Alle Themen (Teil 1 & 2)' },
+      { id: 'teil1', label: 'Teil 1: Grundlagen & Gesellschaft' },
+      { id: 'anatomie', label: 'Teil 2: Bewegungsapparat & Muskeln' },
+      { id: 'kreislauf', label: 'Teil 2: Atmung & Herz-Kreislauf' },
+      { id: 'verletzungen', label: 'Teil 2: Verletzungen & Prävention' }
     ]
   }
 ];
